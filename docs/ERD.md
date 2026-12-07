@@ -10,7 +10,7 @@ Dokumen ini menjadi acuan bersama tim (Alvito, Daffa, Fadhil, Fakhri) sebelum me
 erDiagram
     roles {
         bigint id PK
-        string name UK "User | Resepsionis | Admin"
+        string name UK "user | resepsionis | admin"
         string description
         timestamp created_at
         timestamp updated_at
@@ -66,7 +66,7 @@ erDiagram
         string nama_pelapor
         string kontak_pelapor
         text catatan
-        string status "Terbuka | Selesai"
+        string status "terbuka | selesai"
         timestamp created_at
         timestamp updated_at
     }
@@ -77,7 +77,7 @@ erDiagram
         bigint kategori_id FK "M2"
         string nama_barang
         text ciri_barang
-        string status "Terbuka | Selesai"
+        string status "terbuka | selesai"
         timestamp created_at
         timestamp updated_at
     }
@@ -95,7 +95,7 @@ erDiagram
         string foto_path
         string nama_penemu
         string kontak_penemu
-        string status "Menunggu Dititipkan | Tersedia Diklaim | Menunggu Diambil | Diserahkan"
+        string status "menunggu_dititipkan | tersedia_diklaim | menunggu_diambil | diserahkan"
         timestamp created_at
         timestamp updated_at
     }
@@ -122,7 +122,7 @@ erDiagram
         string kontak_pengklaim
         text ciri_khusus_bukti
         string foto_bukti_path
-        string status "Diajukan | Disetujui | Ditolak | Selesai"
+        string status "diajukan | disetujui | ditolak | selesai"
         bigint verified_by FK "Nullable, Resepsionis pemeriksa"
         timestamp waktu_verifikasi
         text catatan_pemeriksaan
@@ -175,7 +175,7 @@ erDiagram
 
 | Kelompok | Tabel | Keterangan | PIC |
 |---|---|---|---|
-| **RBAC** | `roles`, `users` | Role disimpan di database (`User`, `Resepsionis`, `Admin`) | Alvito |
+| **RBAC** | `roles`, `users` | Role disimpan di database (`user`, `resepsionis`, `admin`) | Alvito |
 | **M1** | `lokasis` | Gedung A, Gedung B, Gedung C (`is_active`) | Alvito |
 | **M2** | `kategoris` | Kategori barang untuk filter & rekap (`is_active`) | Daffa |
 | **M3** | `tempat_penyimpanans` | Tempat penyimpanan per gedung (`lokasi_id` → `lokasis.id`) | Fadhil |
@@ -191,28 +191,32 @@ erDiagram
 
 ### A. Penamaan Status yang Disepakati
 1. **`laporan_penemuans.status`:**
-   - `Menunggu Dititipkan` *(awal saat T2 dibuat)*
-   - `Tersedia Diklaim` *(setelah T3 Penerimaan Titipan dicatat)*
-   - `Menunggu Diambil` *(setelah ada 1 klaim berstatus `Disetujui` di T4)*
-   - `Diserahkan` *(setelah T5 Serah Terima dicatat)*
+   - `menunggu_dititipkan` *(awal saat T2 dibuat)*
+   - `tersedia_diklaim` *(setelah T3 Penerimaan Titipan dicatat)*
+   - `menunggu_diambil` *(setelah ada 1 klaim berstatus `disetujui` di T4)*
+   - `diserahkan` *(setelah T5 Serah Terima dicatat)*
 2. **`klaims.status`:**
-   - `Diajukan` → `Disetujui` → `Selesai` *(setelah T5)*, atau `Diajukan` → `Ditolak` *(barang tetap `Tersedia Diklaim` jika belum ada klaim disetujui lain)*.
+   - `diajukan` → `disetujui` → `selesai` *(setelah T5)*, atau `diajukan` → `ditolak` *(barang tetap `tersedia_diklaim` jika belum ada klaim disetujui lain)*.
 3. **`detail_laporan_kehilangans.status` & `laporan_kehilangans.status`:**
-   - `Terbuka` *(awal saat T1)* → `Selesai` *(ketika klaim yang tertaut diselesaikan di T5; header `laporan_kehilangans` menjadi `Selesai` jika semua detailnya `Selesai`)*.
+   - `terbuka` *(awal saat T1)* → `selesai` *(ketika klaim yang tertaut diselesaikan di T5; header `laporan_kehilangans` menjadi `selesai` jika semua detailnya `selesai`)*.
 
-### B. Penanganan Layanan Langsung (Tanpa Akun)
+### B. Konvensi Teknis Bersama
+- **Role & Middleware:** Nilai `roles.name` menggunakan huruf kecil `user`, `resepsionis`, `admin` dengan alias middleware `role` (contoh: `middleware('role:admin')`).
+- **Layout & Flash Message:** Layout Blade menggunakan `@yield('content')` dan flash session `'success'` serta `'error'`.
+
+### C. Penanganan Layanan Langsung (Tanpa Akun)
 - Pada **T1, T2, dan T4**, kolom `user_id` bersifat **nullable** (`onDelete('set null')`) agar pelapor/penemu/pemilik yang datang langsung ke resepsionis tanpa akun tetap bisa dicatat.
 - Kolom **`recorded_by`** wajib terisi `users.id`: jika User melapor/mengajukan sendiri maka berisi ID User tersebut; jika datang langsung maka berisi ID akun **Resepsionis** yang mencatat.
 - Nama & kontak pihak yang dilayani disimpan langsung di kolom transaksi (`nama_pelapor`/`kontak_pelapor`, `nama_penemu`/`kontak_penemu`, `nama_pengklaim`/`kontak_pengklaim`, `nama_penerima`/`kontak_penerima`).
 
-### C. Integritas & Pencegahan Transaksi Ganda (PostgreSQL)
+### D. Integritas & Pencegahan Transaksi Ganda (PostgreSQL)
 - **M1–M3:** Gunakan `onDelete('restrict')` (atau cek di controller sebelum hapus) agar master yang sudah dipakai transaksi tidak bisa dihapus, dan arahkan ke nonaktifkan (`is_active = false`).
 - **T3 (`penerimaan_titipans`):** `laporan_penemuan_id` diberi constraint `unique()` sehingga satu temuan hanya bisa diterima satu kali.
-- **T4 (`klaims`):** Satu barang temuan hanya boleh memiliki maksimal **1 klaim disetujui** (`Disetujui` / `Selesai`). Di PostgreSQL, selain validasi + `lockForUpdate()` di dalam `DB::transaction()`, gunakan *partial unique index*:
+- **T4 (`klaims`):** Satu barang temuan hanya boleh memiliki maksimal **1 klaim disetujui** (`disetujui` / `selesai`). Di PostgreSQL, selain validasi + `lockForUpdate()` di dalam `DB::transaction()`, gunakan *partial unique index*:
   ```sql
   CREATE UNIQUE INDEX klaims_one_approved_per_temuan
   ON klaims (laporan_penemuan_id)
-  WHERE status IN ('Disetujui', 'Selesai');
+  WHERE status IN ('disetujui', 'selesai');
   ```
 - **T5 (`serah_terimas`):** `klaim_id` dan `laporan_penemuan_id` masing-masing diberi constraint `unique()` untuk mencegah serah terima ganda.
 
