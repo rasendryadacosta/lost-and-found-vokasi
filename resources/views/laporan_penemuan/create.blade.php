@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', ($isResepsionis ? 'Catat Penemuan Langsung' : 'Lapor Penemuan') . ' — T2')
+@section('title', $isResepsionis ? 'Catat Penemuan Langsung' : 'Lapor Penemuan')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T2 · Laporan Penemuan</span>
+            <span class="badge badge-info">Laporan Penemuan</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $isResepsionis ? 'Catat penemuan' : 'Lapor penemuan' }}
             </h1>
@@ -45,7 +45,7 @@
 
                     <div class="grid-2">
                         <div class="form-group">
-                            <label for="nama_gedung" class="form-label">Gedung (M1) <span style="color: var(--warna-red-ink);">*</span></label>
+                            <label for="nama_gedung" class="form-label">Gedung <span style="color: var(--warna-red-ink);">*</span></label>
                             <input
                                 id="nama_gedung"
                                 type="text"
@@ -107,7 +107,7 @@
 
                         <x-form.select
                             name="kategori_id"
-                            label="Kategori (M2)"
+                            label="Kategori"
                             placeholder="Pilih kategori barang"
                             :options="$kategoris->pluck('nama_kategori', 'id')->all()"
                             required
@@ -166,7 +166,7 @@
                     Titipkan barang ke meja resepsionis gedung terkait agar dapat diverifikasi dan tersedia untuk diklaim pemiliknya.
                 </p>
                 <x-alert type="info" title="Status awal: Menunggu dititipkan" style="margin-bottom: 0;">
-                    Resepsionis akan mencatat lokasi penyimpanan (M3) pada tahap Penerimaan Titipan (T3) setelah menerima barang fisik.
+                    Resepsionis akan mencatat lokasi penyimpanan pada tahap Penerimaan Titipan setelah menerima barang fisik.
                 </x-alert>
             </div>
         </div>

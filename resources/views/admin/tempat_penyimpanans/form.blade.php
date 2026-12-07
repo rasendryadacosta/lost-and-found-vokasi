@@ -2,14 +2,14 @@
 
 @php($isEdit = $tempatPenyimpanan->exists)
 
-@section('title', ($isEdit ? 'Ubah' : 'Tambah') . ' Tempat Penyimpanan — M3')
+@section('title', ($isEdit ? 'Ubah' : 'Tambah') . ' Tempat Penyimpanan')
 
 @section('content')
     <div class="card card-narrow" style="max-width: 560px;">
-        <span class="badge" style="margin-bottom: 8px;">M3 · Master Tempat Penyimpanan</span>
+        <span class="badge" style="margin-bottom: 8px;">Data Master</span>
         <h1 class="page-title">{{ $isEdit ? 'Ubah Tempat Penyimpanan' : 'Tambah Tempat Penyimpanan' }}</h1>
         <p class="page-subtitle" style="margin-bottom: 18px;">
-            Hubungkan tempat penyimpanan (loker, lemari, atau meja layanan) ke salah satu gedung di master M1.
+            Hubungkan tempat penyimpanan (loker, lemari, atau meja layanan) ke salah satu gedung yang terdaftar.
         </p>
 
         <form
@@ -22,7 +22,7 @@
             @endif
 
             <div class="form-group">
-                <label for="lokasi_id" class="form-label">Gedung (M1)</label>
+                <label for="lokasi_id" class="form-label">Gedung</label>
                 <select id="lokasi_id" name="lokasi_id" class="form-control" required>
                     <option value="">-- Pilih Gedung --</option>
                     @foreach ($lokasis as $lokasi)
@@ -78,7 +78,7 @@
                         value="1"
                         @checked(old('is_active', $tempatPenyimpanan->is_active ?? true))
                     >
-                    <span>Tempat penyimpanan aktif dipakai untuk penerimaan titipan (T3)</span>
+                    <span>Tempat penyimpanan aktif dipakai untuk penerimaan titipan</span>
                 </label>
             </div>
 

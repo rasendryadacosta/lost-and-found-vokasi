@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Catat Penerimaan Titipan (T3)')
+@section('title', 'Catat Penerimaan Titipan')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">T3 · Penerimaan Titipan</span>
+            <span class="badge">Penerimaan Titipan</span>
             <h1 class="page-title" style="margin-top: 8px;">Catat Penerimaan Barang Titipan</h1>
             <p class="page-subtitle">
-                Pastikan barang fisik sesuai dengan laporan temuan, lalu pilih tempat penyimpanan (M3).
+                Pastikan barang fisik sesuai dengan laporan temuan, lalu pilih tempat penyimpanan.
             </p>
         </div>
         <a href="{{ route('penerimaan-titipan.index') }}" class="btn btn-secondary">Kembali ke Daftar</a>
@@ -16,9 +16,9 @@
 
     <div class="grid-2">
         <div class="card">
-            <h2 style="margin: 0 0 12px; font-size: 16px;">Informasi Barang Temuan (T2)</h2>
+            <h2 style="margin: 0 0 12px; font-size: 16px;">Informasi Barang Temuan</h2>
             <p style="margin: 0 0 6px;"><strong>Nama Barang:</strong> {{ $laporanPenemuan->nama_barang }}</p>
-            <p style="margin: 0 0 6px;"><strong>Kategori (M2):</strong> {{ $laporanPenemuan->kategori?->nama_kategori }}</p>
+            <p style="margin: 0 0 6px;"><strong>Kategori:</strong> {{ $laporanPenemuan->kategori?->nama_kategori }}</p>
             <p style="margin: 0 0 6px;">
                 <strong>Lokasi Temuan:</strong>
                 {{ $laporanPenemuan->lokasi?->nama_gedung }} — {{ $laporanPenemuan->detail_lokasi }}
@@ -37,7 +37,7 @@
 
             @if ($tempatPenyimpanans->isEmpty())
                 <div class="alert alert-error" style="margin-bottom: 0;">
-                    Belum ada tempat penyimpanan (M3) yang aktif. Hubungi Admin untuk menambahkan atau mengaktifkan tempat penyimpanan terlebih dahulu.
+                    Belum ada tempat penyimpanan yang aktif. Hubungi Admin untuk menambahkan atau mengaktifkan tempat penyimpanan terlebih dahulu.
                 </div>
             @else
                 <form method="POST" action="{{ route('penerimaan-titipan.store') }}">
@@ -49,7 +49,7 @@
                     @enderror
 
                     <div class="form-group">
-                        <label for="tempat_penyimpanan_id" class="form-label">Tempat Penyimpanan (M3)</label>
+                        <label for="tempat_penyimpanan_id" class="form-label">Tempat Penyimpanan</label>
                         <select id="tempat_penyimpanan_id" name="tempat_penyimpanan_id" class="form-control" required>
                             <option value="">-- Pilih Gedung &amp; Tempat Penyimpanan --</option>
                             @foreach ($tempatPenyimpanans as $tempat)

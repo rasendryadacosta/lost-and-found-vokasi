@@ -259,6 +259,6 @@ class PublicPagesAndDashboardTest extends TestCase
             ->assertSee('Dashboard Admin')
             ->assertSee('1 Lokasi')
             ->assertSee('1 Kategori')
-            ->assertSee('Kelola M2 Kategori');
+            ->assertSee('Kelola Kategori');
     }
 }

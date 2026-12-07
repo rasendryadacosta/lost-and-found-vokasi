@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">T3 · Detail Penerimaan #{{ $titipan->id }}</span>
+            <span class="badge">Detail Penerimaan #{{ $titipan->id }}</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $titipan->laporanPenemuan?->nama_barang }}
             </h1>
@@ -14,22 +14,22 @@
                 <strong>{{ $titipan->laporanPenemuan?->statusLabel() }}</strong>
             </p>
         </div>
-        <a href="{{ route('penerimaan-titipan.index') }}" class="btn btn-secondary">Kembali ke Daftar T3</a>
+        <a href="{{ route('penerimaan-titipan.index') }}" class="btn btn-secondary">Kembali ke Daftar</a>
     </div>
 
     <div class="grid-2">
         <div class="card">
             <h2 style="margin: 0 0 10px; font-size: 16px;">Penyimpanan &amp; Petugas Penerima</h2>
-            <p style="margin: 0 0 6px;"><strong>Gedung Penitipan (M1):</strong> {{ $titipan->lokasi?->nama_gedung }}</p>
-            <p style="margin: 0 0 6px;"><strong>Tempat Penyimpanan (M3):</strong> {{ $titipan->tempatPenyimpanan?->nama_tempat }}</p>
+            <p style="margin: 0 0 6px;"><strong>Gedung Penitipan:</strong> {{ $titipan->lokasi?->nama_gedung }}</p>
+            <p style="margin: 0 0 6px;"><strong>Tempat Penyimpanan:</strong> {{ $titipan->tempatPenyimpanan?->nama_tempat }}</p>
             <p style="margin: 0 0 6px;"><strong>Diterima Oleh:</strong> {{ $titipan->penerima?->name }}</p>
             <p style="margin: 0 0 6px;"><strong>Waktu Penerimaan:</strong> {{ $titipan->waktu_penerimaan?->format('d M Y, H:i') }}</p>
             <p style="margin: 0;"><strong>Catatan:</strong> {{ $titipan->catatan ?? '—' }}</p>
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 10px; font-size: 16px;">Rincian Barang Temuan (T2)</h2>
-            <p style="margin: 0 0 6px;"><strong>Kategori (M2):</strong> {{ $titipan->laporanPenemuan?->kategori?->nama_kategori }}</p>
+            <h2 style="margin: 0 0 10px; font-size: 16px;">Rincian Barang Temuan</h2>
+            <p style="margin: 0 0 6px;"><strong>Kategori:</strong> {{ $titipan->laporanPenemuan?->kategori?->nama_kategori }}</p>
             <p style="margin: 0 0 6px;">
                 <strong>Lokasi Penemuan:</strong>
                 {{ $titipan->laporanPenemuan?->lokasi?->nama_gedung }} — {{ $titipan->laporanPenemuan?->detail_lokasi }}

@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Laporan Kehilangan — T1')
+@section('title', 'Daftar Laporan Kehilangan')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">T1 · Laporan Kehilangan</span>
+            <span class="badge">Laporan Kehilangan</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $isResepsionis ? 'Semua Laporan Kehilangan' : 'Laporan Kehilangan Saya' }}
             </h1>

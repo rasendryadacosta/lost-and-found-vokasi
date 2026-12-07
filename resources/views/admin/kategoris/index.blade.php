@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Master M2 Kategori Barang — Admin')
+@section('title', 'Kategori Barang — Admin')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">M2 · Data Master</span>
+            <span class="badge badge-info">Data Master</span>
             <h1 class="page-title" style="margin-top: 8px;">Kategori barang</h1>
             <p class="page-subtitle">Kelola kategori untuk laporan barang hilang, penemuan, dan rekap.</p>
         </div>

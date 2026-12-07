@@ -187,7 +187,7 @@ class TempatPenyimpananController extends Controller
             'keterangan' => ['nullable', 'string', 'max:500'],
             'is_active' => ['nullable', 'boolean'],
         ], [
-            'lokasi_id.required' => 'Gedung lokasi (M1) wajib dipilih.',
+            'lokasi_id.required' => 'Gedung lokasi wajib dipilih.',
             'lokasi_id.in' => 'Gedung lokasi tidak ditemukan atau sedang nonaktif.',
             'nama_tempat.required' => 'Nama tempat penyimpanan wajib diisi.',
             'nama_tempat.max' => 'Nama tempat penyimpanan maksimal 100 karakter.',

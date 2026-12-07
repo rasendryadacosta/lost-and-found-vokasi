@@ -110,7 +110,7 @@ class PenerimaanTitipanController extends Controller
         ], [
             'laporan_penemuan_id.required' => 'Laporan penemuan wajib dipilih.',
             'laporan_penemuan_id.exists' => 'Laporan penemuan tidak ditemukan.',
-            'tempat_penyimpanan_id.required' => 'Tempat penyimpanan (M3) wajib dipilih.',
+            'tempat_penyimpanan_id.required' => 'Tempat penyimpanan wajib dipilih.',
             'tempat_penyimpanan_id.in' => 'Tempat penyimpanan tidak ditemukan atau sedang nonaktif.',
             'waktu_penerimaan.required' => 'Waktu penerimaan titipan wajib diisi.',
             'waktu_penerimaan.date' => 'Format waktu penerimaan tidak valid.',

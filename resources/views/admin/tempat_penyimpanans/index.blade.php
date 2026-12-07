@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Master M3 Tempat Penyimpanan — Admin')
+@section('title', 'Tempat Penyimpanan — Admin')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">M3 · Data Master</span>
+            <span class="badge">Data Master</span>
             <h1 class="page-title" style="margin-top: 8px;">Tempat Penyimpanan Barang</h1>
-            <p class="page-subtitle">Kelola loker, lemari, atau meja resepsionis di setiap gedung (M1) untuk penyimpanan barang titipan.</p>
+            <p class="page-subtitle">Kelola loker, lemari, atau meja resepsionis di setiap gedung untuk penyimpanan barang titipan.</p>
         </div>
         <a href="{{ route('admin.tempat-penyimpanans.create') }}" class="btn btn-primary">+ Tambah Tempat Penyimpanan</a>
     </div>
@@ -42,7 +42,7 @@
                 <thead>
                     <tr>
                         <th>Nama Tempat</th>
-                        <th>Gedung (M1)</th>
+                        <th>Gedung</th>
                         <th>Keterangan</th>
                         <th>Status</th>
                         <th>Aksi</th>

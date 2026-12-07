@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Master M1 Lokasi Gedung — Admin')
+@section('title', 'Lokasi Gedung — Admin')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">M1 · Data Master</span>
+            <span class="badge">Data Master</span>
             <h1 class="page-title" style="margin-top: 8px;">Lokasi Fakultas Vokasi UNAIR</h1>
             <p class="page-subtitle">Kelola daftar gedung yang tersedia pada form laporan kehilangan, penemuan, dan tempat penyimpanan.</p>
         </div>

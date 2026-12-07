@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T2 · Detail Laporan #{{ $laporan->id }}</span>
+            <span class="badge badge-info">Detail Laporan #{{ $laporan->id }}</span>
             <h1 class="page-title" style="margin-top: 8px;">{{ $laporan->nama_barang }}</h1>
             <p class="page-subtitle">
                 Ditemukan di {{ $laporan->lokasi?->nama_gedung }} — {{ $laporan->detail_lokasi }}
@@ -20,7 +20,7 @@
 
     @if ($laporan->status === \App\Models\LaporanPenemuan::STATUS_MENUNGGU_DITITIPKAN)
         <x-alert type="info" title="Langkah berikutnya: Serahkan barang ke resepsionis">
-            Temuan ini berstatus <strong>Menunggu dititipkan</strong>. Barang dapat diklaim pemilik setelah resepsionis menerima barang fisik (T3).
+            Temuan ini berstatus <strong>Menunggu dititipkan</strong>. Barang dapat diklaim pemilik setelah resepsionis menerima barang fisik.
         </x-alert>
     @endif
 
@@ -28,8 +28,8 @@
         <div class="card">
             <h2 style="margin: 0 0 12px; font-size: 16px;">Informasi Barang Temuan</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Barang:</strong> {{ $laporan->nama_barang }}</p>
-            <p style="margin: 0 0 8px;"><strong>Kategori (M2):</strong> {{ $laporan->kategori?->nama_kategori }}</p>
-            <p style="margin: 0 0 8px;"><strong>Gedung (M1):</strong> {{ $laporan->lokasi?->nama_gedung }}</p>
+            <p style="margin: 0 0 8px;"><strong>Kategori:</strong> {{ $laporan->kategori?->nama_kategori }}</p>
+            <p style="margin: 0 0 8px;"><strong>Gedung:</strong> {{ $laporan->lokasi?->nama_gedung }}</p>
             <p style="margin: 0 0 8px;"><strong>Detail Ruangan / Area:</strong> {{ $laporan->detail_lokasi }}</p>
             <p style="margin: 0;"><strong>Deskripsi:</strong> {{ $laporan->deskripsi }}</p>
         </div>

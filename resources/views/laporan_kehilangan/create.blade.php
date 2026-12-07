@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Buat Laporan Kehilangan — T1')
+@section('title', 'Buat Laporan Kehilangan')
 
 @section('content')
     @php
@@ -11,7 +11,7 @@
 
     <div class="page-header">
         <div>
-            <span class="badge">T1 · Laporan Kehilangan</span>
+            <span class="badge">Laporan Kehilangan</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $isResepsionis ? 'Catat Laporan Kehilangan Langsung' : 'Buat Laporan Kehilangan' }}
             </h1>
@@ -30,7 +30,7 @@
 
             <div class="grid-2">
                 <div class="form-group">
-                    <label for="nama_gedung" class="form-label">Gedung Kejadian (M1)</label>
+                    <label for="nama_gedung" class="form-label">Gedung Kejadian</label>
                     <input
                         id="nama_gedung"
                         type="text"
@@ -175,7 +175,7 @@
 
                         <div class="grid-2">
                             <div class="form-group">
-                                <label class="form-label">Kategori Barang (M2)</label>
+                                <label class="form-label">Kategori Barang</label>
                                 <select name="items[{{ $index }}][kategori_id]" class="form-control" required>
                                     <option value="">-- Pilih Kategori --</option>
                                     @foreach ($kategoris as $kategori)
@@ -241,7 +241,7 @@
 
             <div class="grid-2">
                 <div class="form-group">
-                    <label class="form-label">Kategori Barang (M2)</label>
+                    <label class="form-label">Kategori Barang</label>
                     <select name="items[__INDEX__][kategori_id]" class="form-control" required>
                         <option value="">-- Pilih Kategori --</option>
                         @foreach ($kategoris as $kategori)

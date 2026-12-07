@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">T1 · Detail Laporan #{{ $laporan->id }}</span>
+            <span class="badge">Detail Laporan #{{ $laporan->id }}</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $laporan->lokasi?->nama_gedung }} — {{ $laporan->detail_lokasi }}
             </h1>
@@ -31,7 +31,7 @@
 
         <div class="card">
             <h2 style="margin: 0 0 10px; font-size: 16px;">Lokasi &amp; Catatan Kejadian</h2>
-            <p style="margin: 0 0 6px;"><strong>Gedung (M1):</strong> {{ $laporan->lokasi?->nama_gedung }}</p>
+            <p style="margin: 0 0 6px;"><strong>Gedung:</strong> {{ $laporan->lokasi?->nama_gedung }}</p>
             <p style="margin: 0 0 6px;"><strong>Detail Ruangan / Area:</strong> {{ $laporan->detail_lokasi }}</p>
             <p style="margin: 0;"><strong>Catatan:</strong> {{ $laporan->catatan ?? '—' }}</p>
         </div>
@@ -45,7 +45,7 @@
                     <tr>
                         <th>#</th>
                         <th>Nama Barang</th>
-                        <th>Kategori (M2)</th>
+                        <th>Kategori</th>
                         <th>Ciri-ciri</th>
                         <th>Status</th>
                     </tr>

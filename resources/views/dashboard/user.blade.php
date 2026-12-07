@@ -17,29 +17,29 @@
 
     <div class="grid-3" style="margin-bottom: 20px;">
         <div class="card">
-            <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Kehilangan (T1)</h2>
+            <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Kehilangan</h2>
             <p class="page-subtitle" style="margin-bottom: 12px;">
                 {{ $myLostReports->count() }} laporan terbaru tercatat di akun Anda.
             </p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <x-button variant="primary" size="sm" :href="route('laporan-kehilangan.create')">+ Buat Laporan</x-button>
-                <x-button variant="secondary" size="sm" :href="route('laporan-kehilangan.index')">Semua T1</x-button>
+                <x-button variant="secondary" size="sm" :href="route('laporan-kehilangan.index')">Semua Laporan</x-button>
             </div>
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Penemuan (T2)</h2>
+            <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Penemuan</h2>
             <p class="page-subtitle" style="margin-bottom: 12px;">
                 {{ $myFoundReports->count() }} temuan terbaru yang Anda laporkan.
             </p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <x-button variant="primary" size="sm" :href="route('laporan-penemuan.create')">+ Lapor Penemuan</x-button>
-                <x-button variant="secondary" size="sm" :href="route('laporan-penemuan.index')">Semua T2</x-button>
+                <x-button variant="secondary" size="sm" :href="route('laporan-penemuan.index')">Semua Temuan</x-button>
             </div>
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 6px; font-size: 16px;">Klaim &amp; Riwayat (T4)</h2>
+            <h2 style="margin: 0 0 6px; font-size: 16px;">Klaim &amp; Riwayat</h2>
             <p class="page-subtitle" style="margin-bottom: 12px;">
                 Ajukan klaim pada barang temuan yang tersedia diklaim dan pantau status pemeriksaan resepsionis.
             </p>

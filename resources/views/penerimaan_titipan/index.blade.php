@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Penerimaan Titipan (T3) — Resepsionis')
+@section('title', 'Penerimaan Titipan — Resepsionis')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge">T3 · Penerimaan Titipan</span>
+            <span class="badge">Penerimaan Titipan</span>
             <h1 class="page-title" style="margin-top: 8px;">Penerimaan Titipan Barang Temuan</h1>
             <p class="page-subtitle">
-                Cocokkan barang temuan fisik yang dibawa ke meja layanan dan tentukan tempat penyimpanannya (M3).
+                Cocokkan barang temuan fisik yang dibawa ke meja layanan dan tentukan tempat penyimpanannya.
             </p>
         </div>
         <a href="{{ route('resepsionis.dashboard') }}" class="btn btn-secondary">Kembali ke Dashboard</a>

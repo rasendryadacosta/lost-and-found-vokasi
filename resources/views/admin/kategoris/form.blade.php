@@ -2,12 +2,12 @@
 
 @php($isEdit = $kategori->exists)
 
-@section('title', ($isEdit ? 'Edit' : 'Tambah') . ' Kategori Barang — M2')
+@section('title', ($isEdit ? 'Edit' : 'Tambah') . ' Kategori Barang')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">M2 · Master Kategori</span>
+            <span class="badge badge-info">Data Master</span>
             <h1 class="page-title" style="margin-top: 8px;">{{ $isEdit ? 'Edit kategori' : 'Tambah kategori' }}</h1>
             <p class="page-subtitle">
                 {{ $isEdit ? 'Perbarui informasi dan status data master.' : 'Isi informasi untuk menambah data master.' }}

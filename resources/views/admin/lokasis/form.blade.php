@@ -2,11 +2,11 @@
 
 @php($isEdit = $lokasi->exists)
 
-@section('title', ($isEdit ? 'Ubah' : 'Tambah') . ' Lokasi Gedung — M1')
+@section('title', ($isEdit ? 'Ubah' : 'Tambah') . ' Lokasi Gedung')
 
 @section('content')
     <div class="card card-narrow" style="max-width: 500px;">
-        <span class="badge" style="margin-bottom: 8px;">M1 · Master Lokasi</span>
+        <span class="badge" style="margin-bottom: 8px;">Data Master</span>
         <h1 class="page-title">{{ $isEdit ? 'Ubah Lokasi Gedung' : 'Tambah Lokasi Gedung' }}</h1>
         <p class="page-subtitle" style="margin-bottom: 18px;">
             Gedung yang berstatus aktif akan muncul sebagai pilihan pada form laporan.

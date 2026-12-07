@@ -10,14 +10,14 @@
             <p class="page-subtitle">Halo, {{ auth()->user()->name }}. Pantau laporan langsung, penerimaan titipan, klaim, dan serah terima.</p>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <x-button variant="primary" :href="route('laporan-kehilangan.create')">+ Catat T1 Langsung</x-button>
-            <x-button variant="secondary" :href="route('laporan-penemuan.create')">+ Catat T2 Langsung</x-button>
+            <x-button variant="primary" :href="route('laporan-kehilangan.create')">+ Catat Kehilangan</x-button>
+            <x-button variant="secondary" :href="route('laporan-penemuan.create')">+ Catat Penemuan</x-button>
         </div>
     </div>
 
     <div class="grid-3" style="margin-bottom: 20px;">
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Titipan perlu diterima (T3)</div>
+            <div class="form-hint" style="margin-top: 0;">Titipan perlu diterima</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $pendingTitipanCount }}
             </div>
@@ -29,13 +29,13 @@
                     Lihat Temuan
                 </x-button>
                 <x-button variant="primary" size="sm" :href="route('penerimaan-titipan.index')">
-                    Antrean T3
+                    Antrean Titipan
                 </x-button>
             </div>
         </div>
 
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Klaim perlu diperiksa (T4)</div>
+            <div class="form-hint" style="margin-top: 0;">Klaim perlu diperiksa</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $pendingKlaimCount }}
             </div>
@@ -45,12 +45,12 @@
             @if (Route::has('resepsionis.klaim.index'))
                 <x-button variant="secondary" size="sm" :href="route('resepsionis.klaim.index')">Periksa Klaim</x-button>
             @else
-                <span class="badge badge-netral">Menunggu modul T4</span>
+                <span class="badge badge-netral">Segera hadir</span>
             @endif
         </div>
 
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Siap diserahkan (T5)</div>
+            <div class="form-hint" style="margin-top: 0;">Siap diserahkan</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $readyHandoverCount }}
             </div>
@@ -60,7 +60,7 @@
             @if (Route::has('resepsionis.serah-terima.index'))
                 <x-button variant="secondary" size="sm" :href="route('resepsionis.serah-terima.index')">Serah Terima</x-button>
             @else
-                <span class="badge badge-netral">Menunggu modul T5</span>
+                <span class="badge badge-netral">Segera hadir</span>
             @endif
         </div>
     </div>
@@ -69,7 +69,7 @@
         <div class="card">
             <div class="page-header" style="margin-bottom: 12px; align-items: center;">
                 <h2 style="margin: 0; font-size: 18px;">Antrean Penerimaan Titipan</h2>
-                <a href="{{ route('laporan-penemuan.index') }}" style="font-size: 14px; font-weight: 600;">Semua T2</a>
+                <a href="{{ route('laporan-penemuan.index') }}" style="font-size: 14px; font-weight: 600;">Semua Temuan</a>
             </div>
 
             <div class="table-wrap">
@@ -115,7 +115,7 @@
         <div class="card">
             <div class="page-header" style="margin-bottom: 12px; align-items: center;">
                 <h2 style="margin: 0; font-size: 18px;">Laporan Kehilangan Terbuka Terbaru</h2>
-                <a href="{{ route('laporan-kehilangan.index') }}" style="font-size: 14px; font-weight: 600;">Semua T1</a>
+                <a href="{{ route('laporan-kehilangan.index') }}" style="font-size: 14px; font-weight: 600;">Semua Laporan</a>
             </div>
 
             <div class="table-wrap">

@@ -25,17 +25,17 @@
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 6px; font-size: 16px;">Tiga Data Master (M1–M3)</h2>
+            <h2 style="margin: 0 0 6px; font-size: 16px;">Tiga Data Master</h2>
             <div style="font-size: 14px; font-weight: 600; color: var(--warna-ink); margin: 6px 0 8px;">
                 {{ $lokasiCount }} Lokasi · {{ $kategoriCount }} Kategori · {{ $tempatCount }} Tempat Penyimpanan
             </div>
             <p class="page-subtitle" style="margin-bottom: 12px;">
-                Kelola Lokasi Gedung (M1), Kategori Barang (M2), dan Tempat Penyimpanan (M3).
+                Kelola lokasi gedung, kategori barang, dan tempat penyimpanan.
             </p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <x-button variant="secondary" size="sm" :href="route('admin.lokasis.index')">Kelola M1 Lokasi</x-button>
-                <x-button variant="secondary" size="sm" :href="route('admin.kategoris.index')">Kelola M2 Kategori</x-button>
-                <x-button variant="secondary" size="sm" :href="route('admin.tempat-penyimpanans.index')">Kelola M3 Tempat</x-button>
+                <x-button variant="secondary" size="sm" :href="route('admin.lokasis.index')">Kelola Lokasi</x-button>
+                <x-button variant="secondary" size="sm" :href="route('admin.kategoris.index')">Kelola Kategori</x-button>
+                <x-button variant="secondary" size="sm" :href="route('admin.tempat-penyimpanans.index')">Kelola Tempat</x-button>
             </div>
         </div>
 
@@ -50,7 +50,7 @@
             @if (Route::has('admin.rekap.index'))
                 <x-button variant="secondary" size="sm" :href="route('admin.rekap.index')">Buka Rekap</x-button>
             @else
-                <span class="badge badge-netral">Menunggu modul Rekap</span>
+                <span class="badge badge-netral">Segera hadir</span>
             @endif
         </div>
     </div>
