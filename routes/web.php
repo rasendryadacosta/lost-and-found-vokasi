@@ -3,10 +3,12 @@
 use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\ResepsionisAccountController;
+use App\Http\Controllers\Admin\TempatPenyimpananController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaporanKehilanganController;
 use App\Http\Controllers\LaporanPenemuanController;
+use App\Http\Controllers\PenerimaanTitipanController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,14 +42,21 @@ Route::middleware(['auth', 'role:resepsionis'])->prefix('resepsionis')->name('re
     Route::get('/dashboard', [DashboardController::class, 'resepsionis'])->name('dashboard');
 });
 
-// Rute T1 Laporan Kehilangan untuk User (lapor sendiri) dan Resepsionis (catat laporan langsung).
+// Rute T3 Penerimaan Titipan hanya untuk Resepsionis yang menerima barang fisik di pos gedung.
+Route::middleware(['auth', 'role:resepsionis'])->group(function (): void {
+    Route::get('/penerimaan-titipan', [PenerimaanTitipanController::class, 'index'])->name('penerimaan-titipan.index');
+    Route::get('/penerimaan-titipan/create/{laporanPenemuan}', [PenerimaanTitipanController::class, 'create'])->name('penerimaan-titipan.create');
+    Route::post('/penerimaan-titipan', [PenerimaanTitipanController::class, 'store'])->name('penerimaan-titipan.store');
+    Route::get('/penerimaan-titipan/{penerimaanTitipan}', [PenerimaanTitipanController::class, 'show'])->name('penerimaan-titipan.show');
+});
+
+// Rute T1 & T2 untuk User (lapor sendiri) dan Resepsionis (catat laporan langsung).
 Route::middleware(['auth', 'role:user,resepsionis'])->group(function (): void {
     Route::get('/laporan-kehilangan', [LaporanKehilanganController::class, 'index'])->name('laporan-kehilangan.index');
     Route::get('/laporan-kehilangan/create', [LaporanKehilanganController::class, 'create'])->name('laporan-kehilangan.create');
     Route::post('/laporan-kehilangan', [LaporanKehilanganController::class, 'store'])->name('laporan-kehilangan.store');
     Route::get('/laporan-kehilangan/{laporanKehilangan}', [LaporanKehilanganController::class, 'show'])->name('laporan-kehilangan.show');
 
-    // Rute T2 Laporan Penemuan untuk User (lapor sendiri) dan Resepsionis (catat laporan langsung).
     Route::get('/laporan-penemuan', [LaporanPenemuanController::class, 'index'])->name('laporan-penemuan.index');
     Route::get('/laporan-penemuan/create', [LaporanPenemuanController::class, 'create'])->name('laporan-penemuan.create');
     Route::post('/laporan-penemuan', [LaporanPenemuanController::class, 'store'])->name('laporan-penemuan.store');
@@ -70,4 +79,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::resource('kategoris', KategoriController::class);
     Route::patch('/kategoris/{kategori}/toggle-status', [KategoriController::class, 'toggleStatus'])->name('kategoris.toggle-status');
+
+    Route::resource('tempat-penyimpanans', TempatPenyimpananController::class);
+    Route::patch('/tempat-penyimpanans/{tempatPenyimpanan}/toggle-status', [TempatPenyimpananController::class, 'toggleStatus'])->name('tempat-penyimpanans.toggle-status');
 });
