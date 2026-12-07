@@ -25,8 +25,13 @@
                         <a href="{{ route('laporan-kehilangan.index') }}" class="nav-link">Laporan Kehilangan</a>
                     @endif
 
+                    @if (auth()->user()->hasRole('resepsionis'))
+                        <a href="{{ route('penerimaan-titipan.index') }}" class="nav-link">Penerimaan Titipan</a>
+                    @endif
+
                     @if (auth()->user()->hasRole('admin'))
                         <a href="{{ route('admin.lokasis.index') }}" class="nav-link">M1 Lokasi</a>
+                        <a href="{{ route('admin.tempat-penyimpanans.index') }}" class="nav-link">M3 Penyimpanan</a>
                         <a href="{{ route('admin.resepsionis.index') }}" class="nav-link">Akun Resepsionis</a>
                     @endif
 

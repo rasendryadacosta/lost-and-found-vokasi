@@ -26,7 +26,8 @@
 
         <div class="card">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Penerimaan Titipan (T3)</h2>
-            <p class="page-subtitle">Cocokkan barang fisik dan simpan ke tempat penyimpanan (M3) di gedung terkait.</p>
+            <p class="page-subtitle" style="margin-bottom: 12px;">Cocokkan barang fisik dan simpan ke tempat penyimpanan (M3) di gedung terkait.</p>
+            <a href="{{ route('penerimaan-titipan.index') }}" class="btn btn-primary btn-sm">Buka Penerimaan Titipan</a>
         </div>
 
         <div class="card">

@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\ResepsionisAccountController;
+use App\Http\Controllers\Admin\TempatPenyimpananController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanKehilanganController;
+use App\Http\Controllers\PenerimaanTitipanController;
 use App\Models\LaporanKehilangan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -49,6 +51,14 @@ Route::middleware(['auth', 'role:resepsionis'])->prefix('resepsionis')->name('re
     Route::view('/dashboard', 'dashboard.resepsionis')->name('dashboard');
 });
 
+// Rute T3 Penerimaan Titipan hanya untuk Resepsionis yang menerima barang fisik di pos gedung.
+Route::middleware(['auth', 'role:resepsionis'])->group(function (): void {
+    Route::get('/penerimaan-titipan', [PenerimaanTitipanController::class, 'index'])->name('penerimaan-titipan.index');
+    Route::get('/penerimaan-titipan/create/{laporanPenemuan}', [PenerimaanTitipanController::class, 'create'])->name('penerimaan-titipan.create');
+    Route::post('/penerimaan-titipan', [PenerimaanTitipanController::class, 'store'])->name('penerimaan-titipan.store');
+    Route::get('/penerimaan-titipan/{penerimaanTitipan}', [PenerimaanTitipanController::class, 'show'])->name('penerimaan-titipan.show');
+});
+
 // Rute T1 Laporan Kehilangan untuk User (lapor sendiri) dan Resepsionis (catat laporan langsung).
 Route::middleware(['auth', 'role:user,resepsionis'])->group(function (): void {
     Route::get('/laporan-kehilangan', [LaporanKehilanganController::class, 'index'])->name('laporan-kehilangan.index');
@@ -70,4 +80,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::resource('lokasis', LokasiController::class);
     Route::patch('/lokasis/{lokasi}/toggle-status', [LokasiController::class, 'toggleStatus'])->name('lokasis.toggle-status');
+
+    Route::resource('tempat-penyimpanans', TempatPenyimpananController::class);
+    Route::patch('/tempat-penyimpanans/{tempatPenyimpanan}/toggle-status', [TempatPenyimpananController::class, 'toggleStatus'])->name('tempat-penyimpanans.toggle-status');
 });

@@ -43,4 +43,10 @@ class Kategori extends Model
     {
         return $this->hasMany(DetailLaporanKehilangan::class, 'kategori_id');
     }
+
+    // Hubungkan kategori ke banyak laporan penemuan barang (T2).
+    public function laporanPenemuans(): HasMany
+    {
+        return $this->hasMany(LaporanPenemuan::class, 'kategori_id');
+    }
 }

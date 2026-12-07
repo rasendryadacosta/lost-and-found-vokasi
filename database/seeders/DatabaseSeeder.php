@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    // Jalankan seeder role, akun demo, serta master awal M1 dan M2 secara berurutan.
+    // Jalankan seeder role, akun demo, master M1–M3, serta data awal transaksi demo secara berurutan.
     public function run(): void
     {
         $this->call([
@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             DemoUserSeeder::class,
             LokasiSeeder::class,
             KategoriSeeder::class,
+            TempatPenyimpananSeeder::class,
+            DemoTransactionSeeder::class,
         ]);
     }
 }

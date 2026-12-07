@@ -211,6 +211,7 @@ erDiagram
 
 ### D. Integritas & Pencegahan Transaksi Ganda (PostgreSQL)
 - **M1–M3:** Gunakan `onDelete('restrict')` (atau cek di controller sebelum hapus) agar master yang sudah dipakai transaksi tidak bisa dihapus, dan arahkan ke nonaktifkan (`is_active = false`).
+- **M3 (`tempat_penyimpanans`):** Kombinasi `(lokasi_id, nama_tempat)` diberi constraint `unique()` agar tidak ada nama loker/lemari ganda pada gedung yang sama.
 - **T3 (`penerimaan_titipans`):** `laporan_penemuan_id` diberi constraint `unique()` sehingga satu temuan hanya bisa diterima satu kali.
 - **T4 (`klaims`):** Satu barang temuan hanya boleh memiliki maksimal **1 klaim disetujui** (`disetujui` / `selesai`). Di PostgreSQL, selain validasi + `lockForUpdate()` di dalam `DB::transaction()`, gunakan *partial unique index*:
   ```sql
