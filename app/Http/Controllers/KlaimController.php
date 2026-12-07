@@ -8,6 +8,7 @@ use App\Models\LaporanKehilangan;
 use App\Models\LaporanPenemuan;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +25,7 @@ class KlaimController extends Controller
         $user = $request->user();
         $isResepsionis = $this->isResepsionis($user);
         $search = trim((string) $request->query('q', ''));
+        $status = trim((string) $request->query('status', ''));
 
         $tersedias = LaporanPenemuan::query()
             ->with(['kategori', 'penerimaanTitipan.lokasi'])
@@ -37,19 +39,41 @@ class KlaimController extends Controller
             ->withQueryString();
 
         $riwayatKlaims = Klaim::query()
-            ->with(['laporanPenemuan.kategori', 'laporanPenemuan.penerimaanTitipan.lokasi'])
+            ->with([
+                'laporanPenemuan.kategori',
+                'laporanPenemuan.penerimaanTitipan.lokasi',
+                'pemeriksa',
+                'serahTerima',
+            ])
             // User hanya melihat klaim miliknya, Resepsionis melihat seluruh klaim.
             ->when(! $isResepsionis, fn ($query) => $query->where('user_id', $user->id))
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($search !== '', function ($query) use ($search): void {
+                $pattern = '%'.Str::lower($search).'%';
+                $query->where(function ($subQuery) use ($pattern): void {
+                    $subQuery->whereRaw('LOWER(nama_pengklaim) LIKE ?', [$pattern])
+                        ->orWhereHas('laporanPenemuan', function ($temuanQuery) use ($pattern): void {
+                            $temuanQuery->whereRaw('LOWER(nama_barang) LIKE ?', [$pattern]);
+                        });
+                });
+            })
+            ->orderByRaw("CASE WHEN status = ? THEN 0 ELSE 1 END", [Klaim::STATUS_DIAJUKAN])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate(10, ['*'], 'riwayat_page')
             ->withQueryString();
 
+        $pendingCount = $isResepsionis
+            ? Klaim::query()->where('status', Klaim::STATUS_DIAJUKAN)->count()
+            : 0;
+
         return view('klaim.index', [
             'tersedias' => $tersedias,
             'riwayatKlaims' => $riwayatKlaims,
             'search' => $search,
+            'selectedStatus' => $status,
             'isResepsionis' => $isResepsionis,
+            'pendingCount' => $pendingCount,
         ]);
     }
 
@@ -149,25 +173,131 @@ class KlaimController extends Controller
     public function show(Request $request, Klaim $klaim): View
     {
         $user = $request->user();
+        $isResepsionis = $this->isResepsionis($user);
 
         // User hanya boleh membuka klaim miliknya, Resepsionis boleh membuka semua klaim.
-        if (! $this->isResepsionis($user) && ! $klaim->isOwnedBy($user)) {
+        if (! $isResepsionis && ! $klaim->isOwnedBy($user)) {
             abort(403);
         }
 
         $klaim->load([
             'laporanPenemuan.kategori',
+            'laporanPenemuan.lokasi',
             'laporanPenemuan.penerimaanTitipan.lokasi',
             'laporanPenemuan.penerimaanTitipan.tempatPenyimpanan',
-            'detailKehilangan',
+            'detailKehilangan.kategori',
+            'pengklaim',
             'pencatat',
             'pemeriksa',
-            'serahTerima',
+            'serahTerima.penyerah',
         ]);
 
         return view('klaim.show', [
             'klaim' => $klaim,
+            'isResepsionis' => $isResepsionis,
         ]);
+    }
+
+    // Periksa pengajuan klaim oleh Resepsionis (setujui/tolak) dengan catatan pemeriksa dan penguncian transaksi.
+    public function verifikasi(Request $request, Klaim $klaim): RedirectResponse
+    {
+        $user = $request->user();
+
+        if (! $this->isResepsionis($user)) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'keputusan' => ['required', Rule::in([Klaim::STATUS_DISETUJUI, Klaim::STATUS_DITOLAK])],
+            'catatan_pemeriksaan' => ['required', 'string', 'max:1000'],
+        ], [
+            'keputusan.required' => 'Keputusan pemeriksaan klaim wajib dipilih.',
+            'keputusan.in' => 'Keputusan pemeriksaan hanya boleh Disetujui atau Ditolak.',
+            'catatan_pemeriksaan.required' => 'Catatan pemeriksa wajib diisi.',
+            'catatan_pemeriksaan.max' => 'Catatan pemeriksa maksimal 1000 karakter.',
+        ]);
+
+        $keputusan = $data['keputusan'];
+        $catatan = trim($data['catatan_pemeriksaan']);
+
+        try {
+            DB::transaction(function () use ($klaim, $user, $keputusan, $catatan): void {
+                // Kunci baris klaim dan barang temuan agar tidak terjadi keputusan ganda secara bersamaan.
+                $lockedKlaim = Klaim::query()
+                    ->lockForUpdate()
+                    ->findOrFail($klaim->id);
+
+                if (! $lockedKlaim->isDiajukan()) {
+                    throw ValidationException::withMessages([
+                        'keputusan' => 'Hanya klaim berstatus diajukan yang boleh diperiksa.',
+                    ]);
+                }
+
+                $laporan = LaporanPenemuan::query()
+                    ->lockForUpdate()
+                    ->findOrFail($lockedKlaim->laporan_penemuan_id);
+
+                $now = now();
+
+                if ($keputusan === Klaim::STATUS_DISETUJUI) {
+                    $sudahAdaDisetujui = Klaim::query()
+                        ->where('laporan_penemuan_id', $laporan->id)
+                        ->where('id', '!=', $lockedKlaim->id)
+                        ->whereIn('status', [Klaim::STATUS_DISETUJUI, Klaim::STATUS_SELESAI])
+                        ->exists();
+
+                    if ($laporan->status !== LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM || $sudahAdaDisetujui) {
+                        throw ValidationException::withMessages([
+                            'keputusan' => 'Barang temuan ini sudah memiliki klaim yang disetujui atau tidak lagi tersedia.',
+                        ]);
+                    }
+
+                    $lockedKlaim->update([
+                        'status' => Klaim::STATUS_DISETUJUI,
+                        'verified_by' => $user->id,
+                        'waktu_verifikasi' => $now,
+                        'catatan_pemeriksaan' => $catatan,
+                    ]);
+
+                    $laporan->update([
+                        'status' => LaporanPenemuan::STATUS_MENUNGGU_DIAMBIL,
+                    ]);
+
+                    // Tolak klaim lain yang masih diajukan pada barang temuan yang sama.
+                    Klaim::query()
+                        ->where('laporan_penemuan_id', $laporan->id)
+                        ->where('id', '!=', $lockedKlaim->id)
+                        ->where('status', Klaim::STATUS_DIAJUKAN)
+                        ->update([
+                            'status' => Klaim::STATUS_DITOLAK,
+                            'verified_by' => $user->id,
+                            'waktu_verifikasi' => $now,
+                            'catatan_pemeriksaan' => 'Ditolak otomatis karena klaim lain pada barang yang sama telah disetujui.',
+                        ]);
+
+                    return;
+                }
+
+                $lockedKlaim->update([
+                    'status' => Klaim::STATUS_DITOLAK,
+                    'verified_by' => $user->id,
+                    'waktu_verifikasi' => $now,
+                    'catatan_pemeriksaan' => $catatan,
+                ]);
+            });
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages([
+                'keputusan' => 'Barang temuan ini sudah memiliki klaim yang disetujui.',
+            ]);
+        }
+
+        $pesan = $keputusan === Klaim::STATUS_DISETUJUI
+            ? 'Klaim disetujui. Status barang kini Menunggu diambil dan siap untuk serah terima.'
+            : 'Klaim telah ditolak dengan catatan pemeriksa.';
+
+        return redirect()
+            ->route('klaim.show', $klaim)
+            ->with('success', $pesan);
     }
 
     // Cek apakah akun yang login berperan sebagai Resepsionis (nama role tersimpan di tabel roles).

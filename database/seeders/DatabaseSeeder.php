@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             KategoriSeeder::class,
             TempatPenyimpananSeeder::class,
             DemoTransactionSeeder::class,
+            KlaimSerahTerimaSeeder::class,
         ]);
     }
 }
