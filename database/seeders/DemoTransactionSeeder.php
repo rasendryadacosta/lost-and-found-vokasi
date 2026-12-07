@@ -21,7 +21,7 @@ class DemoTransactionSeeder extends Seeder
 
         $elektronik = Kategori::query()->where('nama_kategori', 'Elektronik')->first();
         $kartu = Kategori::query()->where('nama_kategori', 'Kartu & Dokumen')->first();
-        $botol = Kategori::query()->where('nama_kategori', 'Botol Minum & Perlengkapan')->first();
+        $botol = Kategori::query()->where('nama_kategori', 'Lainnya')->first();
 
         $user1 = User::query()->where('email', 'user1@vokasi.unair.ac.id')->first();
         $user2 = User::query()->where('email', 'user2@vokasi.unair.ac.id')->first();
