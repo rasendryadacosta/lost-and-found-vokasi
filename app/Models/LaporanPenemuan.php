@@ -13,7 +13,7 @@ class LaporanPenemuan extends Model
     public const STATUS_MENUNGGU_DIAMBIL = 'menunggu_diambil';
     public const STATUS_DISERAHKAN = 'diserahkan';
 
-    protected $table = 'laporan_penemuans';
+    protected $table = 'laporan_penemuan';
 
     /**
      * Kolom transaksi laporan penemuan yang boleh diisi massal.

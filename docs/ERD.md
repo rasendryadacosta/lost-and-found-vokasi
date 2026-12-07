@@ -30,7 +30,7 @@ erDiagram
         timestamp updated_at
     }
 
-    lokasis {
+    lokasi {
         bigint id PK
         string nama_gedung UK "M1: Gedung A, Gedung B, Gedung C"
         boolean is_active
@@ -38,7 +38,7 @@ erDiagram
         timestamp updated_at
     }
 
-    kategoris {
+    kategori {
         bigint id PK
         string nama_kategori UK "M2: Elektronik, Kartu, Aksesori, dll."
         boolean is_active
@@ -46,7 +46,7 @@ erDiagram
         timestamp updated_at
     }
 
-    tempat_penyimpanans {
+    tempat_penyimpanan {
         bigint id PK
         bigint lokasi_id FK "M3 -> M1"
         string nama_tempat "Contoh: Loker A-01, Meja Resepsionis C"
@@ -56,7 +56,7 @@ erDiagram
         timestamp updated_at
     }
 
-    laporan_kehilangans {
+    laporan_kehilangan {
         bigint id PK
         bigint user_id FK "Nullable jika pelapor tanpa akun"
         bigint recorded_by FK "Akun User atau Resepsionis pencatat"
@@ -71,7 +71,7 @@ erDiagram
         timestamp updated_at
     }
 
-    detail_laporan_kehilangans {
+    detail_laporan_kehilangan {
         bigint id PK
         bigint laporan_kehilangan_id FK
         bigint kategori_id FK "M2"
@@ -82,7 +82,7 @@ erDiagram
         timestamp updated_at
     }
 
-    laporan_penemuans {
+    laporan_penemuan {
         bigint id PK
         bigint user_id FK "Nullable jika penemu tanpa akun"
         bigint recorded_by FK "Akun User atau Resepsionis pencatat"
@@ -100,7 +100,7 @@ erDiagram
         timestamp updated_at
     }
 
-    penerimaan_titipans {
+    penerimaan_titipan {
         bigint id PK
         bigint laporan_penemuan_id FK,UK "1 laporan temuan = 1 penerimaan"
         bigint tempat_penyimpanan_id FK "M3"
@@ -112,7 +112,7 @@ erDiagram
         timestamp updated_at
     }
 
-    klaims {
+    klaim {
         bigint id PK
         bigint laporan_penemuan_id FK
         bigint detail_laporan_kehilangan_id FK "Nullable, tautan opsional ke T1"
@@ -130,7 +130,7 @@ erDiagram
         timestamp updated_at
     }
 
-    serah_terimas {
+    serah_terima {
         bigint id PK
         bigint klaim_id FK,UK "1 klaim disetujui = 1 serah terima"
         bigint laporan_penemuan_id FK,UK "Cegah serah terima ganda"
@@ -144,29 +144,29 @@ erDiagram
     }
 
     roles ||--o{ users : "memiliki"
-    lokasis ||--o{ tempat_penyimpanans : "memiliki"
+    lokasi ||--o{ tempat_penyimpanan : "memiliki"
 
-    users ||--o{ laporan_kehilangans : "pelapor (user_id) / pencatat (recorded_by)"
-    lokasis ||--o{ laporan_kehilangans : "lokasi kejadian"
-    laporan_kehilangans ||--|{ detail_laporan_kehilangans : "memuat detail barang"
-    kategoris ||--o{ detail_laporan_kehilangans : "mengelompokkan"
+    users ||--o{ laporan_kehilangan : "pelapor (user_id) / pencatat (recorded_by)"
+    lokasi ||--o{ laporan_kehilangan : "lokasi kejadian"
+    laporan_kehilangan ||--|{ detail_laporan_kehilangan : "memuat detail barang"
+    kategori ||--o{ detail_laporan_kehilangan : "mengelompokkan"
 
-    users ||--o{ laporan_penemuans : "penemu (user_id) / pencatat (recorded_by)"
-    lokasis ||--o{ laporan_penemuans : "lokasi temuan"
-    kategoris ||--o{ laporan_penemuans : "mengelompokkan"
+    users ||--o{ laporan_penemuan : "penemu (user_id) / pencatat (recorded_by)"
+    lokasi ||--o{ laporan_penemuan : "lokasi temuan"
+    kategori ||--o{ laporan_penemuan : "mengelompokkan"
 
-    laporan_penemuans ||--o| penerimaan_titipans : "diterima di pos (T3)"
-    tempat_penyimpanans ||--o{ penerimaan_titipans : "disimpan di"
-    lokasis ||--o{ penerimaan_titipans : "gedung penitipan"
-    users ||--o{ penerimaan_titipans : "diterima oleh (received_by)"
+    laporan_penemuan ||--o| penerimaan_titipan : "diterima di pos (T3)"
+    tempat_penyimpanan ||--o{ penerimaan_titipan : "disimpan di"
+    lokasi ||--o{ penerimaan_titipan : "gedung penitipan"
+    users ||--o{ penerimaan_titipan : "diterima oleh (received_by)"
 
-    laporan_penemuans ||--o{ klaims : "diajukan klaim (T4)"
-    detail_laporan_kehilangans ||--o{ klaims : "ditautkan opsional"
-    users ||--o{ klaims : "pengklaim / pencatat / verifikator"
+    laporan_penemuan ||--o{ klaim : "diajukan klaim (T4)"
+    detail_laporan_kehilangan ||--o{ klaim : "ditautkan opsional"
+    users ||--o{ klaim : "pengklaim / pencatat / verifikator"
 
-    klaims ||--o| serah_terimas : "diselesaikan lewat (T5)"
-    laporan_penemuans ||--o| serah_terimas : "diserahkan sekali"
-    users ||--o{ serah_terimas : "diserahkan oleh (handed_over_by)"
+    klaim ||--o| serah_terima : "diselesaikan lewat (T5)"
+    laporan_penemuan ||--o| serah_terima : "diserahkan sekali"
+    users ||--o{ serah_terima : "diserahkan oleh (handed_over_by)"
 ```
 
 ---
@@ -176,29 +176,29 @@ erDiagram
 | Kelompok | Tabel | Keterangan | PIC |
 |---|---|---|---|
 | **RBAC** | `roles`, `users` | Role disimpan di database (`user`, `resepsionis`, `admin`) | Alvito |
-| **M1** | `lokasis` | Gedung A, Gedung B, Gedung C (`is_active`) | Alvito |
-| **M2** | `kategoris` | Kategori barang untuk filter & rekap (`is_active`) | Daffa |
-| **M3** | `tempat_penyimpanans` | Tempat penyimpanan per gedung (`lokasi_id` → `lokasis.id`) | Fadhil |
-| **T1** | `laporan_kehilangans`, `detail_laporan_kehilangans` | Header + detail barang hilang (`DB::transaction()`) | Alvito |
-| **T2** | `laporan_penemuans` | Laporan barang temuan (online atau langsung via Resepsionis) | Daffa |
-| **T3** | `penerimaan_titipans` | Pencatatan barang fisik masuk pos oleh Resepsionis | Fadhil |
-| **T4** | `klaims` | Pengajuan & verifikasi klaim kepemilikan | Fakhri |
-| **T5** | `serah_terimas` | Penyerahan barang ke pemilik & penutupan status | Fakhri |
+| **M1** | `lokasi` | Gedung A, Gedung B, Gedung C (`is_active`) | Alvito |
+| **M2** | `kategori` | Kategori barang untuk filter & rekap (`is_active`) | Daffa |
+| **M3** | `tempat_penyimpanan` | Tempat penyimpanan per gedung (`lokasi_id` → `lokasi.id`) | Fadhil |
+| **T1** | `laporan_kehilangan`, `detail_laporan_kehilangan` | Header + detail barang hilang (`DB::transaction()`) | Alvito |
+| **T2** | `laporan_penemuan` | Laporan barang temuan (online atau langsung via Resepsionis) | Daffa |
+| **T3** | `penerimaan_titipan` | Pencatatan barang fisik masuk pos oleh Resepsionis | Fadhil |
+| **T4** | `klaim` | Pengajuan & verifikasi klaim kepemilikan | Fakhri |
+| **T5** | `serah_terima` | Penyerahan barang ke pemilik & penutupan status | Fakhri |
 
 ---
 
 ## 3. Aturan Penting Skema & Status
 
 ### A. Penamaan Status yang Disepakati
-1. **`laporan_penemuans.status`:**
+1. **`laporan_penemuan.status`:**
    - `menunggu_dititipkan` *(awal saat T2 dibuat)*
    - `tersedia_diklaim` *(setelah T3 Penerimaan Titipan dicatat)*
    - `menunggu_diambil` *(setelah ada 1 klaim berstatus `disetujui` di T4)*
    - `diserahkan` *(setelah T5 Serah Terima dicatat)*
-2. **`klaims.status`:**
+2. **`klaim.status`:**
    - `diajukan` → `disetujui` → `selesai` *(setelah T5)*, atau `diajukan` → `ditolak` *(barang tetap `tersedia_diklaim` jika belum ada klaim disetujui lain)*.
-3. **`detail_laporan_kehilangans.status` & `laporan_kehilangans.status`:**
-   - `terbuka` *(awal saat T1)* → `selesai` *(ketika klaim yang tertaut diselesaikan di T5; header `laporan_kehilangans` menjadi `selesai` jika semua detailnya `selesai`)*.
+3. **`detail_laporan_kehilangan.status` & `laporan_kehilangan.status`:**
+   - `terbuka` *(awal saat T1)* → `selesai` *(ketika klaim yang tertaut diselesaikan di T5; header `laporan_kehilangan` menjadi `selesai` jika semua detailnya `selesai`)*.
 
 ### B. Konvensi Teknis Bersama
 - **Role & Middleware:** Nilai `roles.name` menggunakan huruf kecil `user`, `resepsionis`, `admin` dengan alias middleware `role` (contoh: `middleware('role:admin')`).
@@ -211,26 +211,26 @@ erDiagram
 
 ### D. Integritas & Pencegahan Transaksi Ganda (PostgreSQL)
 - **M1–M3:** Gunakan `onDelete('restrict')` (atau cek di controller sebelum hapus) agar master yang sudah dipakai transaksi tidak bisa dihapus, dan arahkan ke nonaktifkan (`is_active = false`).
-- **M3 (`tempat_penyimpanans`):** Kombinasi `(lokasi_id, nama_tempat)` diberi constraint `unique()` agar tidak ada nama loker/lemari ganda pada gedung yang sama.
-- **T3 (`penerimaan_titipans`):** `laporan_penemuan_id` diberi constraint `unique()` sehingga satu temuan hanya bisa diterima satu kali.
-- **T4 (`klaims`):** Satu barang temuan hanya boleh memiliki maksimal **1 klaim disetujui** (`disetujui` / `selesai`). Di PostgreSQL, selain validasi + `lockForUpdate()` di dalam `DB::transaction()`, gunakan *partial unique index*:
+- **M3 (`tempat_penyimpanan`):** Kombinasi `(lokasi_id, nama_tempat)` diberi constraint `unique()` agar tidak ada nama loker/lemari ganda pada gedung yang sama.
+- **T3 (`penerimaan_titipan`):** `laporan_penemuan_id` diberi constraint `unique()` sehingga satu temuan hanya bisa diterima satu kali.
+- **T4 (`klaim`):** Satu barang temuan hanya boleh memiliki maksimal **1 klaim disetujui** (`disetujui` / `selesai`). Di PostgreSQL, selain validasi + `lockForUpdate()` di dalam `DB::transaction()`, gunakan *partial unique index*:
   ```sql
   CREATE UNIQUE INDEX klaims_one_approved_per_temuan
-  ON klaims (laporan_penemuan_id)
+  ON klaim (laporan_penemuan_id)
   WHERE status IN ('disetujui', 'selesai');
   ```
-- **T5 (`serah_terimas`):** `klaim_id` dan `laporan_penemuan_id` masing-masing diberi constraint `unique()` untuk mencegah serah terima ganda.
+- **T5 (`serah_terima`):** `klaim_id` dan `laporan_penemuan_id` masing-masing diberi constraint `unique()` untuk mencegah serah terima ganda.
 
 ---
 
 ## 4. Urutan Eksekusi Migration
 Agar foreign key tidak error saat `php artisan migrate`, urutkan pembuatan/timestamp migration sebagai berikut:
 1. `roles` & perubahan `users` (`role_id`, `phone`, `is_active`) — **Alvito**
-2. `lokasis` (M1) — **Alvito**
-3. `kategoris` (M2) — **Daffa**
-4. `tempat_penyimpanans` (M3, butuh `lokasis`) — **Fadhil**
-5. `laporan_kehilangans` & `detail_laporan_kehilangans` (T1, butuh `users`, `lokasis`, `kategoris`) — **Alvito**
-6. `laporan_penemuans` (T2, butuh `users`, `lokasis`, `kategoris`) — **Daffa**
-7. `penerimaan_titipans` (T3, butuh `laporan_penemuans`, `tempat_penyimpanans`, `lokasis`, `users`) — **Fadhil**
-8. `klaims` (T4, butuh `laporan_penemuans`, `detail_laporan_kehilangans`, `users`) — **Fakhri**
-9. `serah_terimas` (T5, butuh `klaims`, `laporan_penemuans`, `users`) — **Fakhri**
+2. `lokasi` (M1) — **Alvito**
+3. `kategori` (M2) — **Daffa**
+4. `tempat_penyimpanan` (M3, butuh `lokasi`) — **Fadhil**
+5. `laporan_kehilangan` & `detail_laporan_kehilangan` (T1, butuh `users`, `lokasi`, `kategori`) — **Alvito**
+6. `laporan_penemuan` (T2, butuh `users`, `lokasi`, `kategori`) — **Daffa**
+7. `penerimaan_titipan` (T3, butuh `laporan_penemuan`, `tempat_penyimpanan`, `lokasi`, `users`) — **Fadhil**
+8. `klaim` (T4, butuh `laporan_penemuan`, `detail_laporan_kehilangan`, `users`) — **Fakhri**
+9. `serah_terima` (T5, butuh `klaim`, `laporan_penemuan`, `users`) — **Fakhri**

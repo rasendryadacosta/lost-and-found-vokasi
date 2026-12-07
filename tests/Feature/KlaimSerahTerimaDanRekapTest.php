@@ -245,7 +245,7 @@ class KlaimSerahTerimaDanRekapTest extends TestCase
             ->assertRedirect('/resepsionis/serah-terima')
             ->assertSessionHasErrors('klaim_id');
 
-        $this->assertDatabaseCount('serah_terimas', 1);
+        $this->assertDatabaseCount('serah_terima', 1);
     }
 
     public function test_admin_rekap_displays_query_builder_aggregations_and_seeder_works(): void

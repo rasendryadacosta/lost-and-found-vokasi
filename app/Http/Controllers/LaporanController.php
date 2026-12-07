@@ -16,7 +16,7 @@ class LaporanController extends Controller
         $filters = $request->validate([
             'tanggal_mulai' => ['nullable', 'date'],
             'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
-            'lokasi_id' => ['nullable', 'integer', 'exists:lokasis,id'],
+            'lokasi_id' => ['nullable', 'integer', 'exists:lokasi,id'],
         ], [
             'tanggal_mulai.date' => 'Format tanggal mulai tidak valid.',
             'tanggal_selesai.date' => 'Format tanggal selesai tidak valid.',
@@ -30,14 +30,14 @@ class LaporanController extends Controller
         $lokasiId = isset($filters['lokasi_id']) && $filters['lokasi_id'] !== '' ? (int) $filters['lokasi_id'] : null;
 
         // Rekap jumlah klaim per status menggunakan Query Builder (join, groupBy, count).
-        $klaimPerStatusRaw = DB::table('klaims')
-            ->join('laporan_penemuans', 'laporan_penemuans.id', '=', 'klaims.laporan_penemuan_id')
-            ->when($tanggalMulai, fn ($query) => $query->whereDate('klaims.created_at', '>=', $tanggalMulai))
-            ->when($tanggalSelesai, fn ($query) => $query->whereDate('klaims.created_at', '<=', $tanggalSelesai))
-            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuans.lokasi_id', $lokasiId))
-            ->select('klaims.status')
-            ->selectRaw('COUNT(klaims.id) as total_klaim')
-            ->groupBy('klaims.status')
+        $klaimPerStatusRaw = DB::table('klaim')
+            ->join('laporan_penemuan', 'laporan_penemuan.id', '=', 'klaim.laporan_penemuan_id')
+            ->when($tanggalMulai, fn ($query) => $query->whereDate('klaim.created_at', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn ($query) => $query->whereDate('klaim.created_at', '<=', $tanggalSelesai))
+            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuan.lokasi_id', $lokasiId))
+            ->select('klaim.status')
+            ->selectRaw('COUNT(klaim.id) as total_klaim')
+            ->groupBy('klaim.status')
             ->get()
             ->keyBy('status');
 
@@ -56,58 +56,58 @@ class LaporanController extends Controller
         });
 
         // Rekap jumlah klaim per kategori barang menggunakan Query Builder (join, groupBy, count).
-        $klaimPerKategori = DB::table('klaims')
-            ->join('laporan_penemuans', 'laporan_penemuans.id', '=', 'klaims.laporan_penemuan_id')
-            ->join('kategoris', 'kategoris.id', '=', 'laporan_penemuans.kategori_id')
-            ->when($tanggalMulai, fn ($query) => $query->whereDate('klaims.created_at', '>=', $tanggalMulai))
-            ->when($tanggalSelesai, fn ($query) => $query->whereDate('klaims.created_at', '<=', $tanggalSelesai))
-            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuans.lokasi_id', $lokasiId))
-            ->select('kategoris.id', 'kategoris.nama_kategori')
-            ->selectRaw('COUNT(klaims.id) as total_klaim')
-            ->selectRaw('SUM(CASE WHEN klaims.status = ? THEN 1 ELSE 0 END) as diajukan', [Klaim::STATUS_DIAJUKAN])
-            ->selectRaw('SUM(CASE WHEN klaims.status = ? THEN 1 ELSE 0 END) as disetujui', [Klaim::STATUS_DISETUJUI])
-            ->selectRaw('SUM(CASE WHEN klaims.status = ? THEN 1 ELSE 0 END) as ditolak', [Klaim::STATUS_DITOLAK])
-            ->selectRaw('SUM(CASE WHEN klaims.status = ? THEN 1 ELSE 0 END) as selesai', [Klaim::STATUS_SELESAI])
-            ->groupBy('kategoris.id', 'kategoris.nama_kategori')
+        $klaimPerKategori = DB::table('klaim')
+            ->join('laporan_penemuan', 'laporan_penemuan.id', '=', 'klaim.laporan_penemuan_id')
+            ->join('kategori', 'kategori.id', '=', 'laporan_penemuan.kategori_id')
+            ->when($tanggalMulai, fn ($query) => $query->whereDate('klaim.created_at', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn ($query) => $query->whereDate('klaim.created_at', '<=', $tanggalSelesai))
+            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuan.lokasi_id', $lokasiId))
+            ->select('kategori.id', 'kategori.nama_kategori')
+            ->selectRaw('COUNT(klaim.id) as total_klaim')
+            ->selectRaw('SUM(CASE WHEN klaim.status = ? THEN 1 ELSE 0 END) as diajukan', [Klaim::STATUS_DIAJUKAN])
+            ->selectRaw('SUM(CASE WHEN klaim.status = ? THEN 1 ELSE 0 END) as disetujui', [Klaim::STATUS_DISETUJUI])
+            ->selectRaw('SUM(CASE WHEN klaim.status = ? THEN 1 ELSE 0 END) as ditolak', [Klaim::STATUS_DITOLAK])
+            ->selectRaw('SUM(CASE WHEN klaim.status = ? THEN 1 ELSE 0 END) as selesai', [Klaim::STATUS_SELESAI])
+            ->groupBy('kategori.id', 'kategori.nama_kategori')
             ->orderByDesc('total_klaim')
-            ->orderBy('kategoris.nama_kategori')
+            ->orderBy('kategori.nama_kategori')
             ->get();
 
         // Rekap barang temuan diterima titipan & diserahkan per kategori barang (join, groupBy, count).
-        $temuanPerKategori = DB::table('laporan_penemuans')
-            ->join('kategoris', 'kategoris.id', '=', 'laporan_penemuans.kategori_id')
-            ->leftJoin('penerimaan_titipans', 'penerimaan_titipans.laporan_penemuan_id', '=', 'laporan_penemuans.id')
-            ->leftJoin('serah_terimas', 'serah_terimas.laporan_penemuan_id', '=', 'laporan_penemuans.id')
-            ->when($tanggalMulai, fn ($query) => $query->whereDate('laporan_penemuans.waktu_ditemukan', '>=', $tanggalMulai))
-            ->when($tanggalSelesai, fn ($query) => $query->whereDate('laporan_penemuans.waktu_ditemukan', '<=', $tanggalSelesai))
-            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuans.lokasi_id', $lokasiId))
-            ->select('kategoris.id', 'kategoris.nama_kategori')
-            ->selectRaw('COUNT(laporan_penemuans.id) as total_temuan')
-            ->selectRaw('COUNT(penerimaan_titipans.id) as total_diterima')
-            ->selectRaw('COUNT(serah_terimas.id) as total_diserahkan')
-            ->groupBy('kategoris.id', 'kategoris.nama_kategori')
+        $temuanPerKategori = DB::table('laporan_penemuan')
+            ->join('kategori', 'kategori.id', '=', 'laporan_penemuan.kategori_id')
+            ->leftJoin('penerimaan_titipan', 'penerimaan_titipan.laporan_penemuan_id', '=', 'laporan_penemuan.id')
+            ->leftJoin('serah_terima', 'serah_terima.laporan_penemuan_id', '=', 'laporan_penemuan.id')
+            ->when($tanggalMulai, fn ($query) => $query->whereDate('laporan_penemuan.waktu_ditemukan', '>=', $tanggalMulai))
+            ->when($tanggalSelesai, fn ($query) => $query->whereDate('laporan_penemuan.waktu_ditemukan', '<=', $tanggalSelesai))
+            ->when($lokasiId !== null, fn ($query) => $query->where('laporan_penemuan.lokasi_id', $lokasiId))
+            ->select('kategori.id', 'kategori.nama_kategori')
+            ->selectRaw('COUNT(laporan_penemuan.id) as total_temuan')
+            ->selectRaw('COUNT(penerimaan_titipan.id) as total_diterima')
+            ->selectRaw('COUNT(serah_terima.id) as total_diserahkan')
+            ->groupBy('kategori.id', 'kategori.nama_kategori')
             ->orderByDesc('total_temuan')
-            ->orderBy('kategoris.nama_kategori')
+            ->orderBy('kategori.nama_kategori')
             ->get();
 
         // Rekap barang temuan dan serah terima per gedung (M1) dengan Query Builder.
-        $rekapPerGedung = DB::table('lokasis')
-            ->leftJoin('laporan_penemuans', function ($join) use ($tanggalMulai, $tanggalSelesai): void {
-                $join->on('laporan_penemuans.lokasi_id', '=', 'lokasis.id');
+        $rekapPerGedung = DB::table('lokasi')
+            ->leftJoin('laporan_penemuan', function ($join) use ($tanggalMulai, $tanggalSelesai): void {
+                $join->on('laporan_penemuan.lokasi_id', '=', 'lokasi.id');
                 if ($tanggalMulai) {
-                    $join->whereDate('laporan_penemuans.waktu_ditemukan', '>=', $tanggalMulai);
+                    $join->whereDate('laporan_penemuan.waktu_ditemukan', '>=', $tanggalMulai);
                 }
                 if ($tanggalSelesai) {
-                    $join->whereDate('laporan_penemuans.waktu_ditemukan', '<=', $tanggalSelesai);
+                    $join->whereDate('laporan_penemuan.waktu_ditemukan', '<=', $tanggalSelesai);
                 }
             })
-            ->leftJoin('serah_terimas', 'serah_terimas.laporan_penemuan_id', '=', 'laporan_penemuans.id')
-            ->when($lokasiId !== null, fn ($query) => $query->where('lokasis.id', $lokasiId))
-            ->select('lokasis.id', 'lokasis.nama_gedung')
-            ->selectRaw('COUNT(laporan_penemuans.id) as total_temuan')
-            ->selectRaw('COUNT(serah_terimas.id) as total_diserahkan')
-            ->groupBy('lokasis.id', 'lokasis.nama_gedung')
-            ->orderBy('lokasis.nama_gedung')
+            ->leftJoin('serah_terima', 'serah_terima.laporan_penemuan_id', '=', 'laporan_penemuan.id')
+            ->when($lokasiId !== null, fn ($query) => $query->where('lokasi.id', $lokasiId))
+            ->select('lokasi.id', 'lokasi.nama_gedung')
+            ->selectRaw('COUNT(laporan_penemuan.id) as total_temuan')
+            ->selectRaw('COUNT(serah_terima.id) as total_diserahkan')
+            ->groupBy('lokasi.id', 'lokasi.nama_gedung')
+            ->orderBy('lokasi.nama_gedung')
             ->get();
 
         $totalKlaim = $klaimPerStatus->sum('total_klaim');

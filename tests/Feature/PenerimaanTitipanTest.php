@@ -148,7 +148,7 @@ class PenerimaanTitipanTest extends TestCase
             ->assertRedirect("/penerimaan-titipan/create/{$temuan->id}")
             ->assertSessionHasErrors('tempat_penyimpanan_id');
 
-        $this->assertDatabaseCount('penerimaan_titipans', 0);
+        $this->assertDatabaseCount('penerimaan_titipan', 0);
 
         // Catat penerimaan pertama yang sah.
         $this->actingAs($resepsionis)
@@ -176,7 +176,7 @@ class PenerimaanTitipanTest extends TestCase
             ->assertRedirect('/penerimaan-titipan')
             ->assertSessionHasErrors('laporan_penemuan_id');
 
-        $this->assertDatabaseCount('penerimaan_titipans', 1);
+        $this->assertDatabaseCount('penerimaan_titipan', 1);
     }
 
     public function test_t3_index_filters_by_search_and_lokasi(): void

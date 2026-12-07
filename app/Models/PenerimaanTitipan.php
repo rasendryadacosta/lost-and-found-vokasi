@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PenerimaanTitipan extends Model
 {
-    protected $table = 'penerimaan_titipans';
+    protected $table = 'penerimaan_titipan';
 
     /**
      * Kolom transaksi T3 penerimaan titipan yang boleh diisi massal.

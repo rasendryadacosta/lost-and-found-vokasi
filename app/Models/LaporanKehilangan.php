@@ -11,7 +11,7 @@ class LaporanKehilangan extends Model
     public const STATUS_TERBUKA = 'terbuka';
     public const STATUS_SELESAI = 'selesai';
 
-    protected $table = 'laporan_kehilangans';
+    protected $table = 'laporan_kehilangan';
 
     /**
      * Kolom header laporan kehilangan yang boleh diisi massal.

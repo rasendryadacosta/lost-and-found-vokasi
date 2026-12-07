@@ -92,7 +92,7 @@ class TempatPenyimpananMasterTest extends TestCase
             ->assertRedirect('/admin/tempat-penyimpanans')
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('tempat_penyimpanans', ['id' => $tempat->id]);
+        $this->assertDatabaseMissing('tempat_penyimpanan', ['id' => $tempat->id]);
     }
 
     public function test_admin_cannot_assign_inactive_gedung_to_new_tempat_penyimpanan(): void
@@ -110,7 +110,7 @@ class TempatPenyimpananMasterTest extends TestCase
             ->assertRedirect('/admin/tempat-penyimpanans/create')
             ->assertSessionHasErrors('lokasi_id');
 
-        $this->assertDatabaseCount('tempat_penyimpanans', 0);
+        $this->assertDatabaseCount('tempat_penyimpanan', 0);
     }
 
     public function test_tempat_penyimpanan_used_by_penerimaan_titipan_cannot_be_deleted(): void
@@ -151,7 +151,7 @@ class TempatPenyimpananMasterTest extends TestCase
             ->assertRedirect('/admin/tempat-penyimpanans')
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('tempat_penyimpanans', ['id' => $tempat->id]);
+        $this->assertDatabaseHas('tempat_penyimpanan', ['id' => $tempat->id]);
     }
 
     public function test_tempat_penyimpanan_seeder_is_idempotent(): void
@@ -160,10 +160,10 @@ class TempatPenyimpananMasterTest extends TestCase
         $this->seed(TempatPenyimpananSeeder::class);
         $this->seed(TempatPenyimpananSeeder::class);
 
-        $this->assertDatabaseCount('tempat_penyimpanans', 7);
-        $this->assertDatabaseHas('tempat_penyimpanans', ['nama_tempat' => 'Loker A-01']);
-        $this->assertDatabaseHas('tempat_penyimpanans', ['nama_tempat' => 'Loker B-01']);
-        $this->assertDatabaseHas('tempat_penyimpanans', ['nama_tempat' => 'Loker C-01']);
+        $this->assertDatabaseCount('tempat_penyimpanan', 7);
+        $this->assertDatabaseHas('tempat_penyimpanan', ['nama_tempat' => 'Loker A-01']);
+        $this->assertDatabaseHas('tempat_penyimpanan', ['nama_tempat' => 'Loker B-01']);
+        $this->assertDatabaseHas('tempat_penyimpanan', ['nama_tempat' => 'Loker C-01']);
     }
 
     public function test_master_tempat_penyimpanan_list_is_paginated(): void

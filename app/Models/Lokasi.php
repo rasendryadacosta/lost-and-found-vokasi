@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
 
 class Lokasi extends Model
 {
-    protected $table = 'lokasis';
+    protected $table = 'lokasi';
 
     /**
      * Kolom master lokasi gedung yang boleh diisi massal.
@@ -72,7 +72,7 @@ class Lokasi extends Model
         }
 
         // Cek tabel lain secara aman jika migration anggota lain sudah digabungkan.
-        foreach (['tempat_penyimpanans', 'laporan_penemuans', 'penerimaan_titipans'] as $table) {
+        foreach (['tempat_penyimpanan', 'laporan_penemuan', 'penerimaan_titipan'] as $table) {
             if (Schema::hasTable($table) && DB::table($table)->where('lokasi_id', $this->id)->exists()) {
                 return true;
             }

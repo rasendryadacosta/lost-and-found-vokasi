@@ -99,7 +99,7 @@ class LaporanPenemuanTest extends TestCase
             ->assertRedirect('/laporan-penemuan/create')
             ->assertSessionHasErrors('kategori_id');
 
-        $this->assertDatabaseCount('laporan_penemuans', 0);
+        $this->assertDatabaseCount('laporan_penemuan', 0);
     }
 
     public function test_user_can_only_view_own_reports_while_resepsionis_records_walk_in_and_views_all(): void
@@ -194,6 +194,6 @@ class LaporanPenemuanTest extends TestCase
             ->assertRedirect('/admin/kategoris')
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('kategoris', ['id' => $kategori->id]);
+        $this->assertDatabaseHas('kategori', ['id' => $kategori->id]);
     }
 }

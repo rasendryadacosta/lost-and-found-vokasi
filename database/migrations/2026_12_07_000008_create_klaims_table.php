@@ -7,17 +7,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel T4 klaims untuk pengajuan dan pemeriksaan klaim kepemilikan sesuai docs/ERD.md.
+    // Buat tabel T4 klaim untuk pengajuan dan pemeriksaan klaim kepemilikan sesuai docs/ERD.md.
     public function up(): void
     {
-        Schema::create('klaims', function (Blueprint $table): void {
+        Schema::create('klaim', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('laporan_penemuan_id')
-                ->constrained('laporan_penemuans')
+                ->constrained('laporan_penemuan')
                 ->restrictOnDelete();
             $table->foreignId('detail_laporan_kehilangan_id')
                 ->nullable()
-                ->constrained('detail_laporan_kehilangans')
+                ->constrained('detail_laporan_kehilangan')
                 ->nullOnDelete();
             $table->foreignId('user_id')
                 ->nullable()
@@ -43,14 +43,14 @@ return new class extends Migration
         // Cegah lebih dari satu klaim disetujui untuk satu barang temuan di level database.
         DB::statement(
             "CREATE UNIQUE INDEX klaims_one_approved_per_temuan
-            ON klaims (laporan_penemuan_id)
+            ON klaim (laporan_penemuan_id)
             WHERE status IN ('disetujui', 'selesai')"
         );
     }
 
-    // Hapus tabel klaims saat rollback, indeks parsial ikut terhapus bersama tabelnya.
+    // Hapus tabel klaim saat rollback, indeks parsial ikut terhapus bersama tabelnya.
     public function down(): void
     {
-        Schema::dropIfExists('klaims');
+        Schema::dropIfExists('klaim');
     }
 };

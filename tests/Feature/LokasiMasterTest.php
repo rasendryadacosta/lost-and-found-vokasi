@@ -73,7 +73,7 @@ class LokasiMasterTest extends TestCase
             ->assertRedirect('/admin/lokasis')
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('lokasis', ['id' => $lokasi->id]);
+        $this->assertDatabaseMissing('lokasi', ['id' => $lokasi->id]);
     }
 
     public function test_lokasi_used_by_laporan_kehilangan_cannot_be_deleted(): void
@@ -104,7 +104,7 @@ class LokasiMasterTest extends TestCase
             ->assertRedirect('/admin/lokasis')
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('lokasis', ['id' => $lokasi->id]);
+        $this->assertDatabaseHas('lokasi', ['id' => $lokasi->id]);
     }
 
     public function test_lokasi_and_kategori_seeders_are_idempotent(): void
@@ -114,10 +114,10 @@ class LokasiMasterTest extends TestCase
         $this->seed(KategoriSeeder::class);
         $this->seed(KategoriSeeder::class);
 
-        $this->assertDatabaseCount('lokasis', 3);
-        $this->assertDatabaseHas('lokasis', ['nama_gedung' => 'Gedung A']);
-        $this->assertDatabaseHas('lokasis', ['nama_gedung' => 'Gedung B']);
-        $this->assertDatabaseHas('lokasis', ['nama_gedung' => 'Gedung C']);
-        $this->assertDatabaseCount('kategoris', 6);
+        $this->assertDatabaseCount('lokasi', 3);
+        $this->assertDatabaseHas('lokasi', ['nama_gedung' => 'Gedung A']);
+        $this->assertDatabaseHas('lokasi', ['nama_gedung' => 'Gedung B']);
+        $this->assertDatabaseHas('lokasi', ['nama_gedung' => 'Gedung C']);
+        $this->assertDatabaseCount('kategori', 6);
     }
 }

@@ -6,20 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel T3 penerimaan_titipans dengan constraint unik per laporan temuan untuk mencegah penerimaan ganda.
+    // Buat tabel T3 penerimaan_titipan dengan constraint unik per laporan temuan untuk mencegah penerimaan ganda.
     public function up(): void
     {
-        Schema::create('penerimaan_titipans', function (Blueprint $table): void {
+        Schema::create('penerimaan_titipan', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('laporan_penemuan_id')
                 ->unique()
-                ->constrained('laporan_penemuans')
+                ->constrained('laporan_penemuan')
                 ->restrictOnDelete();
             $table->foreignId('tempat_penyimpanan_id')
-                ->constrained('tempat_penyimpanans')
+                ->constrained('tempat_penyimpanan')
                 ->restrictOnDelete();
             $table->foreignId('lokasi_id')
-                ->constrained('lokasis')
+                ->constrained('lokasi')
                 ->restrictOnDelete();
             $table->foreignId('received_by')
                 ->constrained('users')
@@ -30,9 +30,9 @@ return new class extends Migration
         });
     }
 
-    // Hapus tabel T3 penerimaan_titipans saat rollback.
+    // Hapus tabel T3 penerimaan_titipan saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('penerimaan_titipans');
+        Schema::dropIfExists('penerimaan_titipan');
     }
 };

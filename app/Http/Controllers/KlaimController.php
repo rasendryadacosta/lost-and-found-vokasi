@@ -105,7 +105,7 @@ class KlaimController extends Controller
         $detailIds = $this->detailKehilanganOptions($user)->pluck('id')->all();
 
         $data = $request->validate([
-            'laporan_penemuan_id' => ['required', 'integer', 'exists:laporan_penemuans,id'],
+            'laporan_penemuan_id' => ['required', 'integer', 'exists:laporan_penemuan,id'],
             'detail_laporan_kehilangan_id' => ['nullable', 'integer', Rule::in($detailIds)],
             // Nama dan kontak pengklaim hanya diisi manual oleh Resepsionis untuk pemilik tanpa akun.
             'nama_pengklaim' => [$isResepsionis ? 'required' : 'nullable', 'string', 'max:255'],

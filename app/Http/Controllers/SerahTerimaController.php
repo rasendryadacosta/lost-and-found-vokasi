@@ -113,7 +113,7 @@ class SerahTerimaController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'klaim_id' => ['required', 'integer', 'exists:klaims,id'],
+            'klaim_id' => ['required', 'integer', 'exists:klaim,id'],
             'nama_penerima' => ['required', 'string', 'max:255'],
             'kontak_penerima' => ['nullable', 'string', 'max:30'],
             'waktu_serah_terima' => ['required', 'date'],

@@ -9,7 +9,7 @@ return new class extends Migration
     // Buat tabel header dan detail T1 Laporan Kehilangan sesuai docs/ERD.md.
     public function up(): void
     {
-        Schema::create('laporan_kehilangans', function (Blueprint $table): void {
+        Schema::create('laporan_kehilangan', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')
                 ->nullable()
@@ -19,7 +19,7 @@ return new class extends Migration
                 ->constrained('users')
                 ->restrictOnDelete();
             $table->foreignId('lokasi_id')
-                ->constrained('lokasis')
+                ->constrained('lokasi')
                 ->restrictOnDelete();
             $table->string('detail_lokasi');
             $table->timestamp('waktu_kejadian');
@@ -30,13 +30,13 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('detail_laporan_kehilangans', function (Blueprint $table): void {
+        Schema::create('detail_laporan_kehilangan', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('laporan_kehilangan_id')
-                ->constrained('laporan_kehilangans')
+                ->constrained('laporan_kehilangan')
                 ->cascadeOnDelete();
             $table->foreignId('kategori_id')
-                ->constrained('kategoris')
+                ->constrained('kategori')
                 ->restrictOnDelete();
             $table->string('nama_barang');
             $table->text('ciri_barang');
@@ -48,7 +48,7 @@ return new class extends Migration
     // Hapus tabel detail terlebih dahulu sebelum tabel header saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('detail_laporan_kehilangans');
-        Schema::dropIfExists('laporan_kehilangans');
+        Schema::dropIfExists('detail_laporan_kehilangan');
+        Schema::dropIfExists('laporan_kehilangan');
     }
 };

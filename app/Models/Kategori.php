@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Schema;
 
 class Kategori extends Model
 {
-    protected $table = 'kategoris';
+    protected $table = 'kategori';
 
     /**
      * Kolom master kategori barang yang boleh diisi massal.
@@ -59,7 +59,7 @@ class Kategori extends Model
             return true;
         }
 
-        if (Schema::hasTable('laporan_penemuans') && DB::table('laporan_penemuans')->where('kategori_id', $this->id)->exists()) {
+        if (Schema::hasTable('laporan_penemuan') && DB::table('laporan_penemuan')->where('kategori_id', $this->id)->exists()) {
             return true;
         }
 

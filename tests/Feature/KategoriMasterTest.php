@@ -89,7 +89,7 @@ class KategoriMasterTest extends TestCase
             ->assertRedirect('/admin/kategoris')
             ->assertSessionHas('success');
 
-        $this->assertDatabaseMissing('kategoris', ['id' => $kategori->id]);
+        $this->assertDatabaseMissing('kategori', ['id' => $kategori->id]);
     }
 
     public function test_kategori_used_by_laporan_kehilangan_cannot_be_deleted(): void
@@ -121,7 +121,7 @@ class KategoriMasterTest extends TestCase
             ->assertRedirect('/admin/kategoris')
             ->assertSessionHas('error');
 
-        $this->assertDatabaseHas('kategoris', ['id' => $kategori->id]);
+        $this->assertDatabaseHas('kategori', ['id' => $kategori->id]);
     }
 
     public function test_kategori_seeder_is_idempotent(): void
@@ -129,7 +129,7 @@ class KategoriMasterTest extends TestCase
         $this->seed(KategoriSeeder::class);
         $this->seed(KategoriSeeder::class);
 
-        $this->assertDatabaseCount('kategoris', 6);
-        $this->assertDatabaseHas('kategoris', ['nama_kategori' => 'Elektronik']);
+        $this->assertDatabaseCount('kategori', 6);
+        $this->assertDatabaseHas('kategori', ['nama_kategori' => 'Elektronik']);
     }
 }

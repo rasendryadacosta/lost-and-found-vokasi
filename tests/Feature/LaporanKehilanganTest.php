@@ -63,13 +63,13 @@ class LaporanKehilanganTest extends TestCase
         $this->assertSame('08123456789', $laporan->kontak_pelapor);
         $this->assertSame('terbuka', $laporan->status);
 
-        $this->assertDatabaseCount('detail_laporan_kehilangans', 2);
-        $this->assertDatabaseHas('detail_laporan_kehilangans', [
+        $this->assertDatabaseCount('detail_laporan_kehilangan', 2);
+        $this->assertDatabaseHas('detail_laporan_kehilangan', [
             'laporan_kehilangan_id' => $laporan->id,
             'nama_barang' => 'Flashdisk SanDisk 32GB',
             'status' => 'terbuka',
         ]);
-        $this->assertDatabaseHas('detail_laporan_kehilangans', [
+        $this->assertDatabaseHas('detail_laporan_kehilangan', [
             'laporan_kehilangan_id' => $laporan->id,
             'nama_barang' => 'KTM UNAIR',
             'status' => 'terbuka',
@@ -124,8 +124,8 @@ class LaporanKehilanganTest extends TestCase
             ->assertRedirect('/laporan-kehilangan/create')
             ->assertSessionHasErrors('items.1.ciri_barang');
 
-        $this->assertDatabaseCount('laporan_kehilangans', 0);
-        $this->assertDatabaseCount('detail_laporan_kehilangans', 0);
+        $this->assertDatabaseCount('laporan_kehilangan', 0);
+        $this->assertDatabaseCount('detail_laporan_kehilangan', 0);
     }
 
     public function test_user_can_only_view_own_reports_while_resepsionis_can_record_walk_in_and_view_all(): void

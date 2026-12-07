@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SerahTerima extends Model
 {
-    protected $table = 'serah_terimas';
+    protected $table = 'serah_terima';
 
     /**
      * Kolom serah terima barang yang boleh diisi massal.

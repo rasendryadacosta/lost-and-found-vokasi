@@ -6,18 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel T5 serah_terimas untuk mencatat penyerahan barang ke pemilik sesuai docs/ERD.md.
+    // Buat tabel T5 serah_terima untuk mencatat penyerahan barang ke pemilik sesuai docs/ERD.md.
     public function up(): void
     {
-        Schema::create('serah_terimas', function (Blueprint $table): void {
+        Schema::create('serah_terima', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('klaim_id')
                 ->unique()
-                ->constrained('klaims')
+                ->constrained('klaim')
                 ->restrictOnDelete();
             $table->foreignId('laporan_penemuan_id')
                 ->unique()
-                ->constrained('laporan_penemuans')
+                ->constrained('laporan_penemuan')
                 ->restrictOnDelete();
             $table->foreignId('handed_over_by')
                 ->constrained('users')
@@ -30,9 +30,9 @@ return new class extends Migration
         });
     }
 
-    // Hapus tabel serah_terimas saat rollback.
+    // Hapus tabel serah_terima saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('serah_terimas');
+        Schema::dropIfExists('serah_terima');
     }
 };

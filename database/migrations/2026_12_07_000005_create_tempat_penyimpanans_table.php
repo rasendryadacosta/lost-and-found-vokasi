@@ -6,13 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel M3 tempat_penyimpanans yang terhubung ke tabel M1 lokasis.
+    // Buat tabel M3 tempat_penyimpanan yang terhubung ke tabel M1 lokasi.
     public function up(): void
     {
-        Schema::create('tempat_penyimpanans', function (Blueprint $table): void {
+        Schema::create('tempat_penyimpanan', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('lokasi_id')
-                ->constrained('lokasis')
+                ->constrained('lokasi')
                 ->restrictOnDelete();
             $table->string('nama_tempat', 100);
             $table->text('keterangan')->nullable();
@@ -23,9 +23,9 @@ return new class extends Migration
         });
     }
 
-    // Hapus tabel M3 tempat_penyimpanans saat rollback.
+    // Hapus tabel M3 tempat_penyimpanan saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('tempat_penyimpanans');
+        Schema::dropIfExists('tempat_penyimpanan');
     }
 };

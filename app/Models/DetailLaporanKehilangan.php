@@ -10,7 +10,7 @@ class DetailLaporanKehilangan extends Model
     public const STATUS_TERBUKA = 'terbuka';
     public const STATUS_SELESAI = 'selesai';
 
-    protected $table = 'detail_laporan_kehilangans';
+    protected $table = 'detail_laporan_kehilangan';
 
     /**
      * Kolom detail barang hilang yang boleh diisi massal.

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TempatPenyimpanan extends Model
 {
-    protected $table = 'tempat_penyimpanans';
+    protected $table = 'tempat_penyimpanan';
 
     /**
      * Kolom master M3 tempat penyimpanan yang boleh diisi massal.

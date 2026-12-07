@@ -6,15 +6,15 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel transaksi T2 laporan_penemuans sesuai urutan migration di docs/ERD.md.
+    // Buat tabel transaksi T2 laporan_penemuan sesuai urutan migration di docs/ERD.md.
     public function up(): void
     {
-        Schema::create('laporan_penemuans', function (Blueprint $table): void {
+        Schema::create('laporan_penemuan', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('recorded_by')->constrained('users')->restrictOnDelete();
-            $table->foreignId('lokasi_id')->constrained('lokasis')->restrictOnDelete();
-            $table->foreignId('kategori_id')->constrained('kategoris')->restrictOnDelete();
+            $table->foreignId('lokasi_id')->constrained('lokasi')->restrictOnDelete();
+            $table->foreignId('kategori_id')->constrained('kategori')->restrictOnDelete();
             $table->string('nama_barang', 150);
             $table->text('deskripsi')->nullable();
             $table->string('detail_lokasi', 255);
@@ -29,9 +29,9 @@ return new class extends Migration
         });
     }
 
-    // Hapus tabel laporan_penemuans saat rollback.
+    // Hapus tabel laporan_penemuan saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('laporan_penemuans');
+        Schema::dropIfExists('laporan_penemuan');
     }
 };

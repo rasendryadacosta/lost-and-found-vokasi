@@ -103,7 +103,7 @@ class PenerimaanTitipanController extends Controller
             ->all();
 
         $data = $request->validate([
-            'laporan_penemuan_id' => ['required', 'integer', 'exists:laporan_penemuans,id'],
+            'laporan_penemuan_id' => ['required', 'integer', 'exists:laporan_penemuan,id'],
             'tempat_penyimpanan_id' => ['required', 'integer', Rule::in($activeTempatIds)],
             'waktu_penerimaan' => ['required', 'date'],
             'catatan' => ['nullable', 'string', 'max:1000'],

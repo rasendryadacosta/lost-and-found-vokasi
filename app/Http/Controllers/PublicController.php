@@ -17,7 +17,7 @@ class PublicController extends Controller
     // Tampilkan halaman beranda publik dengan ringkasan barang temuan siap diklaim dan kehilangan terbuka.
     public function home(): View
     {
-        $recentFoundItems = Schema::hasTable('laporan_penemuans')
+        $recentFoundItems = Schema::hasTable('laporan_penemuan')
             ? LaporanPenemuan::query()
                 ->with(['lokasi', 'kategori'])
                 ->where('status', LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM)
@@ -27,7 +27,7 @@ class PublicController extends Controller
                 ->get()
             : collect();
 
-        $openLostReports = Schema::hasTable('laporan_kehilangans')
+        $openLostReports = Schema::hasTable('laporan_kehilangan')
             ? LaporanKehilangan::query()
                 ->with(['lokasi', 'details.kategori'])
                 ->where('status', LaporanKehilangan::STATUS_TERBUKA)
@@ -114,13 +114,13 @@ class PublicController extends Controller
 
         $laporanPenemuan->load(['lokasi', 'kategori']);
 
-        // Ambil gedung penitipan dari T3 jika tabel penerimaan_titipans sudah tersedia.
+        // Ambil gedung penitipan dari T3 jika tabel penerimaan_titipan sudah tersedia.
         $gedungPengambilan = $laporanPenemuan->lokasi?->nama_gedung;
-        if (Schema::hasTable('penerimaan_titipans')) {
-            $titipanLokasi = DB::table('penerimaan_titipans')
-                ->join('lokasis', 'lokasis.id', '=', 'penerimaan_titipans.lokasi_id')
-                ->where('penerimaan_titipans.laporan_penemuan_id', $laporanPenemuan->id)
-                ->value('lokasis.nama_gedung');
+        if (Schema::hasTable('penerimaan_titipan')) {
+            $titipanLokasi = DB::table('penerimaan_titipan')
+                ->join('lokasi', 'lokasi.id', '=', 'penerimaan_titipan.lokasi_id')
+                ->where('penerimaan_titipan.laporan_penemuan_id', $laporanPenemuan->id)
+                ->value('lokasi.nama_gedung');
 
             if ($titipanLokasi) {
                 $gedungPengambilan = $titipanLokasi;

@@ -10,10 +10,10 @@ Pelapor memilih gedung sesuai master lokasi (M1) dan mengisi detail ruangan atau
 
 | No | Nama Lengkap | Peran | Tanggung Jawab Utama | Master | Transaksi |
 |---|---|---|---|---|---|
-| 1 | **Shafrie Alvito Wimala Rasendrya** | Anggota 1 (Ketua) | Pengelolaan repository & branch, autentikasi, RBAC (`roles`, middleware `role`), kelola akun resepsionis, seeder akun demo | M1 (`lokasis`) | T1 (`laporan_kehilangans`, `detail_laporan_kehilangans`) |
-| 2 | **Muhammad Daffa Aqilah** | Anggota 2 | Layout Blade, halaman publik (Guest), daftar barang, dashboard per role | M2 (`kategoris`) | T2 (`laporan_penemuans`) |
-| 3 | **Moch Ikhsan Fadhil Firmansyah** | Anggota 3 | Dokumentasi ERD, pengujian otomatis (PHPUnit), penyusunan README | M3 (`tempat_penyimpanans`) | T3 (`penerimaan_titipans`) |
-| 4 | **Fakhri Maulana** | Anggota 4 | Laporan rekap dengan Query Builder, review pull request | — | T4 (`klaims`), T5 (`serah_terimas`) |
+| 1 | **Shafrie Alvito Wimala Rasendrya** | Anggota 1 (Ketua) | Pengelolaan repository & branch, autentikasi, RBAC (`roles`, middleware `role`), kelola akun resepsionis, seeder akun demo | M1 (`lokasi`) | T1 (`laporan_kehilangan`, `detail_laporan_kehilangan`) |
+| 2 | **Muhammad Daffa Aqilah** | Anggota 2 | Layout Blade, halaman publik (Guest), daftar barang, dashboard per role | M2 (`kategori`) | T2 (`laporan_penemuan`) |
+| 3 | **Moch Ikhsan Fadhil Firmansyah** | Anggota 3 | Dokumentasi ERD, pengujian otomatis (PHPUnit), penyusunan README | M3 (`tempat_penyimpanan`) | T3 (`penerimaan_titipan`) |
+| 4 | **Fakhri Maulana** | Anggota 4 | Laporan rekap dengan Query Builder, review pull request | — | T4 (`klaim`), T5 (`serah_terima`) |
 
 ---
 
@@ -23,11 +23,11 @@ Dokumentasi lengkap diagram ERD (Mermaid), daftar tabel, relasi Eloquent, aturan
 
 Ringkasan relasi inti:
 - `roles` 1 — N `users`
-- `lokasis` (M1) 1 — N `tempat_penyimpanans` (M3)
-- `lokasis` (M1) 1 — N `laporan_kehilangans` (T1) 1 — N `detail_laporan_kehilangans` (N — 1 `kategoris` M2)
-- `lokasis` (M1) & `kategoris` (M2) 1 — N `laporan_penemuans` (T2) 1 — 0..1 `penerimaan_titipans` (T3)
-- `tempat_penyimpanans` (M3) & `lokasis` (M1) 1 — N `penerimaan_titipans` (T3)
-- `laporan_penemuans` (T2) 1 — N `klaims` (T4) 1 — 0..1 `serah_terimas` (T5)
+- `lokasi` (M1) 1 — N `tempat_penyimpanan` (M3)
+- `lokasi` (M1) 1 — N `laporan_kehilangan` (T1) 1 — N `detail_laporan_kehilangan` (N — 1 `kategori` M2)
+- `lokasi` (M1) & `kategori` (M2) 1 — N `laporan_penemuan` (T2) 1 — 0..1 `penerimaan_titipan` (T3)
+- `tempat_penyimpanan` (M3) & `lokasi` (M1) 1 — N `penerimaan_titipan` (T3)
+- `laporan_penemuan` (T2) 1 — N `klaim` (T4) 1 — 0..1 `serah_terima` (T5)
 
 ---
 
@@ -57,16 +57,16 @@ Keterangan kode: **C** = Create, **R** = Read, **U** = Update, **D** = Delete, *
 ## 4. Daftar Data Master & Transaksi
 
 ### Data Master
-1. **M1 — Lokasi Fakultas Vokasi (`lokasis`)**: Daftar gedung aktif (`Gedung A`, `Gedung B`, `Gedung C`). Mendukung CRUD, pencarian, pagination, nonaktif (`is_active`), serta pencegahan hapus jika sudah dirujuk transaksi atau M3.
-2. **M2 — Kategori Barang (`kategoris`)**: Pengelompokan jenis barang (Elektronik, Kartu & Dokumen, Tas & Dompet, Kunci, Aksesori, Botol Minum & Perlengkapan).
-3. **M3 — Tempat Penyimpanan (`tempat_penyimpanans`)**: Daftar loker/lemari/meja penyimpanan yang terhubung ke gedung M1 melalui relasi `belongsTo(Lokasi::class)`. Mendukung CRUD, filter gedung, pencarian, pagination, nonaktif status, validasi unik per gedung, serta pencegahan hapus jika sudah digunakan pada T3.
+1. **M1 — Lokasi Fakultas Vokasi (`lokasi`)**: Daftar gedung aktif (`Gedung A`, `Gedung B`, `Gedung C`). Mendukung CRUD, pencarian, pagination, nonaktif (`is_active`), serta pencegahan hapus jika sudah dirujuk transaksi atau M3.
+2. **M2 — Kategori Barang (`kategori`)**: Pengelompokan jenis barang (Elektronik, Kartu & Dokumen, Tas & Dompet, Kunci, Aksesori, Botol Minum & Perlengkapan).
+3. **M3 — Tempat Penyimpanan (`tempat_penyimpanan`)**: Daftar loker/lemari/meja penyimpanan yang terhubung ke gedung M1 melalui relasi `belongsTo(Lokasi::class)`. Mendukung CRUD, filter gedung, pencarian, pagination, nonaktif status, validasi unik per gedung, serta pencegahan hapus jika sudah digunakan pada T3.
 
 ### Lima Transaksi
-1. **T1 — Laporan Kehilangan (`laporan_kehilangans` & `detail_laporan_kehilangans`)**: Transaksi header–detail menggunakan `DB::transaction()`. Satu kejadian kehilangan dapat memuat satu atau beberapa detail barang.
-2. **T2 — Laporan Penemuan (`laporan_penemuans`)**: Pencatatan barang temuan (online oleh User maupun langsung di meja layanan oleh Resepsionis) dengan status awal `menunggu_dititipkan`.
-3. **T3 — Penerimaan Titipan (`penerimaan_titipans`)**: Resepsionis mencocokkan barang temuan fisik, memilih tempat penyimpanan M3, lalu sistem mencatat gedung penitipan, akun penerima (`received_by`), dan waktu penerimaan dalam `DB::transaction()` + `lockForUpdate()`, sekaligus mengubah status temuan menjadi `tersedia_diklaim` dan mencegah penerimaan ganda.
-4. **T4 — Klaim Kepemilikan (`klaims`)**: Pengajuan klaim oleh User atau pencatatan langsung oleh Resepsionis, diikuti verifikasi bukti (`disetujui` / `ditolak`) dengan batas maksimal 1 klaim disetujui per barang temuan.
-5. **T5 — Serah Terima Barang (`serah_terimas`)**: Penyerahan barang untuk klaim yang disetujui, mengubah status barang menjadi `diserahkan`, klaim menjadi `selesai`, serta menutup detail laporan kehilangan yang tertaut.
+1. **T1 — Laporan Kehilangan (`laporan_kehilangan` & `detail_laporan_kehilangan`)**: Transaksi header–detail menggunakan `DB::transaction()`. Satu kejadian kehilangan dapat memuat satu atau beberapa detail barang.
+2. **T2 — Laporan Penemuan (`laporan_penemuan`)**: Pencatatan barang temuan (online oleh User maupun langsung di meja layanan oleh Resepsionis) dengan status awal `menunggu_dititipkan`.
+3. **T3 — Penerimaan Titipan (`penerimaan_titipan`)**: Resepsionis mencocokkan barang temuan fisik, memilih tempat penyimpanan M3, lalu sistem mencatat gedung penitipan, akun penerima (`received_by`), dan waktu penerimaan dalam `DB::transaction()` + `lockForUpdate()`, sekaligus mengubah status temuan menjadi `tersedia_diklaim` dan mencegah penerimaan ganda.
+4. **T4 — Klaim Kepemilikan (`klaim`)**: Pengajuan klaim oleh User atau pencatatan langsung oleh Resepsionis, diikuti verifikasi bukti (`disetujui` / `ditolak`) dengan batas maksimal 1 klaim disetujui per barang temuan.
+5. **T5 — Serah Terima Barang (`serah_terima`)**: Penyerahan barang untuk klaim yang disetujui, mengubah status barang menjadi `diserahkan`, klaim menjadi `selesai`, serta menutup detail laporan kehilangan yang tertaut.
 
 ---
 

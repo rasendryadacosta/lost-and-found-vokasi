@@ -6,11 +6,11 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Siapkan tabel dasar M2 kategoris sebagai prasyarat foreign key kategori_id pada detail T1.
+    // Siapkan tabel dasar M2 kategori sebagai prasyarat foreign key kategori_id pada detail T1.
     public function up(): void
     {
-        if (! Schema::hasTable('kategoris')) {
-            Schema::create('kategoris', function (Blueprint $table): void {
+        if (! Schema::hasTable('kategori')) {
+            Schema::create('kategori', function (Blueprint $table): void {
                 $table->id();
                 $table->string('nama_kategori')->unique();
                 $table->boolean('is_active')->default(true);
@@ -19,9 +19,9 @@ return new class extends Migration
         }
     }
 
-    // Hapus tabel kategoris saat rollback.
+    // Hapus tabel kategori saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('kategoris');
+        Schema::dropIfExists('kategori');
     }
 };

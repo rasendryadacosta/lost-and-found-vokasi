@@ -13,7 +13,7 @@ class Klaim extends Model
     public const STATUS_DITOLAK = 'ditolak';
     public const STATUS_SELESAI = 'selesai';
 
-    protected $table = 'klaims';
+    protected $table = 'klaim';
 
     /**
      * Kolom klaim kepemilikan yang boleh diisi massal.

@@ -6,10 +6,10 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // Buat tabel M1 lokasis untuk menyimpan daftar gedung Fakultas Vokasi UNAIR.
+    // Buat tabel M1 lokasi untuk menyimpan daftar gedung Fakultas Vokasi UNAIR.
     public function up(): void
     {
-        Schema::create('lokasis', function (Blueprint $table): void {
+        Schema::create('lokasi', function (Blueprint $table): void {
             $table->id();
             $table->string('nama_gedung')->unique();
             $table->boolean('is_active')->default(true);
@@ -17,9 +17,9 @@ return new class extends Migration
         });
     }
 
-    // Hapus tabel M1 lokasis saat rollback.
+    // Hapus tabel M1 lokasi saat rollback.
     public function down(): void
     {
-        Schema::dropIfExists('lokasis');
+        Schema::dropIfExists('lokasi');
     }
 };
