@@ -32,7 +32,7 @@ class LaporanKehilanganTest extends TestCase
 
         $response = $this->actingAs($user)->post('/laporan-kehilangan', [
             'nama_gedung' => 'gedung c',
-            'detail_lokasi' => 'LAB RKPL Lantai 2',
+            'detail_lokasi' => 'Lab RKPL Lantai 1',
             'waktu_kejadian' => '2026-12-07T10:30',
             'nama_pelapor' => '',
             'kontak_pelapor' => '',
@@ -58,7 +58,7 @@ class LaporanKehilanganTest extends TestCase
         $this->assertSame($user->id, $laporan->user_id);
         $this->assertSame($user->id, $laporan->recorded_by);
         $this->assertSame($gedungC->id, $laporan->lokasi_id);
-        $this->assertSame('LAB RKPL Lantai 2', $laporan->detail_lokasi);
+        $this->assertSame('Lab RKPL Lantai 1', $laporan->detail_lokasi);
         $this->assertSame('Alvito', $laporan->nama_pelapor);
         $this->assertSame('08123456789', $laporan->kontak_pelapor);
         $this->assertSame('terbuka', $laporan->status);
@@ -140,7 +140,7 @@ class LaporanKehilanganTest extends TestCase
             'user_id' => $userB->id,
             'recorded_by' => $userB->id,
             'lokasi_id' => $gedungB->id,
-            'detail_lokasi' => 'Kantin Gedung B',
+            'detail_lokasi' => 'Lab Bahasa Lantai 3',
             'waktu_kejadian' => now(),
             'nama_pelapor' => 'User B',
             'kontak_pelapor' => '081111111111',

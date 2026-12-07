@@ -73,7 +73,7 @@
                         value="{{ old('detail_lokasi') }}"
                         class="form-control"
                         required
-                        placeholder="Contoh: Kelas 203, LAB RKPL, atau Parkiran"
+                        placeholder="Contoh: Lab RKPL Lantai 1, Lab Bahasa Lantai 3, atau Aula"
                     >
                     @error('detail_lokasi')
                         <div class="field-error">{{ $message }}</div>

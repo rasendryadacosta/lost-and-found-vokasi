@@ -204,7 +204,7 @@ class PenerimaanTitipanTest extends TestCase
             'lokasi_id' => $gedungB->id,
             'kategori_id' => $kategori->id,
             'nama_barang' => 'Jam Tangan Casio',
-            'detail_lokasi' => 'Kantin Gedung B',
+            'detail_lokasi' => 'Lab Bahasa Lantai 3',
             'waktu_ditemukan' => now()->subHour(),
             'nama_penemu' => 'Siti',
             'status' => LaporanPenemuan::STATUS_MENUNGGU_DITITIPKAN,

@@ -80,7 +80,7 @@
                         <x-form.input
                             name="detail_lokasi"
                             label="Ruangan atau area"
-                            placeholder="Contoh: Area lobi, Ruang 203, Tangga"
+                            placeholder="Contoh: Lab AI Lantai 1, Lab Bahasa Lantai 3, atau Aula"
                             required
                         />
                     </div>

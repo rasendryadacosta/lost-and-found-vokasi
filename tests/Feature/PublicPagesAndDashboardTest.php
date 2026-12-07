@@ -239,10 +239,10 @@ class PublicPagesAndDashboardTest extends TestCase
             'lokasi_id' => $gedungB->id,
             'kategori_id' => $kategori->id,
             'nama_barang' => 'KTM Mahasiswa',
-            'deskripsi' => 'KTM UNAIR ditemukan di kantin',
-            'detail_lokasi' => 'Kantin B',
+            'deskripsi' => 'KTM UNAIR ditemukan di Lab Bahasa',
+            'detail_lokasi' => 'Lab Bahasa Lantai 3',
             'waktu_ditemukan' => now(),
-            'nama_penemu' => 'Petugas Kantin',
+            'nama_penemu' => 'Petugas Lobi B',
             'status' => LaporanPenemuan::STATUS_MENUNGGU_DITITIPKAN,
         ]);
 

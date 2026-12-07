@@ -36,7 +36,7 @@ class DemoTransactionSeeder extends Seeder
         LaporanPenemuan::query()->firstOrCreate(
             [
                 'nama_barang' => 'Flashdisk Kingston 64GB',
-                'detail_lokasi' => 'Lab RKPL Lantai 2',
+                'detail_lokasi' => 'Lab RKPL Lantai 1',
             ],
             [
                 'user_id' => $user1->id,
@@ -74,7 +74,7 @@ class DemoTransactionSeeder extends Seeder
         $temuanSudahTitip = LaporanPenemuan::query()->firstOrCreate(
             [
                 'nama_barang' => 'KTM Fakultas Vokasi UNAIR',
-                'detail_lokasi' => 'Kantin Gedung B',
+                'detail_lokasi' => 'Lab Bahasa Lantai 3',
             ],
             [
                 'user_id' => $user2->id,
