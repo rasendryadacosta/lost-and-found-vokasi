@@ -1,0 +1,117 @@
+@extends('layouts.app')
+
+@section('title', 'Daftar Laporan Penemuan — T2')
+
+@section('content')
+    <div class="page-header">
+        <div>
+            <span class="badge badge-info">T2 · Laporan Penemuan</span>
+            <h1 class="page-title" style="margin-top: 8px;">
+                {{ $isResepsionis ? 'Semua Laporan Penemuan' : 'Laporan Penemuan Saya' }}
+            </h1>
+            <p class="page-subtitle">
+                {{ $isResepsionis ? 'Daftar barang temuan dari User maupun pencatatan langsung di meja resepsionis.' : 'Pantau status barang temuan yang sudah Anda laporkan.' }}
+            </p>
+        </div>
+        <x-button variant="primary" :href="route('laporan-penemuan.create')">+ Lapor penemuan</x-button>
+    </div>
+
+    <div class="card">
+        <form method="GET" action="{{ route('laporan-penemuan.index') }}" class="search-bar">
+            <input
+                type="text"
+                name="q"
+                value="{{ $search }}"
+                class="form-control"
+                placeholder="Cari barang, detail ruang, atau penemu..."
+            >
+
+            <select name="lokasi_id" class="form-control" style="max-width: 180px;">
+                <option value="">Semua Gedung</option>
+                @foreach ($lokasis as $lokasi)
+                    <option value="{{ $lokasi->id }}" @selected((string) $selectedLokasiId === (string) $lokasi->id)>
+                        {{ $lokasi->nama_gedung }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="kategori_id" class="form-control" style="max-width: 190px;">
+                <option value="">Semua Kategori</option>
+                @foreach ($kategoris as $kategori)
+                    <option value="{{ $kategori->id }}" @selected((string) $selectedKategoriId === (string) $kategori->id)>
+                        {{ $kategori->nama_kategori }}
+                    </option>
+                @endforeach
+            </select>
+
+            <select name="status" class="form-control" style="max-width: 190px;">
+                <option value="">Semua Status</option>
+                <option value="menunggu_dititipkan" @selected($selectedStatus === 'menunggu_dititipkan')>Menunggu dititipkan</option>
+                <option value="tersedia_diklaim" @selected($selectedStatus === 'tersedia_diklaim')>Tersedia diklaim</option>
+                <option value="menunggu_diambil" @selected($selectedStatus === 'menunggu_diambil')>Menunggu diambil</option>
+                <option value="diserahkan" @selected($selectedStatus === 'diserahkan')>Diserahkan</option>
+            </select>
+
+            <x-button type="submit" variant="secondary">Filter</x-button>
+            @if ($search !== '' || $selectedLokasiId || $selectedKategoriId || $selectedStatus)
+                <x-button variant="secondary" :href="route('laporan-penemuan.index')">Reset</x-button>
+            @endif
+        </form>
+
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Waktu Ditemukan</th>
+                        <th>Barang &amp; Kategori</th>
+                        <th>Lokasi Temuan</th>
+                        <th>Penemu</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($laporans as $laporan)
+                        <tr>
+                            <td>{{ $laporan->waktu_ditemukan?->format('d M Y, H:i') }}</td>
+                            <td>
+                                <strong>{{ $laporan->nama_barang }}</strong>
+                                <div class="form-hint">{{ $laporan->kategori?->nama_kategori }}</div>
+                            </td>
+                            <td>
+                                <strong>{{ $laporan->lokasi?->nama_gedung }}</strong><br>
+                                <span class="page-subtitle" style="font-size: 13px;">{{ $laporan->detail_lokasi }}</span>
+                            </td>
+                            <td>
+                                {{ $laporan->nama_penemu }}
+                                @if ($laporan->user_id === null)
+                                    <div class="form-hint">Via Resepsionis ({{ $laporan->pencatat?->name }})</div>
+                                @endif
+                            </td>
+                            <td>
+                                <x-status-badge :status="$laporan->status" />
+                            </td>
+                            <td>
+                                <x-button variant="secondary" size="sm" :href="route('laporan-penemuan.show', $laporan)">
+                                    Detail
+                                </x-button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--warna-muted); padding: 24px;">
+                                Belum ada laporan penemuan yang sesuai.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if ($laporans->hasPages())
+            <div class="pagination-wrap">
+                {{ $laporans->links() }}
+            </div>
+        @endif
+    </div>
+@endsection
