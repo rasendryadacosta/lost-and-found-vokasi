@@ -15,7 +15,13 @@
     <div class="grid-3">
         <div class="card">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Kehilangan (T1)</h2>
-            <p class="page-subtitle">Laporkan satu atau beberapa barang yang hilang beserta gedung dan detail ruangannya.</p>
+            <p class="page-subtitle" style="margin-bottom: 12px;">
+                Laporkan satu atau beberapa barang yang hilang beserta gedung dan detail ruangannya.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="{{ route('laporan-kehilangan.create') }}" class="btn btn-primary btn-sm">+ Buat Laporan</a>
+                <a href="{{ route('laporan-kehilangan.index') }}" class="btn btn-secondary btn-sm">Riwayat Saya</a>
+            </div>
         </div>
 
         <div class="card">

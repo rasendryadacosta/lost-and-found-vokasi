@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    // Buat tabel header dan detail T1 Laporan Kehilangan sesuai docs/ERD.md.
+    public function up(): void
+    {
+        Schema::create('laporan_kehilangans', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('user_id')
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
+            $table->foreignId('recorded_by')
+                ->constrained('users')
+                ->restrictOnDelete();
+            $table->foreignId('lokasi_id')
+                ->constrained('lokasis')
+                ->restrictOnDelete();
+            $table->string('detail_lokasi');
+            $table->timestamp('waktu_kejadian');
+            $table->string('nama_pelapor');
+            $table->string('kontak_pelapor', 30)->nullable();
+            $table->text('catatan')->nullable();
+            $table->string('status', 30)->default('terbuka');
+            $table->timestamps();
+        });
+
+        Schema::create('detail_laporan_kehilangans', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignId('laporan_kehilangan_id')
+                ->constrained('laporan_kehilangans')
+                ->cascadeOnDelete();
+            $table->foreignId('kategori_id')
+                ->constrained('kategoris')
+                ->restrictOnDelete();
+            $table->string('nama_barang');
+            $table->text('ciri_barang');
+            $table->string('status', 30)->default('terbuka');
+            $table->timestamps();
+        });
+    }
+
+    // Hapus tabel detail terlebih dahulu sebelum tabel header saat rollback.
+    public function down(): void
+    {
+        Schema::dropIfExists('detail_laporan_kehilangans');
+        Schema::dropIfExists('laporan_kehilangans');
+    }
+};

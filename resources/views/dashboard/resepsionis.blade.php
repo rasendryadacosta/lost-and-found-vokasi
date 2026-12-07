@@ -15,7 +15,13 @@
     <div class="grid-3">
         <div class="card">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Layanan Langsung (T1 &amp; T2)</h2>
-            <p class="page-subtitle">Catat laporan kehilangan atau penemuan untuk pelapor/penemu yang datang tanpa akun.</p>
+            <p class="page-subtitle" style="margin-bottom: 12px;">
+                Catat laporan kehilangan atau penemuan untuk pelapor/penemu yang datang tanpa akun.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="{{ route('laporan-kehilangan.create') }}" class="btn btn-primary btn-sm">+ Catat T1 Langsung</a>
+                <a href="{{ route('laporan-kehilangan.index') }}" class="btn btn-secondary btn-sm">Daftar Kehilangan</a>
+            </div>
         </div>
 
         <div class="card">

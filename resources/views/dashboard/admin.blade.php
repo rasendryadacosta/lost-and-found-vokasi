@@ -24,7 +24,10 @@
 
         <div class="card">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Tiga Data Master (M1–M3)</h2>
-            <p class="page-subtitle">Kelola Lokasi Gedung (M1), Kategori Barang (M2), dan Tempat Penyimpanan (M3).</p>
+            <p class="page-subtitle" style="margin-bottom: 12px;">
+                Kelola Lokasi Gedung (M1), Kategori Barang (M2), dan Tempat Penyimpanan (M3).
+            </p>
+            <a href="{{ route('admin.lokasis.index') }}" class="btn btn-secondary btn-sm">Kelola M1 Lokasi</a>
         </div>
 
         <div class="card">

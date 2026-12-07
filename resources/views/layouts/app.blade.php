@@ -21,7 +21,12 @@
                 @auth
                     <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
 
+                    @if (auth()->user()->hasRole('user', 'resepsionis'))
+                        <a href="{{ route('laporan-kehilangan.index') }}" class="nav-link">Laporan Kehilangan</a>
+                    @endif
+
                     @if (auth()->user()->hasRole('admin'))
+                        <a href="{{ route('admin.lokasis.index') }}" class="nav-link">M1 Lokasi</a>
                         <a href="{{ route('admin.resepsionis.index') }}" class="nav-link">Akun Resepsionis</a>
                     @endif
 
