@@ -27,7 +27,10 @@
             <p class="page-subtitle" style="margin-bottom: 12px;">
                 Kelola Lokasi Gedung (M1), Kategori Barang (M2), dan Tempat Penyimpanan (M3).
             </p>
-            <a href="{{ route('admin.lokasis.index') }}" class="btn btn-secondary btn-sm">Kelola M1 Lokasi</a>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="{{ route('admin.lokasis.index') }}" class="btn btn-secondary btn-sm">Kelola M1 Lokasi</a>
+                <a href="{{ route('admin.kategoris.index') }}" class="btn btn-secondary btn-sm">Kelola M2 Kategori</a>
+            </div>
         </div>
 
         <div class="card">

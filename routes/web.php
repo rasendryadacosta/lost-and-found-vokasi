@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\LokasiController;
 use App\Http\Controllers\Admin\ResepsionisAccountController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanKehilanganController;
+use App\Http\Controllers\LaporanPenemuanController;
 use App\Models\LaporanKehilangan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -55,6 +57,12 @@ Route::middleware(['auth', 'role:user,resepsionis'])->group(function (): void {
     Route::get('/laporan-kehilangan/create', [LaporanKehilanganController::class, 'create'])->name('laporan-kehilangan.create');
     Route::post('/laporan-kehilangan', [LaporanKehilanganController::class, 'store'])->name('laporan-kehilangan.store');
     Route::get('/laporan-kehilangan/{laporanKehilangan}', [LaporanKehilanganController::class, 'show'])->name('laporan-kehilangan.show');
+
+    // Rute T2 Laporan Penemuan untuk User (lapor sendiri) dan Resepsionis (catat laporan langsung).
+    Route::get('/laporan-penemuan', [LaporanPenemuanController::class, 'index'])->name('laporan-penemuan.index');
+    Route::get('/laporan-penemuan/create', [LaporanPenemuanController::class, 'create'])->name('laporan-penemuan.create');
+    Route::post('/laporan-penemuan', [LaporanPenemuanController::class, 'store'])->name('laporan-penemuan.store');
+    Route::get('/laporan-penemuan/{laporanPenemuan}', [LaporanPenemuanController::class, 'show'])->name('laporan-penemuan.show');
 });
 
 // Area khusus role Admin (kelola akun resepsionis, tiga master, dan rekap).
@@ -70,4 +78,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::resource('lokasis', LokasiController::class);
     Route::patch('/lokasis/{lokasi}/toggle-status', [LokasiController::class, 'toggleStatus'])->name('lokasis.toggle-status');
+
+    Route::resource('kategoris', KategoriController::class);
+    Route::patch('/kategoris/{kategori}/toggle-status', [KategoriController::class, 'toggleStatus'])->name('kategoris.toggle-status');
 });
