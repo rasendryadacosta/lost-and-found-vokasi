@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Percayai proxy Railway agar Laravel membuat URL https (asset CSS/JS tidak diblokir mixed content).
+        $middleware->trustProxies(at: '*');
+
         // Daftarkan alias middleware role sesuai kesepakatan tim untuk pembatasan akses per role.
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
