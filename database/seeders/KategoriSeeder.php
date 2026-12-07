@@ -14,6 +14,7 @@ class KategoriSeeder extends Seeder
             'Elektronik',
             'Kartu & Dokumen',
             'Tas & Dompet',
+            'Botol Minum & Perlengkapan',
             'Aksesori',
             'Kunci',
             'Lainnya',

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class LaporanPenemuan extends Model
 {
@@ -70,9 +71,27 @@ class LaporanPenemuan extends Model
         return $this->belongsTo(Kategori::class, 'kategori_id');
     }
 
+    // Satu laporan penemuan hanya memiliki satu catatan penerimaan titipan (T3).
+    public function penerimaanTitipan(): HasOne
+    {
+        return $this->hasOne(PenerimaanTitipan::class, 'laporan_penemuan_id');
+    }
+
     // Cek apakah laporan penemuan ini dimiliki oleh akun User tertentu.
     public function isOwnedBy(User $user): bool
     {
         return $this->user_id !== null && (int) $this->user_id === (int) $user->id;
+    }
+
+    // Ubah kode status database menjadi label yang mudah dibaca di tampilan Blade.
+    public function statusLabel(): string
+    {
+        return match ($this->status) {
+            self::STATUS_MENUNGGU_DITITIPKAN => 'Menunggu Dititipkan',
+            self::STATUS_TERSEDIA_DIKLAIM => 'Tersedia Diklaim',
+            self::STATUS_MENUNGGU_DIAMBIL => 'Menunggu Diambil',
+            self::STATUS_DISERAHKAN => 'Diserahkan',
+            default => ucfirst(str_replace('_', ' ', (string) $this->status)),
+        };
     }
 }

@@ -24,9 +24,14 @@
             <p class="page-subtitle" style="font-size: 13px; margin-bottom: 12px;">
                 Barang temuan berstatus Menunggu dititipkan.
             </p>
-            <x-button variant="secondary" size="sm" :href="route('laporan-penemuan.index', ['status' => 'menunggu_dititipkan'])">
-                Lihat Temuan
-            </x-button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <x-button variant="secondary" size="sm" :href="route('laporan-penemuan.index', ['status' => 'menunggu_dititipkan'])">
+                    Lihat Temuan
+                </x-button>
+                <x-button variant="primary" size="sm" :href="route('penerimaan-titipan.index')">
+                    Antrean T3
+                </x-button>
+            </div>
         </div>
 
         <div class="card">

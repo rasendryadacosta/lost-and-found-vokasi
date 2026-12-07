@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('lokasi_id')->constrained('lokasis')->restrictOnDelete();
             $table->foreignId('kategori_id')->constrained('kategoris')->restrictOnDelete();
             $table->string('nama_barang', 150);
-            $table->text('deskripsi');
+            $table->text('deskripsi')->nullable();
             $table->string('detail_lokasi', 255);
             $table->timestamp('waktu_ditemukan');
             $table->string('foto_path')->nullable();

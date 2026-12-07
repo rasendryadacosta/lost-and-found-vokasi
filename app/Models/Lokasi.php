@@ -52,6 +52,18 @@ class Lokasi extends Model
         return $this->hasMany(LaporanPenemuan::class, 'lokasi_id');
     }
 
+    // Hubungkan satu lokasi gedung ke banyak tempat penyimpanan (M3).
+    public function tempatPenyimpanans(): HasMany
+    {
+        return $this->hasMany(TempatPenyimpanan::class, 'lokasi_id');
+    }
+
+    // Hubungkan satu lokasi gedung ke banyak penerimaan titipan (T3).
+    public function penerimaanTitipans(): HasMany
+    {
+        return $this->hasMany(PenerimaanTitipan::class, 'lokasi_id');
+    }
+
     // Cek apakah lokasi sudah dirujuk di transaksi atau master lain sebelum dihapus.
     public function isUsedInTransactions(): bool
     {

@@ -35,9 +35,7 @@
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <x-button variant="secondary" size="sm" :href="route('admin.lokasis.index')">Kelola M1 Lokasi</x-button>
                 <x-button variant="secondary" size="sm" :href="route('admin.kategoris.index')">Kelola M2 Kategori</x-button>
-                @if (Route::has('admin.tempat-penyimpanans.index'))
-                    <x-button variant="secondary" size="sm" :href="route('admin.tempat-penyimpanans.index')">Kelola M3 Tempat</x-button>
-                @endif
+                <x-button variant="secondary" size="sm" :href="route('admin.tempat-penyimpanans.index')">Kelola M3 Tempat</x-button>
             </div>
         </div>
 
