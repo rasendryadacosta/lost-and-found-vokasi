@@ -46,6 +46,12 @@ class Lokasi extends Model
         return $this->hasMany(LaporanKehilangan::class, 'lokasi_id');
     }
 
+    // Hubungkan satu lokasi gedung ke banyak laporan penemuan (T2).
+    public function laporanPenemuans(): HasMany
+    {
+        return $this->hasMany(LaporanPenemuan::class, 'lokasi_id');
+    }
+
     // Cek apakah lokasi sudah dirujuk di transaksi atau master lain sebelum dihapus.
     public function isUsedInTransactions(): bool
     {

@@ -16,6 +16,7 @@
                 <a href="{{ route('dashboard') }}" class="btn btn-primary">Buka Dashboard Saya</a>
                 @if (auth()->user()->hasRole('user', 'resepsionis'))
                     <a href="{{ route('laporan-kehilangan.create') }}" class="btn btn-secondary">+ Lapor Kehilangan</a>
+                    <a href="{{ route('laporan-penemuan.create') }}" class="btn btn-secondary">+ Lapor Penemuan</a>
                 @endif
             @else
                 <a href="{{ route('login') }}" class="btn btn-primary">Masuk ke Sistem</a>

@@ -26,7 +26,13 @@
 
         <div class="card">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Laporan Penemuan (T2)</h2>
-            <p class="page-subtitle">Catat barang yang Anda temukan untuk dititipkan ke meja resepsionis gedung terkait.</p>
+            <p class="page-subtitle" style="margin-bottom: 12px;">
+                Catat barang yang Anda temukan untuk dititipkan ke meja resepsionis gedung terkait.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="{{ route('laporan-penemuan.create') }}" class="btn btn-primary btn-sm">+ Lapor Penemuan</a>
+                <a href="{{ route('laporan-penemuan.index') }}" class="btn btn-secondary btn-sm">Riwayat Temuan</a>
+            </div>
         </div>
 
         <div class="card">

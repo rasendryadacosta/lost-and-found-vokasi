@@ -21,6 +21,8 @@
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <a href="{{ route('laporan-kehilangan.create') }}" class="btn btn-primary btn-sm">+ Catat T1 Langsung</a>
                 <a href="{{ route('laporan-kehilangan.index') }}" class="btn btn-secondary btn-sm">Daftar Kehilangan</a>
+                <a href="{{ route('laporan-penemuan.create') }}" class="btn btn-primary btn-sm">+ Catat T2 Langsung</a>
+                <a href="{{ route('laporan-penemuan.index') }}" class="btn btn-secondary btn-sm">Daftar Penemuan</a>
             </div>
         </div>
 
