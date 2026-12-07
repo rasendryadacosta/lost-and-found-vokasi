@@ -37,7 +37,7 @@
                     ['label' => 'Antrean layanan', 'route' => 'resepsionis.dashboard', 'active' => 'resepsionis.dashboard'],
                     ['label' => 'Laporan kehilangan', 'route' => 'laporan-kehilangan.index', 'active' => 'laporan-kehilangan.*'],
                     ['label' => 'Laporan penemuan', 'route' => 'laporan-penemuan.index', 'active' => 'laporan-penemuan.*'],
-                    ['label' => 'Titipan', 'route' => 'resepsionis.titipan.index', 'active' => 'resepsionis.titipan.*'],
+                    ['label' => 'Titipan', 'route' => Route::has('penerimaan-titipan.index') ? 'penerimaan-titipan.index' : 'resepsionis.titipan.index', 'active' => ['penerimaan-titipan.*', 'resepsionis.titipan.*']],
                     ['label' => 'Klaim', 'route' => 'resepsionis.klaim.index', 'active' => 'resepsionis.klaim.*'],
                     ['label' => 'Serah terima', 'route' => 'resepsionis.serah-terima.index', 'active' => 'resepsionis.serah-terima.*'],
                 ];
