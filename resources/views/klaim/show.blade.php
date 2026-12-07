@@ -9,7 +9,7 @@
 
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T4 · Detail Klaim #{{ $klaim->id }}</span>
+            <span class="badge badge-info">Detail Klaim #{{ $klaim->id }}</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $klaim->laporanPenemuan?->nama_barang }}
             </h1>
@@ -34,7 +34,7 @@
             </p>
             <p style="margin: 0 0 8px;"><strong>Dicatat Oleh:</strong> {{ $klaim->pencatat?->name ?? '—' }}</p>
             <p style="margin: 0 0 8px;">
-                <strong>Tautan Laporan Kehilangan (T1):</strong>
+                <strong>Tautan Laporan Kehilangan:</strong>
                 @if ($klaim->detailKehilangan)
                     {{ $klaim->detailKehilangan->nama_barang }} ({{ $klaim->detailKehilangan->kategori?->nama_kategori }})
                 @else
@@ -48,9 +48,9 @@
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 12px; font-size: 18px;">Informasi Barang Temuan (T2 &amp; T3)</h2>
+            <h2 style="margin: 0 0 12px; font-size: 18px;">Informasi Barang Temuan</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Barang:</strong> {{ $klaim->laporanPenemuan?->nama_barang }}</p>
-            <p style="margin: 0 0 8px;"><strong>Kategori (M2):</strong> {{ $klaim->laporanPenemuan?->kategori?->nama_kategori }}</p>
+            <p style="margin: 0 0 8px;"><strong>Kategori:</strong> {{ $klaim->laporanPenemuan?->kategori?->nama_kategori }}</p>
             <p style="margin: 0 0 8px;">
                 <strong>Lokasi Penemuan:</strong>
                 {{ $klaim->laporanPenemuan?->lokasi?->nama_gedung }} — {{ $klaim->laporanPenemuan?->detail_lokasi }}
@@ -61,7 +61,7 @@
             </p>
             @if ($isResepsionis)
                 <p style="margin: 0 0 8px;">
-                    <strong>Tempat Penyimpanan (M3):</strong>
+                    <strong>Tempat Penyimpanan:</strong>
                     {{ $klaim->laporanPenemuan?->penerimaanTitipan?->tempatPenyimpanan?->nama_tempat ?? '—' }}
                 </p>
             @endif
@@ -139,13 +139,13 @@
     @endif
 
     @if ($klaim->status === \App\Models\Klaim::STATUS_DISETUJUI && ! $klaim->serahTerima)
-        <x-alert type="info" title="Klaim disetujui — Menunggu serah terima (T5)">
+        <x-alert type="info" title="Klaim disetujui — Menunggu serah terima">
             Barang berstatus <strong>Menunggu diambil</strong> di Resepsionis
             <strong>{{ $klaim->laporanPenemuan?->penerimaanTitipan?->lokasi?->nama_gedung ?? $klaim->laporanPenemuan?->lokasi?->nama_gedung }}</strong>.
             @if ($isResepsionis)
                 <div style="margin-top: 10px;">
                     <x-button variant="primary" size="sm" :href="route('resepsionis.serah-terima.create', $klaim)">
-                        Catat Serah Terima Barang (T5)
+                        Catat Serah Terima Barang
                     </x-button>
                 </div>
             @endif
@@ -155,10 +155,10 @@
     @if ($klaim->serahTerima)
         <div class="card">
             <div class="page-header" style="margin-bottom: 12px; align-items: center;">
-                <h2 style="margin: 0; font-size: 18px;">Bukti Serah Terima Barang (T5)</h2>
+                <h2 style="margin: 0; font-size: 18px;">Bukti Serah Terima Barang</h2>
                 @if ($isResepsionis)
                     <x-button variant="secondary" size="sm" :href="route('resepsionis.serah-terima.show', $klaim->serahTerima)">
-                        Lihat Detail T5
+                        Lihat Detail Serah Terima
                     </x-button>
                 @endif
             </div>

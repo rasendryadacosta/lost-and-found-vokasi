@@ -1,0 +1,251 @@
+/*
+ * Animasi halus & transisi antar-halaman untuk Lost & Found Vokasi UNAIR.
+ * Tetap selaras dengan palet biru-putih-navy dan ringan di GPU.
+ */
+
+@view-transition {
+    navigation: auto;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Pertahankan shell navigasi tetap stabil saat transisi lintas dokumen */
+.navbar {
+    view-transition-name: site-navbar;
+}
+
+.sidebar {
+    view-transition-name: app-sidebar;
+}
+
+.topbar {
+    view-transition-name: app-topbar;
+}
+
+.page-main {
+    view-transition-name: page-main;
+    transition: opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-main.is-page-leaving {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+::view-transition-old(page-main) {
+    animation: lfPageOut 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(page-main) {
+    animation: lfPageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.22s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animasi masuk halaman & elemen */
+@keyframes lfPageOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes lfPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes lfCardRise {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.994);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes lfAlertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.page-main > *,
+.page-main > .container > * {
+    animation: lfPageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-main > .container > *:nth-child(2),
+.page-main > *:nth-child(2) {
+    animation-delay: 0.04s;
+}
+
+.page-main > .container > *:nth-child(3),
+.page-main > *:nth-child(3) {
+    animation-delay: 0.08s;
+}
+
+.page-main > .container > *:nth-child(4),
+.page-main > *:nth-child(4) {
+    animation-delay: 0.12s;
+}
+
+.grid-2 > .card,
+.grid-3 > .card {
+    animation: lfCardRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.grid-2 > .card:nth-child(1),
+.grid-3 > .card:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.grid-2 > .card:nth-child(2),
+.grid-3 > .card:nth-child(2) {
+    animation-delay: 0.09s;
+}
+
+.grid-2 > .card:nth-child(3),
+.grid-3 > .card:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.grid-2 > .card:nth-child(n+4),
+.grid-3 > .card:nth-child(n+4) {
+    animation-delay: 0.18s;
+}
+
+/* Efek hover & interaksi halus */
+.card {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
+}
+
+.grid-2 > .card:hover,
+.grid-3 > .card:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+.alert {
+    animation: lfAlertIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.18);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: none;
+}
+
+.btn.is-submitting {
+    opacity: 0.78;
+    cursor: progress;
+}
+
+.nav-link {
+    position: relative;
+    transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--warna-blue, #1d4ed8);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+.sidebar-link {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease,
+        color 0.18s ease;
+}
+
+.sidebar-link:hover {
+    transform: translateX(3px);
+}
+
+.table tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.form-control {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.badge {
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+/* Hormati preferensi pengguna untuk mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}

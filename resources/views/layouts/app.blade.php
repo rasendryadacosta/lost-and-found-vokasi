@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/lost-and-found.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
     @stack('styles')
 </head>
 <body>
@@ -194,6 +195,88 @@
         </div>
     @endif
 
+    <script>
+        (function () {
+            // Reset state transisi bila user kembali memakai tombol Back/Forward (bfcache).
+            function clearLeavingState() {
+                document.querySelectorAll('.page-main.is-page-leaving').forEach(function (el) {
+                    el.classList.remove('is-page-leaving');
+                });
+                document.querySelectorAll('.btn.is-submitting').forEach(function (btn) {
+                    btn.classList.remove('is-submitting');
+                });
+            }
+
+            window.addEventListener('pageshow', clearLeavingState);
+
+            // Berikan transisi keluar halus pada browser yang belum mendukung View Transitions API.
+            var supportsCrossDocVT = typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
+                && CSS.supports('view-transition-name', 'none')
+                && 'CSSViewTransitionRule' in window;
+
+            var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!supportsCrossDocVT && !reducedMotion) {
+                document.addEventListener('click', function (event) {
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                        return;
+                    }
+
+                    var link = event.target.closest('a[href]');
+                    if (!link) {
+                        return;
+                    }
+
+                    if (link.target && link.target !== '_self') {
+                        return;
+                    }
+
+                    if (link.hasAttribute('download')) {
+                        return;
+                    }
+
+                    var href = link.getAttribute('href');
+                    if (!href || href.charAt(0) === '#' || href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('javascript:') === 0) {
+                        return;
+                    }
+
+                    var targetUrl;
+                    try {
+                        targetUrl = new URL(link.href, window.location.href);
+                    } catch (err) {
+                        return;
+                    }
+
+                    if (targetUrl.origin !== window.location.origin || targetUrl.href === window.location.href) {
+                        return;
+                    }
+
+                    var main = document.querySelector('.page-main');
+                    if (!main) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    main.classList.add('is-page-leaving');
+                    window.setTimeout(function () {
+                        window.location.assign(targetUrl.href);
+                    }, 135);
+                });
+            }
+
+            document.addEventListener('submit', function (event) {
+                var form = event.target;
+                if (!form || event.defaultPrevented) {
+                    return;
+                }
+
+                var submitter = event.submitter || form.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitter && submitter.classList) {
+                    submitter.classList.add('is-submitting');
+                }
+            });
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

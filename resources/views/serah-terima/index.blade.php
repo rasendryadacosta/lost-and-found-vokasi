@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Serah Terima Barang (T5) — Resepsionis')
+@section('title', 'Serah Terima Barang — Resepsionis')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T5 · Serah Terima Barang</span>
+            <span class="badge badge-info">Serah Terima Barang</span>
             <h1 class="page-title" style="margin-top: 8px;">Serah Terima Barang ke Pemilik</h1>
             <p class="page-subtitle">
                 Catat penyerahan fisik barang untuk klaim yang sudah disetujui dan tutup status barang menjadi Diserahkan.
@@ -54,7 +54,7 @@
                     <tr>
                         <th>Waktu Disetujui</th>
                         <th>Barang Temuan</th>
-                        <th>Penyimpanan (M1 &amp; M3)</th>
+                        <th>Lokasi Penyimpanan</th>
                         <th>Pengklaim</th>
                         <th>Status Klaim</th>
                         <th>Aksi</th>

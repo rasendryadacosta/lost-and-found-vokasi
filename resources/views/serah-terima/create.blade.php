@@ -1,24 +1,24 @@
 @extends('layouts.app')
 
-@section('title', 'Catat Serah Terima Barang (T5)')
+@section('title', 'Catat Serah Terima Barang — Lost & Found Vokasi UNAIR')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T5 · Serah Terima Barang</span>
+            <span class="badge badge-info">Serah Terima Barang</span>
             <h1 class="page-title" style="margin-top: 8px;">Catat Serah Terima Barang</h1>
             <p class="page-subtitle">
                 Pastikan penerima cocok dengan klaim yang telah disetujui sebelum menyerahkan barang fisik.
             </p>
         </div>
-        <x-button variant="secondary" :href="route('resepsionis.serah-terima.index')">Kembali ke Daftar T5</x-button>
+        <x-button variant="secondary" :href="route('resepsionis.serah-terima.index')">Kembali ke Daftar Serah Terima</x-button>
     </div>
 
     <div class="grid-2" style="align-items: start;">
         <div class="card">
             <h2 style="margin: 0 0 12px; font-size: 18px;">Informasi Klaim &amp; Barang Temuan</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Barang:</strong> {{ $klaim->laporanPenemuan?->nama_barang }}</p>
-            <p style="margin: 0 0 8px;"><strong>Kategori (M2):</strong> {{ $klaim->laporanPenemuan?->kategori?->nama_kategori }}</p>
+            <p style="margin: 0 0 8px;"><strong>Kategori:</strong> {{ $klaim->laporanPenemuan?->kategori?->nama_kategori }}</p>
             <p style="margin: 0 0 8px;">
                 <strong>Gedung &amp; Tempat Penyimpanan:</strong>
                 {{ $klaim->laporanPenemuan?->penerimaanTitipan?->lokasi?->nama_gedung ?? '—' }} —

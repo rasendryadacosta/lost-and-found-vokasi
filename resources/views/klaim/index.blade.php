@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($isResepsionis ? 'Pemeriksaan & Daftar Klaim (T4)' : 'Klaim Kepemilikan (T4)') . ' — Lost & Found Vokasi UNAIR')
+@section('title', ($isResepsionis ? 'Pemeriksaan & Daftar Klaim' : 'Klaim Kepemilikan') . ' — Lost & Found Vokasi UNAIR')
 
 @section('content')
     @php
@@ -9,7 +9,7 @@
 
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T4 · Klaim Kepemilikan</span>
+            <span class="badge badge-info">Klaim Kepemilikan</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $isResepsionis ? 'Pemeriksaan & Daftar Klaim' : 'Klaim Kepemilikan Saya' }}
             </h1>

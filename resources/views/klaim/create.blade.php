@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', ($isResepsionis ? 'Catat Klaim Kepemilikan' : 'Ajukan Klaim Kepemilikan') . ' — T4')
+@section('title', ($isResepsionis ? 'Catat Klaim Kepemilikan' : 'Ajukan Klaim Kepemilikan') . ' — Lost & Found Vokasi UNAIR')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">T4 · Pengajuan Klaim</span>
+            <span class="badge badge-info">Pengajuan Klaim</span>
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $isResepsionis ? 'Catat Klaim Langsung' : 'Ajukan Klaim Kepemilikan' }}
             </h1>
@@ -24,7 +24,7 @@
         <div class="card">
             <h2 style="margin: 0 0 12px; font-size: 18px;">Informasi Barang Temuan</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Barang:</strong> {{ $laporanPenemuan->nama_barang }}</p>
-            <p style="margin: 0 0 8px;"><strong>Kategori (M2):</strong> {{ $laporanPenemuan->kategori?->nama_kategori }}</p>
+            <p style="margin: 0 0 8px;"><strong>Kategori:</strong> {{ $laporanPenemuan->kategori?->nama_kategori }}</p>
             <p style="margin: 0 0 8px;">
                 <strong>Gedung Penitipan (Pengambilan):</strong>
                 {{ $laporanPenemuan->penerimaanTitipan?->lokasi?->nama_gedung ?? '—' }}
@@ -86,7 +86,7 @@
 
                 <div class="form-group">
                     <label for="detail_laporan_kehilangan_id" class="form-label">
-                        Tautkan Laporan Kehilangan T1 (Opsional)
+                        Tautkan Laporan Kehilangan (Opsional)
                     </label>
                     <select
                         id="detail_laporan_kehilangan_id"

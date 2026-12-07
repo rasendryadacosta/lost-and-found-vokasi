@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Rekap Laporan (Query Builder) — Admin')
+@section('title', 'Rekap Laporan — Admin')
 
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">Rekapitulasi · Query Builder</span>
+            <span class="badge badge-info">Rekapitulasi Laporan</span>
             <h1 class="page-title" style="margin-top: 8px;">Rekap Klaim &amp; Barang Temuan</h1>
             <p class="page-subtitle">
-                Statistik klaim per status, klaim per kategori barang, serta barang diterima dan diserahkan menggunakan Query Builder.
+                Statistik klaim per status, klaim per kategori barang, serta barang diterima dan diserahkan.
             </p>
         </div>
         <x-button variant="secondary" :href="route('admin.dashboard')">Kembali ke Dashboard</x-button>
@@ -33,7 +33,7 @@
             />
 
             <div class="form-group" style="margin-bottom: 0;">
-                <label for="lokasi_id" class="form-label">Gedung (M1)</label>
+                <label for="lokasi_id" class="form-label">Gedung</label>
                 <select id="lokasi_id" name="lokasi_id" class="form-control @error('lokasi_id') is-invalid @enderror">
                     <option value="">Semua Gedung</option>
                     @foreach ($lokasis as $lokasi)
@@ -56,15 +56,15 @@
 
     <div class="grid-3" style="margin-bottom: 20px;">
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Total Barang Temuan (T2)</div>
+            <div class="form-hint" style="margin-top: 0;">Total Barang Temuan</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $ringkasan['total_temuan'] }}
             </div>
-            <div class="page-subtitle" style="font-size: 13px;">{{ $ringkasan['total_diterima'] }} sudah diterima titipan (T3)</div>
+            <div class="page-subtitle" style="font-size: 13px;">{{ $ringkasan['total_diterima'] }} sudah diterima titipan</div>
         </div>
 
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Total Pengajuan Klaim (T4)</div>
+            <div class="form-hint" style="margin-top: 0;">Total Pengajuan Klaim</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $ringkasan['total_klaim'] }}
             </div>
@@ -72,7 +72,7 @@
         </div>
 
         <div class="card">
-            <div class="form-hint" style="margin-top: 0;">Total Barang Diserahkan (T5)</div>
+            <div class="form-hint" style="margin-top: 0;">Total Barang Diserahkan</div>
             <div style="font-size: 28px; font-weight: 700; color: var(--warna-ink); margin: 4px 0;">
                 {{ $ringkasan['total_diserahkan'] }}
             </div>
@@ -104,7 +104,7 @@
         </div>
 
         <div class="card">
-            <h2 style="margin: 0 0 12px; font-size: 18px;">Rekap Barang Temuan per Gedung (M1)</h2>
+            <h2 style="margin: 0 0 12px; font-size: 18px;">Rekap Barang Temuan per Gedung</h2>
             <div class="table-wrap">
                 <table class="table">
                     <thead>
@@ -135,7 +135,7 @@
     </div>
 
     <div class="card" style="margin-bottom: 20px;">
-        <h2 style="margin: 0 0 12px; font-size: 18px;">Jumlah Klaim per Kategori Barang (M2)</h2>
+        <h2 style="margin: 0 0 12px; font-size: 18px;">Jumlah Klaim per Kategori Barang</h2>
         <div class="table-wrap">
             <table class="table">
                 <thead>
@@ -177,9 +177,9 @@
                 <thead>
                     <tr>
                         <th>Kategori Barang</th>
-                        <th>Total Temuan (T2)</th>
-                        <th>Diterima Titipan (T3)</th>
-                        <th>Diserahkan (T5)</th>
+                        <th>Total Temuan</th>
+                        <th>Diterima Titipan</th>
+                        <th>Diserahkan</th>
                     </tr>
                 </thead>
                 <tbody>
