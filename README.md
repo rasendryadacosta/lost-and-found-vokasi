@@ -40,7 +40,7 @@ Setiap transaksi mencatat akun pelaku, waktu, dan rujukan ke data master. Bukti 
 | Fadhil | M3 dan T3 | ERD, pengujian otomatis, dan README. |
 | Fakhri | T4 dan T5 | Rekap Query Builder dan review pull request. |
 
-Sepakati ERD dan status sebelum membuat migration. Setelah autentikasi dan tiga master siap, T1 dan T2 bisa dikerjakan paralel. Lanjutkan ke T3, T4, T5, dan rekap. Buat branch per tugas dan ajukan pull request ke `main` setelah bagianmu diuji.
+Sepakati ERD dan status sebelum membuat migration. Acuan skema database tim tersedia di [docs/ERD.md](docs/ERD.md). Setelah autentikasi dan tiga master siap, T1 dan T2 bisa dikerjakan paralel. Lanjutkan ke T3, T4, T5, dan rekap. Buat branch per tugas dan ajukan pull request ke `main` setelah bagianmu diuji.
 
 ## Menjalankan di Windows
 
@@ -55,8 +55,21 @@ php artisan key:generate
 Jalankan `Copy-Item` saat membuat `.env` pertama kali. Buat database PostgreSQL lokal bernama `lost_and_found_vokasi`, lalu sesuaikan host, port, nama database, pengguna, dan kata sandinya di `.env`.
 
 ```powershell
-php artisan migrate
+php artisan migrate --seed
 php artisan serve
 ```
 
 Buka alamat yang muncul di terminal. Pengaturan dan kredensial lokal disimpan di `.env`. Pengujian bawaan memakai SQLite dalam memori dengan ekstensi `pdo_sqlite`.
+
+## Akun Demo (Seeder)
+
+Semua akun demo memakai kata sandi `password123`:
+
+| Role | Email | Keterangan |
+|---|---|---|
+| `admin` | `admin@vokasi.unair.ac.id` | Pengelola akun resepsionis, data master, dan rekap |
+| `resepsionis` | `resepsionis.a@vokasi.unair.ac.id` | Petugas layanan Gedung A |
+| `resepsionis` | `resepsionis.b@vokasi.unair.ac.id` | Petugas layanan Gedung B |
+| `resepsionis` | `resepsionis.c@vokasi.unair.ac.id` | Petugas layanan Gedung C |
+| `user` | `user1@vokasi.unair.ac.id` | Akun pengguna demo 1 |
+| `user` | `user2@vokasi.unair.ac.id` | Akun pengguna demo 2 |
