@@ -1,37 +1,68 @@
-/* Gaya utama Lost & Found Fakultas Vokasi UNAIR dengan aksen biru, putih, dan abu-abu. */
+/* Design system Lost & Found Fakultas Vokasi UNAIR sesuai token Vokasi / Tampilan di Figma. */
 :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-muted: #f8fafc;
-    --border: #dce3ec;
-    --text: #1e293b;
-    --text-muted: #64748b;
-    --primary: #1d4ed8;
-    --primary-hover: #1e40af;
-    --primary-soft: #eff6ff;
-    --success-bg: #ecfdf5;
-    --success-border: #a7f3d0;
-    --success-text: #065f46;
-    --error-bg: #fef2f2;
-    --error-border: #fecaca;
-    --error-text: #991b1b;
-    --radius: 10px;
+    --warna-canvas: #f5f7fa;
+    --warna-surface: #ffffff;
+    --warna-pale: #f0f4f8;
+    --warna-blue: #1c55a3;
+    --warna-blue-hover: #164484;
+    --warna-blue-soft: #e9f0fa;
+    --warna-blue-line: #b9cde8;
+    --warna-navy: #173756;
+    --warna-navy-hover: #112a43;
+    --warna-inverse-dim: #c6d8eb;
+    --warna-ink: #15273c;
+    --warna-muted: #4f6174;
+    --warna-line: #d6dde6;
+    --warna-green: #e7f3ea;
+    --warna-green-ink: #26553b;
+    --warna-amber: #fef3c7;
+    --warna-amber-ink: #854d0e;
+    --warna-red: #fdecec;
+    --warna-red-ink: #842e28;
+    --sudut-field: 6px;
+    --jarak-kecil: 8px;
+
+    /* Alias kompatibilitas untuk view dan style yang sudah ada. */
+    --bg: var(--warna-canvas);
+    --surface: var(--warna-surface);
+    --surface-muted: var(--warna-pale);
+    --border: var(--warna-line);
+    --text: var(--warna-ink);
+    --text-muted: var(--warna-muted);
+    --primary: var(--warna-blue);
+    --primary-hover: var(--warna-blue-hover);
+    --primary-soft: var(--warna-blue-soft);
+    --success-bg: var(--warna-green);
+    --success-border: #badcc4;
+    --success-text: var(--warna-green-ink);
+    --error-bg: var(--warna-red);
+    --error-border: #eabcbc;
+    --error-text: var(--warna-red-ink);
+    --radius: var(--sudut-field);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
 }
 
 body {
     margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--warna-canvas);
+    color: var(--warna-ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
-    color: var(--primary);
+    color: var(--warna-blue);
     text-decoration: none;
 }
 
@@ -41,15 +72,25 @@ a:hover {
 
 .container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1256px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-/* Navbar atas sederhana dan jelas untuk Guest maupun akun login. */
+/* Shell halaman publik & User (navbar atas + footer). */
+.public-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.public-shell .page-main {
+    flex: 1;
+}
+
 .navbar {
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background-color: var(--warna-surface);
+    border-bottom: 1px solid var(--warna-line);
 }
 
 .navbar-inner {
@@ -57,18 +98,18 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-height: 64px;
+    min-height: 72px;
     flex-wrap: wrap;
-    padding: 10px 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 .brand {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    color: var(--text);
-    font-size: 16px;
+    gap: 12px;
+    color: var(--warna-ink);
+    text-decoration: none;
 }
 
 .brand:hover {
@@ -76,42 +117,298 @@ a:hover {
 }
 
 .brand-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background-color: var(--primary);
-    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--sudut-field);
+    background-color: var(--warna-blue);
+    color: var(--warna-surface);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 20px;
     font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--warna-ink);
+}
+
+.brand-sub {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--warna-muted);
 }
 
 .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: var(--sudut-field);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--warna-muted);
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-link:hover {
+    color: var(--warna-blue);
+    background-color: var(--warna-pale);
+    text-decoration: none;
+}
+
+.nav-link.is-active {
+    color: var(--warna-blue);
+    font-weight: 700;
+}
+
+.nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    background-color: var(--warna-blue);
+    border-radius: 1px;
+}
+
+.nav-actions {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.nav-link {
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 14px;
-    color: var(--text);
+.nav-user {
+    font-size: 13px;
     font-weight: 500;
+    color: var(--warna-muted);
+    padding: 0 4px;
 }
 
-.nav-link:hover {
-    background-color: var(--surface-muted);
+.site-footer {
+    background-color: var(--warna-surface);
+    border-top: 1px solid var(--warna-line);
+    padding: 20px 0;
+    margin-top: auto;
+}
+
+.site-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.site-footer-brand {
+    font-weight: 600;
+    color: var(--warna-ink);
+}
+
+.site-footer-note {
+    color: var(--warna-muted);
+}
+
+/* Shell panel Admin & Resepsionis (bilah samping navy + bilah konteks atas). */
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    background-color: var(--warna-canvas);
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: var(--warna-navy);
+    color: var(--warna-surface);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 5px 16px;
+    color: var(--warna-surface);
     text-decoration: none;
 }
 
-.nav-user {
-    font-size: 13px;
-    color: var(--text-muted);
-    padding: 0 6px;
+.sidebar-brand:hover {
+    text-decoration: none;
+}
+
+.sidebar-brand .brand-mark {
+    background-color: var(--warna-surface);
+    color: var(--warna-navy);
+}
+
+.sidebar-brand .brand-title {
+    font-size: 15px;
+    color: var(--warna-surface);
+}
+
+.sidebar-brand .brand-sub {
+    color: var(--warna-inverse-dim);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background-color: var(--warna-blue);
+    margin: 4px 5px 16px;
+}
+
+.sidebar-section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--warna-inverse-dim);
+    padding: 0 10px 10px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--sudut-field);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--warna-surface);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    text-decoration: none;
+}
+
+.sidebar-link.is-active {
+    background-color: var(--warna-blue);
+    font-weight: 700;
+}
+
+.sidebar-link.is-disabled {
+    color: var(--warna-inverse-dim);
+    opacity: 0.72;
+    cursor: default;
+}
+
+.sidebar-link.is-disabled:hover {
+    background-color: transparent;
+}
+
+.sidebar-soon {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--warna-inverse-dim);
+}
+
+.sidebar-footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(198, 216, 235, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-footer-link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: var(--sudut-field);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--warna-inverse-dim);
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.sidebar-footer-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--warna-surface);
+    text-decoration: none;
+}
+
+.app-content-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background-color: var(--warna-surface);
+    border-bottom: 1px solid var(--warna-line);
+    min-height: 69px;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.topbar-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--warna-ink);
+}
+
+.topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warna-muted);
+}
+
+.app-content-wrap .page-main {
+    padding: 28px 32px 48px;
 }
 
 .page-main {
@@ -120,14 +417,14 @@ a:hover {
 
 /* Kartu dan tata letak panel standar. */
 .card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
+    background-color: var(--warna-surface);
+    border: 1px solid var(--warna-line);
+    border-radius: var(--sudut-field);
+    padding: 22px 24px;
 }
 
 .card-narrow {
-    max-width: 460px;
+    max-width: 480px;
     margin: 16px auto;
 }
 
@@ -154,50 +451,79 @@ a:hover {
 
 .page-title {
     margin: 0 0 4px;
-    font-size: 22px;
+    font-size: 28px;
     font-weight: 700;
+    line-height: 1.25;
+    color: var(--warna-ink);
 }
 
 .page-subtitle {
     margin: 0;
-    color: var(--text-muted);
-    font-size: 14px;
+    color: var(--warna-muted);
+    font-size: 15px;
 }
 
+/* Label status sesuai Komponen Figma (Status / Sedia, Proses, Info, Netral, Tolak). */
 .badge {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 2px 10px;
+    border-radius: var(--sudut-field);
     font-size: 12px;
     font-weight: 600;
-    background-color: var(--primary-soft);
-    color: var(--primary);
+    line-height: 1.2;
+    background-color: var(--warna-blue-soft);
+    color: var(--warna-blue);
+    white-space: nowrap;
 }
 
+.badge-sedia,
 .badge-active {
-    background-color: var(--success-bg);
-    color: var(--success-text);
+    background-color: var(--warna-green);
+    color: var(--warna-green-ink);
 }
 
+.badge-proses,
+.badge-warning {
+    background-color: var(--warna-amber);
+    color: var(--warna-amber-ink);
+}
+
+.badge-info {
+    background-color: var(--warna-blue-soft);
+    color: var(--warna-blue);
+}
+
+.badge-netral,
 .badge-inactive {
-    background-color: #f1f5f9;
-    color: #475569;
+    background-color: var(--warna-pale);
+    color: var(--warna-muted);
 }
 
-/* Tombol standar biru, netral, dan bahaya. */
+.badge-tolak,
+.badge-danger {
+    background-color: var(--warna-red);
+    color: var(--warna-red-ink);
+}
+
+/* Tombol sesuai Komponen Figma (Utama, Sekunder, Gelap, Bahaya). */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 9px 15px;
-    border-radius: 8px;
+    gap: var(--jarak-kecil);
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: var(--sudut-field);
     border: 1px solid transparent;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
     line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:hover {
@@ -205,30 +531,49 @@ a:hover {
 }
 
 .btn-primary {
-    background-color: var(--primary);
-    color: #ffffff;
+    background-color: var(--warna-blue);
+    color: var(--warna-surface);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-hover);
+    background-color: var(--warna-blue-hover);
 }
 
 .btn-secondary {
-    background-color: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
+    background-color: var(--warna-surface);
+    color: var(--warna-blue);
+    border-color: var(--warna-blue-line);
 }
 
 .btn-secondary:hover {
-    background-color: var(--surface-muted);
+    background-color: var(--warna-blue-soft);
+}
+
+.btn-dark {
+    background-color: var(--warna-navy);
+    color: var(--warna-surface);
+}
+
+.btn-dark:hover {
+    background-color: var(--warna-navy-hover);
+}
+
+.btn-danger {
+    background-color: var(--warna-red-ink);
+    color: var(--warna-surface);
+}
+
+.btn-danger:hover {
+    background-color: #6b241f;
 }
 
 .btn-sm {
-    padding: 6px 11px;
+    min-height: 34px;
+    padding: 6px 12px;
     font-size: 13px;
 }
 
-/* Formulir dan pesan validasi. */
+/* Formulir dan pesan validasi sesuai Input / Isian, Kosong, Area, dan Error. */
 .form-group {
     margin-bottom: 16px;
 }
@@ -237,35 +582,58 @@ a:hover {
     display: block;
     font-size: 14px;
     font-weight: 600;
+    color: var(--warna-ink);
     margin-bottom: 6px;
 }
 
 .form-control {
     width: 100%;
-    padding: 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--warna-line);
+    border-radius: var(--sudut-field);
+    font-size: 15px;
     font-family: inherit;
-    color: var(--text);
-    background-color: var(--surface);
+    color: var(--warna-ink);
+    background-color: var(--warna-surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control::placeholder {
+    color: var(--warna-muted);
 }
 
 .form-control:focus {
-    outline: 2px solid #bfdbfe;
-    border-color: var(--primary);
+    outline: none;
+    border-color: var(--warna-blue);
+    box-shadow: 0 0 0 3px rgba(28, 85, 163, 0.14);
+}
+
+textarea.form-control {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.form-control.is-invalid {
+    border-color: var(--warna-red-ink);
+}
+
+.form-control.is-invalid:focus {
+    border-color: var(--warna-red-ink);
+    box-shadow: 0 0 0 3px rgba(132, 46, 40, 0.14);
 }
 
 .form-hint {
-    margin-top: 4px;
+    margin-top: 5px;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--warna-muted);
 }
 
 .field-error {
-    margin-top: 4px;
-    font-size: 13px;
-    color: var(--error-text);
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--warna-red-ink);
 }
 
 .checkbox-row {
@@ -273,32 +641,49 @@ a:hover {
     align-items: center;
     gap: 8px;
     font-size: 14px;
+    color: var(--warna-ink);
 }
 
-/* Flash message success dan error sesuai kesepakatan layout tim. */
+/* Flash message dan kotak catatan informasi. */
 .alert {
     padding: 12px 16px;
-    border-radius: 8px;
+    border-radius: var(--sudut-field);
     margin-bottom: 18px;
     font-size: 14px;
     border: 1px solid transparent;
 }
 
+.alert-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
 .alert-success {
-    background-color: var(--success-bg);
+    background-color: var(--warna-green);
     border-color: var(--success-border);
-    color: var(--success-text);
+    color: var(--warna-green-ink);
 }
 
 .alert-error {
-    background-color: var(--error-bg);
+    background-color: var(--warna-red);
     border-color: var(--error-border);
-    color: var(--error-text);
+    color: var(--warna-red-ink);
 }
 
-/* Tabel bersih untuk data akun dan daftar master/transaksi. */
+.alert-info,
+.callout-info {
+    background-color: var(--warna-blue-soft);
+    border-color: var(--warna-blue-line);
+    color: var(--warna-navy);
+}
+
+/* Tabel bersih sesuai Figma Daftar barang / Daftar lokasi. */
 .table-wrap {
     overflow-x: auto;
+    border: 1px solid var(--warna-line);
+    border-radius: var(--sudut-field);
+    background-color: var(--warna-surface);
 }
 
 .table {
@@ -310,14 +695,18 @@ a:hover {
 .table th,
 .table td {
     text-align: left;
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--warna-line);
     vertical-align: middle;
 }
 
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .table th {
-    background-color: var(--surface-muted);
-    color: var(--text-muted);
+    background-color: var(--warna-pale);
+    color: var(--warna-muted);
     font-weight: 600;
     font-size: 13px;
 }
@@ -328,15 +717,74 @@ a:hover {
 
 .search-bar {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: var(--jarak-kecil);
     flex-wrap: wrap;
     margin-bottom: 16px;
 }
 
 .search-bar .form-control {
-    max-width: 300px;
+    max-width: 340px;
 }
 
 .pagination-wrap {
     margin-top: 16px;
+}
+
+/* Responsif untuk layar sempit / mobile (390px ke atas). */
+@media (max-width: 959px) {
+    .app-shell {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 14px 16px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 10px;
+    }
+
+    .sidebar-divider {
+        margin-bottom: 10px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .sidebar-link {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    .sidebar-footer-link {
+        width: auto;
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .topbar {
+        padding: 12px 16px;
+    }
+
+    .app-content-wrap .page-main {
+        padding: 20px 16px 36px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
 }

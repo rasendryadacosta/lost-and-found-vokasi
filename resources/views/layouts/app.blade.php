@@ -4,59 +4,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Lost & Found Fakultas Vokasi UNAIR')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/lost-and-found.css') }}">
+    @stack('styles')
 </head>
 <body>
-    <!-- Navigasi utama menyesuaikan status login dan role pengguna. -->
-    <header class="navbar">
-        <div class="container navbar-inner">
-            <a href="{{ route('home') }}" class="brand">
-                <span class="brand-mark">LF</span>
-                <span>Lost &amp; Found Vokasi UNAIR</span>
-            </a>
+    @php
+        $user = auth()->user();
+        $isStaffPanel = $user !== null
+            && $user->hasRole('admin', 'resepsionis')
+            && ! request()->routeIs('home', 'barang.*', 'panduan');
 
-            <nav class="nav-links">
-                <a href="{{ route('home') }}" class="nav-link">Beranda</a>
+        $daftarBarangUrl = Route::has('barang.index') ? route('barang.index') : route('home') . '#daftar-barang';
+        $panduanUrl = Route::has('panduan') ? route('panduan') : route('home') . '#panduan';
+    @endphp
 
-                @auth
-                    <a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a>
+    @if ($isStaffPanel)
+        @php
+            $isAdmin = $user->hasRole('admin');
+            $panelMenu = $isAdmin
+                ? [
+                    ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
+                    ['label' => 'Lokasi', 'route' => 'admin.lokasis.index', 'active' => 'admin.lokasis.*'],
+                    ['label' => 'Kategori barang', 'route' => 'admin.kategoris.index', 'active' => 'admin.kategoris.*'],
+                    ['label' => 'Tempat penyimpanan', 'route' => 'admin.tempat-penyimpanans.index', 'active' => 'admin.tempat-penyimpanans.*'],
+                    ['label' => 'Akun resepsionis', 'route' => 'admin.resepsionis.index', 'active' => 'admin.resepsionis.*'],
+                    ['label' => 'Rekap', 'route' => 'admin.rekap.index', 'active' => 'admin.rekap.*'],
+                ]
+                : [
+                    ['label' => 'Antrean layanan', 'route' => 'resepsionis.dashboard', 'active' => 'resepsionis.dashboard'],
+                    ['label' => 'Laporan kehilangan', 'route' => 'laporan-kehilangan.index', 'active' => 'laporan-kehilangan.*'],
+                    ['label' => 'Laporan penemuan', 'route' => 'laporan-penemuan.index', 'active' => 'laporan-penemuan.*'],
+                    ['label' => 'Titipan', 'route' => 'resepsionis.titipan.index', 'active' => 'resepsionis.titipan.*'],
+                    ['label' => 'Klaim', 'route' => 'resepsionis.klaim.index', 'active' => 'resepsionis.klaim.*'],
+                    ['label' => 'Serah terima', 'route' => 'resepsionis.serah-terima.index', 'active' => 'resepsionis.serah-terima.*'],
+                ];
+        @endphp
 
-                    @if (auth()->user()->hasRole('user', 'resepsionis'))
-                        <a href="{{ route('laporan-kehilangan.index') }}" class="nav-link">Laporan Kehilangan</a>
-                    @endif
-
-                    @if (auth()->user()->hasRole('admin'))
-                        <a href="{{ route('admin.lokasis.index') }}" class="nav-link">M1 Lokasi</a>
-                        <a href="{{ route('admin.resepsionis.index') }}" class="nav-link">Akun Resepsionis</a>
-                    @endif
-
-                    <span class="nav-user">
-                        {{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role?->name ?? '') }})
+        <!-- Tata letak panel internal dengan bilah samping navy untuk Admin dan Resepsionis. -->
+        <div class="app-shell">
+            <aside class="sidebar" aria-label="Navigasi panel {{ $isAdmin ? 'Admin' : 'Resepsionis' }}">
+                <a href="{{ route($isAdmin ? 'admin.dashboard' : 'resepsionis.dashboard') }}" class="sidebar-brand">
+                    <span class="brand-mark">V</span>
+                    <span class="brand-text">
+                        <span class="brand-title">Lost &amp; Found Vokasi</span>
+                        <span class="brand-sub">Universitas Airlangga</span>
                     </span>
+                </a>
 
-                    <form method="POST" action="{{ route('logout') }}" class="inline-form">
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section-label">{{ $isAdmin ? 'Admin' : 'Resepsionis' }}</div>
+
+                <nav class="sidebar-nav">
+                    @foreach ($panelMenu as $item)
+                        @if (Route::has($item['route']))
+                            <a
+                                href="{{ route($item['route']) }}"
+                                class="sidebar-link {{ request()->routeIs($item['active']) ? 'is-active' : '' }}"
+                            >
+                                <span>{{ $item['label'] }}</span>
+                            </a>
+                        @else
+                            <span class="sidebar-link is-disabled" aria-disabled="true">
+                                <span>{{ $item['label'] }}</span>
+                                <span class="sidebar-soon">Segera</span>
+                            </span>
+                        @endif
+                    @endforeach
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="{{ route('home') }}" class="sidebar-footer-link">Kembali ke situs publik</a>
+                    <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="btn btn-secondary btn-sm">Keluar</button>
+                        <button type="submit" class="sidebar-footer-link">Keluar</button>
                     </form>
-                @else
-                    <a href="{{ route('login') }}" class="nav-link">Masuk</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Daftar</a>
-                @endauth
-            </nav>
+                </div>
+            </aside>
+
+            <div class="app-content-wrap">
+                <header class="topbar">
+                    <div class="topbar-title">
+                        {{ $isAdmin ? 'Pengelolaan layanan' : 'Layanan barang hilang' }}
+                    </div>
+                    <div class="topbar-meta">
+                        <span>{{ $user->name }} ({{ ucfirst($user->role?->name ?? '') }})</span>
+                    </div>
+                </header>
+
+                <main class="page-main">
+                    <div class="container">
+                        @if (session('success'))
+                            <x-alert type="success">{{ session('success') }}</x-alert>
+                        @endif
+
+                        @if (session('error'))
+                            <x-alert type="error">{{ session('error') }}</x-alert>
+                        @endif
+
+                        @yield('content')
+                    </div>
+                </main>
+            </div>
         </div>
-    </header>
+    @else
+        <!-- Tata letak publik dan pengguna (User) dengan navigasi atas dan footer layanan. -->
+        <div class="public-shell">
+            <header class="navbar">
+                <div class="container navbar-inner">
+                    <a href="{{ route('home') }}" class="brand">
+                        <span class="brand-mark">V</span>
+                        <span class="brand-text">
+                            <span class="brand-title">Lost &amp; Found Vokasi</span>
+                            <span class="brand-sub">Universitas Airlangga</span>
+                        </span>
+                    </a>
 
-    <main class="container page-main">
-        <!-- Tampilkan pesan flash success atau error sesuai konvensi layout tim. -->
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
+                    <nav class="nav-links" aria-label="Navigasi utama">
+                        <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">
+                            Beranda
+                        </a>
+                        <a href="{{ $daftarBarangUrl }}" class="nav-link {{ request()->routeIs('barang.*') ? 'is-active' : '' }}">
+                            Daftar barang
+                        </a>
+                        <a href="{{ $panduanUrl }}" class="nav-link {{ request()->routeIs('panduan') ? 'is-active' : '' }}">
+                            Panduan
+                        </a>
 
-        @if (session('error'))
-            <div class="alert alert-error">{{ session('error') }}</div>
-        @endif
+                        @auth
+                            @if ($user->hasRole('user'))
+                                <a href="{{ route('laporan-kehilangan.index') }}" class="nav-link {{ request()->routeIs('laporan-kehilangan.*') ? 'is-active' : '' }}">
+                                    Laporan Kehilangan
+                                </a>
+                                @if (Route::has('laporan-penemuan.index'))
+                                    <a href="{{ route('laporan-penemuan.index') }}" class="nav-link {{ request()->routeIs('laporan-penemuan.*') ? 'is-active' : '' }}">
+                                        Laporan Penemuan
+                                    </a>
+                                @endif
+                            @endif
+                        @endauth
+                    </nav>
 
-        @yield('content')
-    </main>
+                    <div class="nav-actions">
+                        @auth
+                            <span class="nav-user">
+                                {{ $user->name }} ({{ ucfirst($user->role?->name ?? '') }})
+                            </span>
+
+                            <x-button
+                                variant="secondary"
+                                size="sm"
+                                :href="route('dashboard')"
+                            >
+                                {{ $user->hasRole('user') ? 'Riwayat saya' : 'Dashboard' }}
+                            </x-button>
+
+                            <form method="POST" action="{{ route('logout') }}" class="inline-form">
+                                @csrf
+                                <x-button type="submit" variant="secondary" size="sm">Keluar</x-button>
+                            </form>
+                        @else
+                            <x-button variant="secondary" size="sm" :href="route('register')">Daftar</x-button>
+                            <x-button variant="primary" size="sm" :href="route('login')">Masuk</x-button>
+                        @endauth
+                    </div>
+                </div>
+            </header>
+
+            <main class="container page-main">
+                @if (session('success'))
+                    <x-alert type="success">{{ session('success') }}</x-alert>
+                @endif
+
+                @if (session('error'))
+                    <x-alert type="error">{{ session('error') }}</x-alert>
+                @endif
+
+                @yield('content')
+            </main>
+
+            <footer class="site-footer">
+                <div class="container site-footer-inner">
+                    <span class="site-footer-brand">Lost &amp; Found Fakultas Vokasi UNAIR</span>
+                    <span class="site-footer-note">Layanan resepsionis Gedung A, B, dan C</span>
+                </div>
+            </footer>
+        </div>
+    @endif
+
+    @stack('scripts')
 </body>
 </html>
