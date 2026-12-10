@@ -17,19 +17,14 @@
         <a href="{{ route('laporan-kehilangan.index') }}" class="btn btn-secondary">Kembali ke Daftar</a>
     </div>
 
-    @if ($isOwner)
-        <x-alert type="info">Ini laporan Anda. Pengajuan penemuan dari pengguna lain akan muncul di bawah.</x-alert>
-    @endif
-
     <div class="grid-2" style="margin-bottom: 20px;">
         <div class="card">
             <h2 style="margin: 0 0 10px; font-size: 16px;">Data Pelapor &amp; Pencatat</h2>
             <p style="margin: 0 0 6px;"><strong>Nama Pelapor:</strong> {{ $laporan->nama_pelapor }}</p>
-            <p style="margin: 0 0 6px;"><strong>Kontak:</strong> {{ $canSeeContact ? ($laporan->kontak_pelapor ?? '—') : 'Disembunyikan' }}</p>
-            <p style="margin: 0 0 6px;">
-                <strong>Jalur Laporan:</strong>
-                {{ $laporan->user_id ? 'Online (Akun User)' : 'Langsung di Meja Resepsionis' }}
-            </p>
+            <p style="margin: 0 0 6px;"><strong>Kontak:</strong> {{ $canSeeContact ? ($laporan->kontak_pelapor ?? '—') : '—' }}</p>
+            @unless ($laporan->user_id)
+                <p style=\"margin: 0 0 6px;\"><span class=\"badge badge-info\">Via Resepsionis</span></p>
+            @endunless
             <p style="margin: 0;"><strong>Dicatat oleh:</strong> {{ $laporan->pencatat?->name }}</p>
         </div>
 
@@ -150,9 +145,6 @@
     @if ($canReportFound)
         <div class="card" style="margin-top: 20px;">
             <h2 style="margin: 0 0 6px; font-size: 16px;">Saya menemukan barang ini</h2>
-            <p class="page-subtitle" style="margin-bottom: 14px;">
-                Pemilik laporan akan melihat pengajuan dan kontak Anda untuk mengatur pengembalian.
-            </p>
 
             @error('detail_laporan_kehilangan_id')
                 <x-alert type="error">{{ $message }}</x-alert>

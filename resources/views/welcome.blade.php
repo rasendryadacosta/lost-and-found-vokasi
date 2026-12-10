@@ -177,7 +177,7 @@
         <div class="card">
             <h3 style="margin: 0 0 6px; font-size: 16px;">1. Lapor Kehilangan atau Temuan</h3>
             <p class="page-subtitle">
-                Masuk sebagai User untuk melapor lewat web, atau datang langsung ke meja resepsionis gedung terdekat tanpa akun.
+                Masuk sebagai User untuk melapor lewat web, atau datang ke meja resepsionis gedung terdekat.
             </p>
         </div>
         <div class="card">

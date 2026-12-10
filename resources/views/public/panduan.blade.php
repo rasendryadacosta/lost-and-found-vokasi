@@ -59,9 +59,9 @@
         </div>
     </div>
 
-    <x-alert type="info" title="Lapor langsung tanpa akun">
+    <x-alert type="info" title="Lapor langsung ke resepsionis">
         Datang ke meja resepsionis
         {{ $lokasis->pluck('nama_gedung')->implode(', ') ?: 'Gedung A, Gedung B, atau Gedung C' }}.
-        Petugas membantu mencatat laporan kehilangan, penemuan, maupun klaim secara langsung tanpa perlu membuat akun.
+        Petugas membantu mencatat laporan kehilangan, penemuan, dan klaim.
     </x-alert>
 @endsection

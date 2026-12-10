@@ -9,9 +9,6 @@
             <h1 class="page-title" style="margin-top: 8px;">
                 {{ $onlyMine ? 'Laporan Penemuan Saya' : 'Semua Laporan Penemuan' }}
             </h1>
-            <p class="page-subtitle">
-                {{ $onlyMine ? 'Pantau status barang temuan yang sudah Anda laporkan.' : 'Lihat barang temuan dari semua pengguna. Jika salah satunya milik Anda dan sudah dititipkan, ajukan klaim dari Detail.' }}
-            </p>
         </div>
         <x-button variant="primary" :href="route('laporan-penemuan.create')">+ Lapor penemuan</x-button>
     </div>
@@ -107,7 +104,7 @@
                                     <div class="form-hint">Laporan Anda</div>
                                 @endif
                                 @if ($laporan->user_id === null)
-                                    <div class="form-hint">Via Resepsionis ({{ $laporan->pencatat?->name }})</div>
+                                    <div class="form-hint"><span class="badge badge-info">Via Resepsionis</span></div>
                                 @endif
                             </td>
                             <td>

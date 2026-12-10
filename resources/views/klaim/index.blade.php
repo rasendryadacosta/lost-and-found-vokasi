@@ -138,7 +138,7 @@
                 <h2 style="margin: 0 0 4px; font-size: 18px;">Barang Temuan Tersedia Diklaim</h2>
                 <p class="page-subtitle">
                     {{ $isResepsionis
-                        ? 'Pilih barang di bawah untuk mencatat klaim langsung pemilik yang datang tanpa akun.'
+                        ? 'Pilih barang di bawah untuk mencatat klaim pemilik yang datang langsung.'
                         : 'Pilih barang yang Anda kenali untuk mengajukan klaim kepemilikan.' }}
                 </p>
             </div>
