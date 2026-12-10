@@ -124,7 +124,7 @@ class LaporanKehilanganController extends Controller
             : ($isResepsionis ? null : $user->phone);
 
         // Simpan header laporan dan seluruh detail barang secara atomik: gagal satu, batal semua.
-        $laporan = DB::transaction(function () use ($data, $user, $isResepsionis, $lokasi, $namaPelapor, $kontakPelapor): LaporanKehilangan {
+        $laporan = DB::transaction(function () use ($request, $data, $user, $isResepsionis, $lokasi, $namaPelapor, $kontakPelapor): LaporanKehilangan {
             $header = LaporanKehilangan::query()->create([
                 'user_id' => $isResepsionis ? null : $user->id,
                 'recorded_by' => $user->id,
