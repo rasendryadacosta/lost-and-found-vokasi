@@ -77,6 +77,7 @@ erDiagram
         bigint kategori_id FK "M2"
         string nama_barang
         text ciri_barang
+        string foto_path
         string status "terbuka | selesai"
         timestamp created_at
         timestamp updated_at

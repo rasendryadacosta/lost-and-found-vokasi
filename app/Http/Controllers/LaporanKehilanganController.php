@@ -81,6 +81,7 @@ class LaporanKehilanganController extends Controller
             'items.*.kategori_id' => ['required', 'integer', Rule::in($activeKategoriIds)],
             'items.*.nama_barang' => ['required', 'string', 'max:150'],
             'items.*.ciri_barang' => ['required', 'string', 'max:1000'],
+            'items.*.foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ], [
             'nama_gedung.required' => 'Gedung kejadian wajib diisi.',
             'detail_lokasi.required' => 'Detail ruangan atau area kejadian wajib diisi.',
@@ -93,6 +94,9 @@ class LaporanKehilanganController extends Controller
             'items.*.kategori_id.in' => 'Kategori barang tidak ditemukan atau sedang nonaktif.',
             'items.*.nama_barang.required' => 'Nama barang wajib diisi.',
             'items.*.ciri_barang.required' => 'Ciri-ciri barang wajib diisi.',
+            'items.*.foto.image' => 'File foto barang harus berupa gambar.',
+            'items.*.foto.mimes' => 'Format foto barang harus JPG, JPEG, PNG, atau WEBP.',
+            'items.*.foto.max' => 'Ukuran foto barang maksimal 2 MB.',
         ]);
 
         // Cocokkan input nama gedung dengan daftar gedung aktif pada master M1.
@@ -133,11 +137,16 @@ class LaporanKehilanganController extends Controller
                 'status' => LaporanKehilangan::STATUS_TERBUKA,
             ]);
 
-            foreach ($data['items'] as $item) {
+            foreach ($data['items'] as $index => $item) {
+                $fotoPath = $request->hasFile("items.{$index}.foto")
+                    ? $request->file("items.{$index}.foto")->store('laporan-kehilangan', 'public')
+                    : null;
+
                 $header->details()->create([
                     'kategori_id' => (int) $item['kategori_id'],
                     'nama_barang' => trim($item['nama_barang']),
                     'ciri_barang' => trim($item['ciri_barang']),
+                    'foto_path' => $fotoPath,
                     'status' => DetailLaporanKehilangan::STATUS_TERBUKA,
                 ]);
             }

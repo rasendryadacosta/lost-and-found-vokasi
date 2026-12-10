@@ -91,8 +91,19 @@
                         @forelse ($foundItems as $item)
                             <tr>
                                 <td>
-                                    <strong>{{ $item->nama_barang }}</strong>
-                                    <div class="form-hint">{{ $item->kategori?->nama_kategori }}</div>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        @if ($item->foto_url)
+                                            <img
+                                                src="{{ $item->foto_url }}"
+                                                alt="Foto {{ $item->nama_barang }}"
+                                                style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
+                                            >
+                                        @endif
+                                        <div>
+                                            <strong>{{ $item->nama_barang }}</strong>
+                                            <div class="form-hint">{{ $item->kategori?->nama_kategori }}</div>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>{{ $item->lokasi?->nama_gedung }} · {{ $item->detail_lokasi }}</td>
                                 <td>{{ $item->waktu_ditemukan?->format('d M Y') }}</td>
@@ -132,12 +143,23 @@
                         @forelse ($lostReports as $report)
                             <tr>
                                 <td>
-                                    @foreach ($report->details as $detail)
-                                        <div>
-                                            <strong>{{ $detail->nama_barang }}</strong>
-                                            <div class="form-hint">{{ $detail->kategori?->nama_kategori }}</div>
-                                        </div>
-                                    @endforeach
+                                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                                        @foreach ($report->details as $detail)
+                                            <div style="display: flex; align-items: center; gap: 12px;">
+                                                @if ($detail->foto_url)
+                                                    <img
+                                                        src="{{ $detail->foto_url }}"
+                                                        alt="Foto {{ $detail->nama_barang }}"
+                                                        style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
+                                                    >
+                                                @endif
+                                                <div>
+                                                    <strong>{{ $detail->nama_barang }}</strong>
+                                                    <div class="form-hint">{{ $detail->kategori?->nama_kategori }}</div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
                                 </td>
                                 <td>{{ $report->lokasi?->nama_gedung }} · {{ $report->detail_lokasi }}</td>
                                 <td>{{ $report->waktu_kejadian?->format('d M Y') }}</td>

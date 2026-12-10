@@ -73,13 +73,17 @@ class KlaimSerahTerimaSeeder extends Seeder
                 'recorded_by' => $resepsionisA->id,
                 'lokasi_id' => $gedungA->id,
                 'kategori_id' => $elektronik->id,
-                'deskripsi' => 'Charging case putih dengan pelindung silikon transparan.',
+                'deskripsi' => 'Earphone nirkabel putih di dalam charging case.',
+                'foto_path' => 'images/barang/tws-putih.jpg',
                 'waktu_ditemukan' => now()->subDays(2),
                 'nama_penemu' => 'Dosen Pengajar Gedung A',
                 'kontak_penemu' => '081288880011',
                 'status' => LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM,
             ]
         );
+        if (! $temuanTws->foto_path) {
+            $temuanTws->update(['foto_path' => 'images/barang/tws-putih.jpg']);
+        }
 
         if (! $temuanTws->penerimaanTitipan()->exists()) {
             PenerimaanTitipan::query()->create([
@@ -131,13 +135,17 @@ class KlaimSerahTerimaSeeder extends Seeder
                 'recorded_by' => $user2->id,
                 'lokasi_id' => $gedungC->id,
                 'kategori_id' => $lainnya->id,
-                'deskripsi' => 'Jas almamater biru dongker dengan pin logo fakultas di kerah kiri.',
+                'deskripsi' => 'Jas blazer biru dongker berkancing logam di gantungan.',
+                'foto_path' => 'images/barang/jaket-almamater.jpg',
                 'waktu_ditemukan' => now()->subDays(3),
                 'nama_penemu' => $user2->name,
                 'kontak_penemu' => $user2->phone,
                 'status' => LaporanPenemuan::STATUS_MENUNGGU_DIAMBIL,
             ]
         );
+        if (! $temuanJaket->foto_path) {
+            $temuanJaket->update(['foto_path' => 'images/barang/jaket-almamater.jpg']);
+        }
 
         if (! $temuanJaket->penerimaanTitipan()->exists()) {
             PenerimaanTitipan::query()->create([
@@ -206,10 +214,14 @@ class KlaimSerahTerimaSeeder extends Seeder
             ],
             [
                 'kategori_id' => $tasDompet->id,
-                'ciri_barang' => 'Dompet lipat kulit hitam berisi kartu perpustakaan dan stiker kecil UNAIR.',
+                'ciri_barang' => 'Dompet lipat kulit hitam bertekstur dengan jahitan tepi rapi.',
+                'foto_path' => 'images/barang/dompet-hitam.jpg',
                 'status' => DetailLaporanKehilangan::STATUS_SELESAI,
             ]
         );
+        if (! $detailHilangDompet->foto_path) {
+            $detailHilangDompet->update(['foto_path' => 'images/barang/dompet-hitam.jpg']);
+        }
 
         $temuanDompet = LaporanPenemuan::query()->firstOrCreate(
             [
@@ -221,13 +233,17 @@ class KlaimSerahTerimaSeeder extends Seeder
                 'recorded_by' => $resepsionisA->id,
                 'lokasi_id' => $gedungA->id,
                 'kategori_id' => $tasDompet->id,
-                'deskripsi' => 'Dompet lipat warna hitam dalam kondisi tertutup rapi.',
+                'deskripsi' => 'Dompet lipat kulit warna hitam dalam kondisi tertutup rapi.',
+                'foto_path' => 'images/barang/dompet-hitam.jpg',
                 'waktu_ditemukan' => now()->subDays(4),
                 'nama_penemu' => 'Satpam Gedung A',
                 'kontak_penemu' => '081266660044',
                 'status' => LaporanPenemuan::STATUS_DISERAHKAN,
             ]
         );
+        if (! $temuanDompet->foto_path) {
+            $temuanDompet->update(['foto_path' => 'images/barang/dompet-hitam.jpg']);
+        }
 
         if (! $temuanDompet->penerimaanTitipan()->exists()) {
             PenerimaanTitipan::query()->create([

@@ -68,8 +68,22 @@
                                 <span class="page-subtitle">{{ $laporan->detail_lokasi }}</span>
                             </td>
                             <td>
-                                {{ $laporan->details->pluck('nama_barang')->implode(', ') }}
-                                <div class="form-hint">{{ $laporan->details->count() }} barang</div>
+                                @php
+                                    $firstThumb = $laporan->details->first(fn ($d) => (bool) $d->foto_url)?->foto_url;
+                                @endphp
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    @if ($firstThumb)
+                                        <img
+                                            src="{{ $firstThumb }}"
+                                            alt="Foto barang hilang"
+                                            style="width: 42px; height: 42px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
+                                        >
+                                    @endif
+                                    <div>
+                                        {{ $laporan->details->pluck('nama_barang')->implode(', ') }}
+                                        <div class="form-hint">{{ $laporan->details->count() }} barang</div>
+                                    </div>
+                                </div>
                             </td>
                             <td>
                                 {{ $laporan->nama_pelapor }}

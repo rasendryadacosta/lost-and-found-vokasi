@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasFotoUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class LaporanPenemuan extends Model
 {
+    use HasFotoUrl;
+
     public const STATUS_MENUNGGU_DITITIPKAN = 'menunggu_dititipkan';
     public const STATUS_TERSEDIA_DIKLAIM = 'tersedia_diklaim';
     public const STATUS_MENUNGGU_DIAMBIL = 'menunggu_diambil';

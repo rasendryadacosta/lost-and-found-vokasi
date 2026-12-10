@@ -44,6 +44,7 @@
                 <thead>
                     <tr>
                         <th>#</th>
+                        <th>Foto</th>
                         <th>Nama Barang</th>
                         <th>Kategori</th>
                         <th>Ciri-ciri</th>
@@ -54,6 +55,17 @@
                     @foreach ($laporan->details as $idx => $detail)
                         <tr>
                             <td>{{ $idx + 1 }}</td>
+                            <td>
+                                @if ($detail->foto_url)
+                                    <img
+                                        src="{{ $detail->foto_url }}"
+                                        alt="Foto {{ $detail->nama_barang }}"
+                                        style="width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line);"
+                                    >
+                                @else
+                                    <span class="form-hint">—</span>
+                                @endif
+                            </td>
                             <td><strong>{{ $detail->nama_barang }}</strong></td>
                             <td>{{ $detail->kategori?->nama_kategori }}</td>
                             <td>{{ $detail->ciri_barang }}</td>

@@ -75,8 +75,19 @@
                         <tr>
                             <td>{{ $laporan->waktu_ditemukan?->format('d M Y, H:i') }}</td>
                             <td>
-                                <strong>{{ $laporan->nama_barang }}</strong>
-                                <div class="form-hint">{{ $laporan->kategori?->nama_kategori }}</div>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    @if ($laporan->foto_url)
+                                        <img
+                                            src="{{ $laporan->foto_url }}"
+                                            alt="Foto {{ $laporan->nama_barang }}"
+                                            style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
+                                        >
+                                    @endif
+                                    <div>
+                                        <strong>{{ $laporan->nama_barang }}</strong>
+                                        <div class="form-hint">{{ $laporan->kategori?->nama_kategori }}</div>
+                                    </div>
+                                </div>
                             </td>
                             <td>
                                 <strong>{{ $laporan->lokasi?->nama_gedung }}</strong><br>

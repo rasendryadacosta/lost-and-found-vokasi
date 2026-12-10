@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasFotoUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class DetailLaporanKehilangan extends Model
 {
+    use HasFotoUrl;
+
     public const STATUS_TERBUKA = 'terbuka';
     public const STATUS_SELESAI = 'selesai';
 
@@ -22,6 +25,7 @@ class DetailLaporanKehilangan extends Model
         'kategori_id',
         'nama_barang',
         'ciri_barang',
+        'foto_path',
         'status',
     ];
 

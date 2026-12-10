@@ -46,11 +46,11 @@
         </div>
     </div>
 
-    @if ($laporan->foto_path)
+    @if ($laporan->foto_url)
         <div class="card">
             <h2 style="margin: 0 0 12px; font-size: 16px;">Foto Barang Temuan</h2>
             <img
-                src="{{ asset('storage/' . $laporan->foto_path) }}"
+                src="{{ $laporan->foto_url }}"
                 alt="Foto {{ $laporan->nama_barang }}"
                 style="max-width: 420px; width: 100%; height: auto; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
             >

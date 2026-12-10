@@ -38,12 +38,12 @@
                 {{ $laporanPenemuan->deskripsi ?? '—' }}
             </p>
 
-            @if ($laporanPenemuan->foto_path)
+            @if ($laporanPenemuan->foto_url)
                 <div style="margin-top: 14px;">
                     <img
-                        src="{{ asset('storage/' . $laporanPenemuan->foto_path) }}"
+                        src="{{ $laporanPenemuan->foto_url }}"
                         alt="Foto {{ $laporanPenemuan->nama_barang }}"
-                        style="max-width: 100%; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
+                        style="max-width: 100%; max-height: 320px; object-fit: contain; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
                     >
                 </div>
             @endif

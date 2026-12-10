@@ -23,7 +23,7 @@
     </div>
 
     <div class="card">
-        <form method="POST" action="{{ route('laporan-kehilangan.store') }}">
+        <form method="POST" action="{{ route('laporan-kehilangan.store') }}" enctype="multipart/form-data">
             @csrf
 
             <h2 style="margin: 0 0 14px; font-size: 16px;">1. Informasi Kejadian &amp; Pelapor</h2>
@@ -208,7 +208,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 0;">
+                        <div class="form-group">
                             <label class="form-label">Ciri-ciri Khusus Barang</label>
                             <textarea
                                 name="items[{{ $index }}][ciri_barang]"
@@ -218,6 +218,19 @@
                                 placeholder="Warna, merek, stiker, casing, atau tanda pengenal lain..."
                             >{{ $item['ciri_barang'] ?? '' }}</textarea>
                             @error("items.{$index}.ciri_barang")
+                                <div class="field-error">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Foto Barang (Opsional, maksimal 2 MB)</label>
+                            <input
+                                type="file"
+                                name="items[{{ $index }}][foto]"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="form-control"
+                            >
+                            @error("items.{$index}.foto")
                                 <div class="field-error">{{ $message }}</div>
                             @enderror
                         </div>
@@ -262,7 +275,7 @@
                 </div>
             </div>
 
-            <div class="form-group" style="margin-bottom: 0;">
+            <div class="form-group">
                 <label class="form-label">Ciri-ciri Khusus Barang</label>
                 <textarea
                     name="items[__INDEX__][ciri_barang]"
@@ -271,6 +284,16 @@
                     required
                     placeholder="Warna, merek, stiker, casing, atau tanda pengenal lain..."
                 ></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Foto Barang (Opsional, maksimal 2 MB)</label>
+                <input
+                    type="file"
+                    name="items[__INDEX__][foto]"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="form-control"
+                >
             </div>
         </div>
     </template>

@@ -40,6 +40,7 @@ return new class extends Migration
                 ->restrictOnDelete();
             $table->string('nama_barang');
             $table->text('ciri_barang');
+            $table->string('foto_path')->nullable();
             $table->string('status', 30)->default('terbuka');
             $table->timestamps();
         });

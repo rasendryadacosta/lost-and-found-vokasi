@@ -69,6 +69,15 @@
                 <strong>Status Barang Temuan:</strong>
                 <x-status-badge :status="$klaim->laporanPenemuan?->status" />
             </p>
+            @if ($klaim->laporanPenemuan?->foto_url)
+                <div style="margin-top: 14px;">
+                    <img
+                        src="{{ $klaim->laporanPenemuan->foto_url }}"
+                        alt="Foto {{ $klaim->laporanPenemuan->nama_barang }}"
+                        style="max-width: 100%; max-height: 240px; object-fit: contain; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
+                    >
+                </div>
+            @endif
         </div>
     </div>
 

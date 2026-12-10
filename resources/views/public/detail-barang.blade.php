@@ -47,12 +47,12 @@
                 <p style="margin: 4px 0 0; color: var(--warna-ink);">{{ $item->deskripsi }}</p>
             </div>
 
-            @if ($item->foto_path)
+            @if ($item->foto_url)
                 <div style="margin-top: 16px;">
                     <img
-                        src="{{ asset('storage/' . $item->foto_path) }}"
+                        src="{{ $item->foto_url }}"
                         alt="Foto {{ $item->nama_barang }}"
-                        style="max-width: 100%; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
+                        style="max-width: 100%; max-height: 360px; object-fit: contain; border-radius: var(--sudut-field); border: 1px solid var(--warna-line);"
                     >
                 </div>
             @endif
