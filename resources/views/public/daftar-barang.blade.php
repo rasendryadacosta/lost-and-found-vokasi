@@ -93,7 +93,7 @@
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 12px;">
                                         @if ($item->foto_url)
-                                            <img class="foto-thumb" src="{{ $item->foto_url }}" alt="Foto {{ $item->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
+                                            <img class="foto-thumb" width="52" height="52" src="{{ $item->foto_url }}" alt="Foto {{ $item->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
                                         @else
                                             <span class="foto-thumb foto-thumb--empty" aria-hidden="true">&#128247;</span>
                                         @endif
@@ -145,7 +145,7 @@
                                         @foreach ($report->details as $detail)
                                             <div style="display: flex; align-items: center; gap: 12px;">
                                                 @if ($detail->foto_url)
-                                                    <img class="foto-thumb" src="{{ $detail->foto_url }}" alt="Foto {{ $detail->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
+                                                    <img class="foto-thumb" width="52" height="52" src="{{ $detail->foto_url }}" alt="Foto {{ $detail->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
                                                 @else
                                                     <span class="foto-thumb foto-thumb--empty" aria-hidden="true">&#128247;</span>
                                                 @endif
