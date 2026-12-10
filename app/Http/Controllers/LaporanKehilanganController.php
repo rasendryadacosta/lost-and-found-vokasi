@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailLaporanKehilangan;
 use App\Models\Kategori;
+use App\Models\KlaimPenemuan;
 use App\Models\LaporanKehilangan;
 use App\Models\Lokasi;
 use App\Models\Role;
@@ -24,10 +25,12 @@ class LaporanKehilanganController extends Controller
         $search = trim((string) $request->query('q', ''));
         $lokasiId = $request->query('lokasi_id');
         $status = $request->query('status');
+        // User melihat semua laporan; filter "Laporan saya" membatasi ke laporan miliknya.
+        $onlyMine = $user->hasRole(Role::USER) && $request->boolean('milik');
 
         $laporans = LaporanKehilangan::query()
             ->with(['lokasi', 'details.kategori', 'pelapor', 'pencatat'])
-            ->when($user->hasRole(Role::USER), fn ($query) => $query->where('user_id', $user->id))
+            ->when($onlyMine, fn ($query) => $query->where('user_id', $user->id))
             ->when($lokasiId !== null && $lokasiId !== '', fn ($query) => $query->where('lokasi_id', (int) $lokasiId))
             ->when($status !== null && $status !== '', fn ($query) => $query->where('status', $status))
             ->when($search !== '', function ($query) use ($search): void {
@@ -50,6 +53,7 @@ class LaporanKehilanganController extends Controller
             'selectedLokasiId' => $lokasiId,
             'selectedStatus' => $status,
             'isResepsionis' => $user->hasRole(Role::RESEPSIONIS),
+            'onlyMine' => $onlyMine,
         ]);
     }
 
@@ -159,20 +163,30 @@ class LaporanKehilanganController extends Controller
             ->with('success', 'Laporan kehilangan berhasil disimpan.');
     }
 
-    // Tampilkan rincian header dan daftar barang hilang, dengan cek kepemilikan untuk role User.
+    // Tampilkan rincian laporan kehilangan: semua User boleh melihat, kontak pelapor hanya untuk pemilik dan Resepsionis.
     public function show(Request $request, LaporanKehilangan $laporanKehilangan): View
     {
         $user = $request->user();
-
-        if ($user->hasRole(Role::USER) && ! $laporanKehilangan->isOwnedBy($user)) {
-            abort(403);
-        }
+        $isResepsionis = $user->hasRole(Role::RESEPSIONIS);
+        $isOwner = $laporanKehilangan->isOwnedBy($user);
 
         $laporanKehilangan->load(['lokasi', 'pelapor', 'pencatat', 'details.kategori']);
 
+        // Pengajuan penemuan: pemilik laporan dan Resepsionis melihat semuanya, penemu hanya melihat miliknya.
+        $penemuans = KlaimPenemuan::query()
+            ->with('detail')
+            ->whereIn('detail_laporan_kehilangan_id', $laporanKehilangan->details->pluck('id'))
+            ->when(! $isOwner && ! $isResepsionis, fn ($query) => $query->where('user_id', $user->id))
+            ->orderByDesc('id')
+            ->get();
+
         return view('laporan_kehilangan.show', [
             'laporan' => $laporanKehilangan,
-            'isResepsionis' => $user->hasRole(Role::RESEPSIONIS),
+            'isResepsionis' => $isResepsionis,
+            'isOwner' => $isOwner,
+            'canSeeContact' => $isOwner || $isResepsionis,
+            'canReportFound' => ! $isOwner && $laporanKehilangan->status === LaporanKehilangan::STATUS_TERBUKA,
+            'penemuans' => $penemuans,
         ]);
     }
 }

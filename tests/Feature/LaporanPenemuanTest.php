@@ -123,10 +123,10 @@ class LaporanPenemuanTest extends TestCase
             'status' => LaporanPenemuan::STATUS_MENUNGGU_DITITIPKAN,
         ]);
 
-        // User B tidak boleh membuka detail milik User A.
+        // User B boleh membuka detail milik User A.
         $this->actingAs($userB)
             ->get("/laporan-penemuan/{$laporanMilikA->id}")
-            ->assertForbidden();
+            ->assertOk();
 
         // Resepsionis wajib mengisi nama penemu untuk layanan langsung tanpa akun.
         $this->actingAs($resepsionis)

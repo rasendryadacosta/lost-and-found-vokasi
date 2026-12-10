@@ -7,14 +7,21 @@
         <div>
             <span class="badge">Laporan Kehilangan</span>
             <h1 class="page-title" style="margin-top: 8px;">
-                {{ $isResepsionis ? 'Semua Laporan Kehilangan' : 'Laporan Kehilangan Saya' }}
+                {{ $onlyMine ? 'Laporan Kehilangan Saya' : 'Semua Laporan Kehilangan' }}
             </h1>
             <p class="page-subtitle">
-                {{ $isResepsionis ? 'Daftar laporan dari User maupun pencatatan langsung di meja resepsionis.' : 'Pantau status laporan kehilangan barang yang Anda kirimkan.' }}
+                {{ $onlyMine ? 'Pantau status laporan kehilangan barang yang Anda kirimkan.' : 'Lihat laporan dari semua pengguna. Jika Anda menemukan salah satu barang, buka Detail lalu ajukan penemuan.' }}
             </p>
         </div>
         <a href="{{ route('laporan-kehilangan.create') }}" class="btn btn-primary">+ Buat Laporan Kehilangan</a>
     </div>
+
+    @unless ($isResepsionis)
+        <div class="tabs" style="display: flex; gap: 8px; margin-bottom: 14px;">
+            <a href="{{ route('laporan-kehilangan.index') }}" class="btn {{ $onlyMine ? 'btn-secondary' : 'btn-primary' }} btn-sm">Semua laporan</a>
+            <a href="{{ route('laporan-kehilangan.index', ['milik' => 1]) }}" class="btn {{ $onlyMine ? 'btn-primary' : 'btn-secondary' }} btn-sm">Laporan saya</a>
+        </div>
+    @endunless
 
     <div class="card">
         <form method="GET" action="{{ route('laporan-kehilangan.index') }}" class="search-bar">
@@ -41,6 +48,9 @@
                 <option value="selesai" @selected($selectedStatus === 'selesai')>Selesai</option>
             </select>
 
+            @if ($onlyMine)
+                <input type="hidden" name="milik" value="1">
+            @endif
             <button type="submit" class="btn btn-secondary">Filter</button>
             @if ($search !== '' || $selectedLokasiId || $selectedStatus)
                 <a href="{{ route('laporan-kehilangan.index') }}" class="btn btn-secondary">Reset</a>
@@ -87,6 +97,9 @@
                             </td>
                             <td>
                                 {{ $laporan->nama_pelapor }}
+                                @if ($laporan->user_id !== null && $laporan->user_id === auth()->id())
+                                    <div class="form-hint">Laporan Anda</div>
+                                @endif
                                 @if ($laporan->user_id === null)
                                     <div class="form-hint">Via Resepsionis ({{ $laporan->pencatat?->name }})</div>
                                 @endif

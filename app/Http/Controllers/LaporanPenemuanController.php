@@ -23,10 +23,12 @@ class LaporanPenemuanController extends Controller
         $lokasiId = $request->query('lokasi_id');
         $kategoriId = $request->query('kategori_id');
         $status = $request->query('status');
+        // User melihat semua laporan; filter "Laporan saya" membatasi ke laporan miliknya.
+        $onlyMine = $user->hasRole(Role::USER) && $request->boolean('milik');
 
         $laporans = LaporanPenemuan::query()
             ->with(['lokasi', 'kategori', 'penemu', 'pencatat'])
-            ->when($user->hasRole(Role::USER), fn ($query) => $query->where('user_id', $user->id))
+            ->when($onlyMine, fn ($query) => $query->where('user_id', $user->id))
             ->when($lokasiId !== null && $lokasiId !== '', fn ($query) => $query->where('lokasi_id', (int) $lokasiId))
             ->when($kategoriId !== null && $kategoriId !== '', fn ($query) => $query->where('kategori_id', (int) $kategoriId))
             ->when($status !== null && $status !== '', fn ($query) => $query->where('status', $status))
@@ -52,6 +54,7 @@ class LaporanPenemuanController extends Controller
             'selectedKategoriId' => $kategoriId,
             'selectedStatus' => $status,
             'isResepsionis' => $user->hasRole(Role::RESEPSIONIS),
+            'onlyMine' => $onlyMine,
         ]);
     }
 
@@ -150,15 +153,14 @@ class LaporanPenemuanController extends Controller
     {
         $user = $request->user();
 
-        if ($user->hasRole(Role::USER) && ! $laporanPenemuan->isOwnedBy($user)) {
-            abort(403);
-        }
-
         $laporanPenemuan->load(['lokasi', 'kategori', 'penemu', 'pencatat']);
 
         return view('laporan_penemuan.show', [
             'laporan' => $laporanPenemuan,
             'isResepsionis' => $user->hasRole(Role::RESEPSIONIS),
+            // Kontak penemu hanya untuk penemu sendiri dan Resepsionis.
+            'canSeeContact' => $user->hasRole(Role::RESEPSIONIS) || $laporanPenemuan->isOwnedBy($user),
+            'canClaim' => $laporanPenemuan->status === LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM,
         ]);
     }
 }
