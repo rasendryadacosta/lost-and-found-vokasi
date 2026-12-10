@@ -5,10 +5,10 @@
 @section('content')
     <div style="margin-bottom: 18px;">
         <h1 class="page-title">Daftar barang</h1>
-        <p class="page-subtitle">Cari laporan terbuka dan barang temuan yang sudah dititipkan di resepsionis.</p>
+        <p class="page-subtitle">Cari laporan kehilangan dan barang temuan.</p>
     </div>
 
-    <!-- Tab publik Temuan (tersedia_diklaim) dan Kehilangan (terbuka). -->
+    <!-- Tab publik Temuan dan Kehilangan, datanya sama dengan daftar laporan. -->
     <div style="display: flex; gap: 20px; border-bottom: 1px solid var(--warna-line); margin-bottom: 20px;">
         <a
             href="{{ route('barang.index', array_filter(['tab' => 'temuan', 'q' => $search, 'lokasi_id' => $selectedLokasiId, 'kategori_id' => $selectedKategoriId])) }}"
