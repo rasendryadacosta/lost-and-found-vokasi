@@ -43,7 +43,7 @@ class PublicController extends Controller
         ]);
     }
 
-    // Tampilkan katalog publik barang temuan (tersedia_diklaim) dan laporan kehilangan (terbuka) tanpa data kontak privat.
+    // Tampilkan katalog publik seluruh laporan penemuan dan kehilangan (sama dengan daftar laporan) tanpa data kontak privat.
     public function daftarBarang(Request $request): View
     {
         $tab = $request->query('tab') === 'kehilangan' ? 'kehilangan' : 'temuan';
@@ -57,7 +57,6 @@ class PublicController extends Controller
         if ($tab === 'temuan') {
             $foundItems = LaporanPenemuan::query()
                 ->with(['lokasi', 'kategori'])
-                ->where('status', LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM)
                 ->when($lokasiId !== null && $lokasiId !== '', fn ($query) => $query->where('lokasi_id', (int) $lokasiId))
                 ->when($kategoriId !== null && $kategoriId !== '', fn ($query) => $query->where('kategori_id', (int) $kategoriId))
                 ->when($search !== '', function ($query) use ($search): void {
@@ -75,7 +74,6 @@ class PublicController extends Controller
         } else {
             $lostReports = LaporanKehilangan::query()
                 ->with(['lokasi', 'details.kategori'])
-                ->where('status', LaporanKehilangan::STATUS_TERBUKA)
                 ->when($lokasiId !== null && $lokasiId !== '', fn ($query) => $query->where('lokasi_id', (int) $lokasiId))
                 ->when($kategoriId !== null && $kategoriId !== '', function ($query) use ($kategoriId): void {
                     $query->whereHas('details', fn ($detailQuery) => $detailQuery->where('kategori_id', (int) $kategoriId));
@@ -105,13 +103,9 @@ class PublicController extends Controller
         ]);
     }
 
-    // Tampilkan detail publik barang temuan yang sudah siap diklaim tanpa mengekspos kontak penemu atau bukti klaim.
+    // Tampilkan detail publik barang temuan tanpa mengekspos kontak penemu atau bukti klaim.
     public function detailBarang(LaporanPenemuan $laporanPenemuan): View
     {
-        if ($laporanPenemuan->status !== LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM) {
-            abort(404);
-        }
-
         $laporanPenemuan->load(['lokasi', 'kategori']);
 
         // Ambil gedung penitipan dari T3 jika tabel penerimaan_titipan sudah tersedia.
@@ -130,6 +124,7 @@ class PublicController extends Controller
         return view('public.detail-barang', [
             'item' => $laporanPenemuan,
             'gedungPengambilan' => $gedungPengambilan,
+            'bisaDiklaim' => $laporanPenemuan->status === LaporanPenemuan::STATUS_TERSEDIA_DIKLAIM,
         ]);
     }
 

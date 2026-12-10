@@ -38,7 +38,7 @@ class PublicPagesAndDashboardTest extends TestCase
             'status' => 'terbuka',
         ]);
 
-        // Temuan yang belum dititipkan (menunggu_dititipkan) belum boleh tampil ke publik.
+        // Temuan yang belum dititipkan tetap tampil di daftar, tanpa kontak penemu.
         $waitingFinding = LaporanPenemuan::query()->create([
             'user_id' => $user->id,
             'recorded_by' => $user->id,
@@ -83,7 +83,7 @@ class PublicPagesAndDashboardTest extends TestCase
         $this->get('/daftar-barang')
             ->assertOk()
             ->assertSee('Tumbler Hijau')
-            ->assertDontSee('Payung Rahasia')
+            ->assertSee('Payung Rahasia')
             ->assertDontSee('087777666555');
 
         $this->get('/daftar-barang?tab=kehilangan')
@@ -92,8 +92,13 @@ class PublicPagesAndDashboardTest extends TestCase
             ->assertDontSee('Pelapor Rahasia')
             ->assertDontSee('089999888777');
 
-        // Detail publik menolak barang yang belum berstatus tersedia_diklaim.
-        $this->get("/daftar-barang/{$waitingFinding->id}")->assertNotFound();
+        // Detail publik semua temuan terbuka, tetapi tombol klaim hanya untuk yang tersedia_diklaim.
+        $this->get("/daftar-barang/{$waitingFinding->id}")
+            ->assertOk()
+            ->assertSee('Payung Rahasia')
+            ->assertDontSee('Ajukan klaim')
+            ->assertDontSee('Penemu Rahasia')
+            ->assertDontSee('081111222333');
 
         $this->get("/daftar-barang/{$availableFinding->id}")
             ->assertOk()

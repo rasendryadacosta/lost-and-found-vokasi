@@ -37,10 +37,12 @@
                 <strong>{{ $item->waktu_ditemukan?->format('d M Y, H:i') }}</strong>
             </div>
 
-            <div style="margin-bottom: 12px;">
-                <div class="form-hint" style="margin-top: 0;">Pengambilan</div>
-                <strong>Resepsionis {{ $gedungPengambilan }}</strong>
-            </div>
+            @if ($bisaDiklaim)
+                <div style="margin-bottom: 12px;">
+                    <div class="form-hint" style="margin-top: 0;">Pengambilan</div>
+                    <strong>Resepsionis {{ $gedungPengambilan }}</strong>
+                </div>
+            @endif
 
             <div>
                 <div class="form-hint" style="margin-top: 0;">Deskripsi umum</div>
@@ -58,6 +60,7 @@
             @endif
         </div>
 
+        @if ($bisaDiklaim)
         <div class="card">
             <h2 style="margin: 0 0 8px; font-size: 18px;">Ini barangmu?</h2>
             <p class="page-subtitle" style="margin-bottom: 16px;">
@@ -78,5 +81,6 @@
                 </x-alert>
             @endif
         </div>
+        @endif
     </div>
 @endsection
