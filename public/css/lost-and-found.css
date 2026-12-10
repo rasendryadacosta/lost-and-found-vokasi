@@ -788,3 +788,83 @@ textarea.form-control {
         font-size: 24px;
     }
 }
+
+/* ---- Polesan UI/UX ---- */
+.foto-thumb {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--warna-line);
+    background: var(--warna-pale);
+    box-shadow: 0 1px 2px rgba(23, 55, 86, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+img.foto-thumb:hover {
+    transform: scale(1.6);
+    box-shadow: 0 8px 20px rgba(23, 55, 86, 0.25);
+    position: relative;
+    z-index: 5;
+}
+
+.foto-thumb--empty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--warna-muted);
+    background: var(--warna-blue-soft);
+    border-style: dashed;
+    border-color: var(--warna-blue-line);
+}
+
+tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+    background: var(--warna-pale);
+}
+
+.card {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 6px 18px rgba(23, 55, 86, 0.08);
+}
+
+.btn,
+a,
+input,
+select,
+textarea {
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+:focus-visible {
+    outline: 3px solid var(--warna-blue-line);
+    outline-offset: 2px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--warna-blue);
+    box-shadow: 0 0 0 3px var(--warna-blue-soft);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 640px) {
+    .foto-thumb { width: 44px; height: 44px; }
+    img.foto-thumb:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foto-thumb, tbody tr, .card, .btn { transition: none; }
+}

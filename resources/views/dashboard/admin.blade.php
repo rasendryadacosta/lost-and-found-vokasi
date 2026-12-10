@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">Role: Admin</span>
+            <span class="badge badge-info">Admin</span>
             <h1 class="page-title" style="margin-top: 8px;">Dashboard Admin</h1>
             <p class="page-subtitle">Masuk sebagai {{ auth()->user()->name }} untuk mengelola tiga data master, akun resepsionis, dan rekap.</p>
         </div>

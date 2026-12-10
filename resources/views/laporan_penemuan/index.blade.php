@@ -77,11 +77,9 @@
                             <td>
                                 <div style="display: flex; align-items: center; gap: 12px;">
                                     @if ($laporan->foto_url)
-                                        <img
-                                            src="{{ $laporan->foto_url }}"
-                                            alt="Foto {{ $laporan->nama_barang }}"
-                                            style="width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
-                                        >
+                                        <img class="foto-thumb" src="{{ $laporan->foto_url }}" alt="Foto {{ $laporan->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
+                                    @else
+                                        <span class="foto-thumb foto-thumb--empty" aria-hidden="true">&#128247;</span>
                                     @endif
                                     <div>
                                         <strong>{{ $laporan->nama_barang }}</strong>
