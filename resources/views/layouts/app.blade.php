@@ -277,6 +277,55 @@
             });
         })();
     </script>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto" hidden>
+        <button type="button" class="lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+        <figure class="lightbox-figure">
+            <img id="lightbox-img" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
+    <script>
+        // Pratinjau foto: klik gambar barang untuk memperbesar; tutup dengan klik latar, tombol ×, atau Esc.
+        (function () {
+            var box = document.getElementById('lightbox');
+            var big = document.getElementById('lightbox-img');
+            var cap = document.getElementById('lightbox-caption');
+            var last = null;
+            var sel = 'main img.foto-thumb, main img[src*="/images/barang/"], main img[src*="/storage/"]';
+
+            function open(img) {
+                last = img;
+                big.src = img.currentSrc || img.src;
+                big.alt = img.alt;
+                cap.textContent = (img.alt || '').replace(/^Foto\s+/, '');
+                box.hidden = false;
+                document.body.style.overflow = 'hidden';
+                box.querySelector('.lightbox-close').focus();
+            }
+            function close() {
+                box.hidden = true;
+                big.removeAttribute('src');
+                document.body.style.overflow = '';
+                if (last) { last.focus && last.focus(); }
+            }
+
+            document.querySelectorAll(sel).forEach(function (img) {
+                img.classList.add('zoomable');
+                img.tabIndex = 0;
+                img.setAttribute('role', 'button');
+                img.title = 'Klik untuk memperbesar';
+            });
+            document.addEventListener('click', function (e) {
+                var img = e.target.closest && e.target.closest(sel);
+                if (img) { e.preventDefault(); open(img); return; }
+                if (!box.hidden && (e.target === box || e.target.closest('.lightbox-close'))) { close(); }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (!box.hidden && e.key === 'Escape') { close(); return; }
+                if (e.key === 'Enter' && e.target.matches && e.target.matches(sel)) { open(e.target); }
+            });
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>
