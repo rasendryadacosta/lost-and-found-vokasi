@@ -93,11 +93,9 @@
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 12px;">
                                         @if ($item->foto_url)
-                                            <img
-                                                src="{{ $item->foto_url }}"
-                                                alt="Foto {{ $item->nama_barang }}"
-                                                style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
-                                            >
+                                            <img class="foto-thumb" src="{{ $item->foto_url }}" alt="Foto {{ $item->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
+                                        @else
+                                            <span class="foto-thumb foto-thumb--empty" aria-hidden="true">&#128247;</span>
                                         @endif
                                         <div>
                                             <strong>{{ $item->nama_barang }}</strong>
@@ -147,11 +145,9 @@
                                         @foreach ($report->details as $detail)
                                             <div style="display: flex; align-items: center; gap: 12px;">
                                                 @if ($detail->foto_url)
-                                                    <img
-                                                        src="{{ $detail->foto_url }}"
-                                                        alt="Foto {{ $detail->nama_barang }}"
-                                                        style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--warna-line); flex-shrink: 0;"
-                                                    >
+                                                    <img class="foto-thumb" src="{{ $detail->foto_url }}" alt="Foto {{ $detail->nama_barang }}" loading="lazy" decoding="async" onerror="this.outerHTML='<span class=&quot;foto-thumb foto-thumb--empty&quot; aria-hidden=&quot;true&quot;>&#128247;</span>'">
+                                                @else
+                                                    <span class="foto-thumb foto-thumb--empty" aria-hidden="true">&#128247;</span>
                                                 @endif
                                                 <div>
                                                     <strong>{{ $detail->nama_barang }}</strong>

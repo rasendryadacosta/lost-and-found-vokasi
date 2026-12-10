@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <span class="badge badge-info">Role: User</span>
+            <span class="badge badge-info">User</span>
             <h1 class="page-title" style="margin-top: 8px;">Riwayat saya</h1>
             <p class="page-subtitle">Halo, {{ auth()->user()->name }}. Pantau laporan kehilangan, laporan penemuan, dan klaim Anda.</p>
         </div>
