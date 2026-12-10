@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\TempatPenyimpananController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KlaimController;
+use App\Http\Controllers\KlaimPenemuanController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanKehilanganController;
 use App\Http\Controllers\LaporanPenemuanController;
@@ -68,6 +69,9 @@ Route::middleware(['auth', 'role:user,resepsionis'])->group(function (): void {
     Route::get('/laporan-kehilangan/create', [LaporanKehilanganController::class, 'create'])->name('laporan-kehilangan.create');
     Route::post('/laporan-kehilangan', [LaporanKehilanganController::class, 'store'])->name('laporan-kehilangan.store');
     Route::get('/laporan-kehilangan/{laporanKehilangan}', [LaporanKehilanganController::class, 'show'])->name('laporan-kehilangan.show');
+
+    Route::post('/laporan-kehilangan/{laporanKehilangan}/penemuan', [KlaimPenemuanController::class, 'store'])->name('laporan-kehilangan.penemuan.store');
+    Route::patch('/klaim-penemuan/{klaimPenemuan}', [KlaimPenemuanController::class, 'keputusan'])->name('klaim-penemuan.keputusan');
 
     Route::get('/laporan-penemuan', [LaporanPenemuanController::class, 'index'])->name('laporan-penemuan.index');
     Route::get('/laporan-penemuan/create', [LaporanPenemuanController::class, 'create'])->name('laporan-penemuan.create');

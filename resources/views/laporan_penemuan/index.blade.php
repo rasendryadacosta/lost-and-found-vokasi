@@ -7,14 +7,21 @@
         <div>
             <span class="badge badge-info">Laporan Penemuan</span>
             <h1 class="page-title" style="margin-top: 8px;">
-                {{ $isResepsionis ? 'Semua Laporan Penemuan' : 'Laporan Penemuan Saya' }}
+                {{ $onlyMine ? 'Laporan Penemuan Saya' : 'Semua Laporan Penemuan' }}
             </h1>
             <p class="page-subtitle">
-                {{ $isResepsionis ? 'Daftar barang temuan dari User maupun pencatatan langsung di meja resepsionis.' : 'Pantau status barang temuan yang sudah Anda laporkan.' }}
+                {{ $onlyMine ? 'Pantau status barang temuan yang sudah Anda laporkan.' : 'Lihat barang temuan dari semua pengguna. Jika salah satunya milik Anda dan sudah dititipkan, ajukan klaim dari Detail.' }}
             </p>
         </div>
         <x-button variant="primary" :href="route('laporan-penemuan.create')">+ Lapor penemuan</x-button>
     </div>
+
+    @unless ($isResepsionis)
+        <div class="tabs" style="display: flex; gap: 8px; margin-bottom: 14px;">
+            <a href="{{ route('laporan-penemuan.index') }}" class="btn {{ $onlyMine ? 'btn-secondary' : 'btn-primary' }} btn-sm">Semua laporan</a>
+            <a href="{{ route('laporan-penemuan.index', ['milik' => 1]) }}" class="btn {{ $onlyMine ? 'btn-primary' : 'btn-secondary' }} btn-sm">Laporan saya</a>
+        </div>
+    @endunless
 
     <div class="card">
         <form method="GET" action="{{ route('laporan-penemuan.index') }}" class="search-bar">
@@ -52,6 +59,9 @@
                 <option value="diserahkan" @selected($selectedStatus === 'diserahkan')>Diserahkan</option>
             </select>
 
+            @if ($onlyMine)
+                <input type="hidden" name="milik" value="1">
+            @endif
             <x-button type="submit" variant="secondary">Filter</x-button>
             @if ($search !== '' || $selectedLokasiId || $selectedKategoriId || $selectedStatus)
                 <x-button variant="secondary" :href="route('laporan-penemuan.index')">Reset</x-button>
@@ -93,6 +103,9 @@
                             </td>
                             <td>
                                 {{ $laporan->nama_penemu }}
+                                @if ($laporan->user_id !== null && $laporan->user_id === auth()->id())
+                                    <div class="form-hint">Laporan Anda</div>
+                                @endif
                                 @if ($laporan->user_id === null)
                                     <div class="form-hint">Via Resepsionis ({{ $laporan->pencatat?->name }})</div>
                                 @endif

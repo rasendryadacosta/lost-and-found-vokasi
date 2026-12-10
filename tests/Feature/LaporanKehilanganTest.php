@@ -128,7 +128,7 @@ class LaporanKehilanganTest extends TestCase
         $this->assertDatabaseCount('detail_laporan_kehilangan', 0);
     }
 
-    public function test_user_can_only_view_own_reports_while_resepsionis_can_record_walk_in_and_view_all(): void
+    public function test_user_can_view_all_reports_but_only_owner_sees_contact_while_resepsionis_can_record_walk_in_and_view_all(): void
     {
         $userA = User::factory()->create(['name' => 'User A']);
         $userB = User::factory()->create(['name' => 'User B']);
@@ -153,9 +153,14 @@ class LaporanKehilanganTest extends TestCase
             'status' => 'terbuka',
         ]);
 
-        // User A tidak bisa melihat detail laporan milik User B.
-        $this->actingAs($userA)->get("/laporan-kehilangan/{$laporanB->id}")->assertForbidden();
-        $this->actingAs($userA)->get('/laporan-kehilangan')->assertOk()->assertDontSee('Dompet Hitam');
+        // User A boleh melihat laporan milik User B, tetapi kontak pelapor disembunyikan.
+        $this->actingAs($userA)->get("/laporan-kehilangan/{$laporanB->id}")
+            ->assertOk()
+            ->assertSee('Dompet Hitam')
+            ->assertDontSee('081111111111');
+        $this->actingAs($userA)->get('/laporan-kehilangan')->assertOk()->assertSee('Dompet Hitam');
+        // Filter "Laporan saya" hanya menampilkan milik sendiri.
+        $this->actingAs($userA)->get('/laporan-kehilangan?milik=1')->assertOk()->assertDontSee('Dompet Hitam');
 
         // Resepsionis mencatat laporan langsung untuk pelapor tanpa akun.
         $this->actingAs($resepsionis)->post('/laporan-kehilangan', [
