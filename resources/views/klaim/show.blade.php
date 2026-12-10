@@ -28,10 +28,9 @@
             <h2 style="margin: 0 0 12px; font-size: 18px;">Rincian Pengajuan Klaim</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Pengklaim:</strong> {{ $klaim->nama_pengklaim }}</p>
             <p style="margin: 0 0 8px;"><strong>Kontak Pengklaim:</strong> {{ $klaim->kontak_pengklaim ?? '—' }}</p>
-            <p style="margin: 0 0 8px;">
-                <strong>Jalur Pengajuan:</strong>
-                {{ $klaim->user_id ? 'Online (Akun User)' : 'Langsung di Meja Resepsionis' }}
-            </p>
+            @unless ($klaim->user_id)
+                <p style=\"margin: 0 0 8px;\"><span class=\"badge badge-info\">Via Resepsionis</span></p>
+            @endunless
             <p style="margin: 0 0 8px;"><strong>Dicatat Oleh:</strong> {{ $klaim->pencatat?->name ?? '—' }}</p>
             <p style="margin: 0 0 8px;">
                 <strong>Tautan Laporan Kehilangan:</strong>

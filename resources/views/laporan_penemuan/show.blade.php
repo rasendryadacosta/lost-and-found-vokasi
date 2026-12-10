@@ -26,7 +26,7 @@
 
     @if ($canClaim && ! $isResepsionis)
         <x-alert type="info" title="Barang ini milik Anda?">
-            Barang sudah dititipkan di resepsionis dan dapat diklaim.
+            Barang sudah dititipkan dan dapat diklaim.
             <x-button variant="primary" size="sm" :href="route('klaim.create', $laporan)">Ajukan klaim</x-button>
         </x-alert>
     @endif
@@ -44,11 +44,10 @@
         <div class="card">
             <h2 style="margin: 0 0 12px; font-size: 16px;">Data Penemu &amp; Pencatat</h2>
             <p style="margin: 0 0 8px;"><strong>Nama Penemu:</strong> {{ $laporan->nama_penemu }}</p>
-            <p style="margin: 0 0 8px;"><strong>Kontak Penemu:</strong> {{ $canSeeContact ? ($laporan->kontak_penemu ?? '—') : 'Disembunyikan' }}</p>
-            <p style="margin: 0 0 8px;">
-                <strong>Jalur Laporan:</strong>
-                {{ $laporan->user_id ? 'Online (Akun User)' : 'Langsung di Meja Resepsionis' }}
-            </p>
+            <p style="margin: 0 0 8px;"><strong>Kontak Penemu:</strong> {{ $canSeeContact ? ($laporan->kontak_penemu ?? '—') : '—' }}</p>
+            @unless ($laporan->user_id)
+                <p style=\"margin: 0 0 8px;\"><span class=\"badge badge-info\">Via Resepsionis</span></p>
+            @endunless
             <p style="margin: 0;"><strong>Dicatat oleh:</strong> {{ $laporan->pencatat?->name }}</p>
         </div>
     </div>

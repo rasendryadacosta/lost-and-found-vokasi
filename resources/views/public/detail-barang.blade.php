@@ -77,10 +77,6 @@
                     Silakan datang ke meja <strong>Resepsionis {{ $gedungPengambilan }}</strong> untuk verifikasi kepemilikan barang ini.
                 </x-alert>
             @endif
-
-            <p class="form-hint" style="margin-top: 12px;">
-                Kamu juga bisa mengajukan klaim langsung ke meja resepsionis {{ $gedungPengambilan }} tanpa akun.
-            </p>
         </div>
     </div>
 @endsection
