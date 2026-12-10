@@ -95,7 +95,7 @@
                             <td>
                                 {{ $laporan->nama_pelapor }}
                                 @if ($laporan->user_id !== null && $laporan->user_id === auth()->id())
-                                    <div class="form-hint">Laporan Anda</div>
+                                    <div class="form-hint"><span class="badge badge-active">Laporan Anda</span></div>
                                 @endif
                                 @if ($laporan->user_id === null)
                                     <div class="form-hint"><span class="badge badge-info">Via Resepsionis</span></div>
